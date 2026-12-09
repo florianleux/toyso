@@ -9,6 +9,7 @@ const TraditionalDrawings = () => import('../views/art/TraditionalDrawings.vue')
 const Animations = () => import('../views/art/Animations.vue')
 const All = () => import('../views/art/All.vue')
 const EpopeeTemporelle = () => import('../views/art/EpopeeTemporelle.vue')
+const LaTableDesSavoirs = () => import('../views/art/LaTableDesSavoirs.vue')
 const Studies = () => import('../views/art/Studies.vue')
 const StudyDetail = () => import('../views/art/StudyDetail.vue')
 const Characters = () => import('../views/art/Characters.vue')
@@ -79,6 +80,12 @@ export function createAppRouter(history: RouterHistory) {
         name: 'epopee-temporelle',
         component: EpopeeTemporelle,
         meta: { breadcrumb: 'Épopée temporelle', parent: 'art' },
+      },
+      {
+        path: '/art/la-table-des-savoirs',
+        name: 'la-table-des-savoirs',
+        component: LaTableDesSavoirs,
+        meta: { breadcrumb: 'La Table des Savoirs', parent: 'art' },
       },
       {
         path: '/art/studies',

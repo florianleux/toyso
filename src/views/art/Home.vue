@@ -18,6 +18,9 @@
       J'ai eu l'occasion de travailler pour le youtubeur
       <router-link :to="{ name: 'epopee-temporelle' }" class="text-marker cursor-pointer"
         >Cyprien</router-link
+      >, concevoir la mascotte de la plateforme de quiz du streamer
+      <router-link :to="{ name: 'la-table-des-savoirs' }" class="text-marker cursor-pointer"
+        >Emilien</router-link
       >, illustrer un projet de jeu de société et même un jeu vidéo web que j'ai conçu et développé.
     </p>
 
