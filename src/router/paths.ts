@@ -13,6 +13,7 @@ export const SITE_PATHS = [
   '/art/traditional-drawings',
   '/art/all',
   '/art/epopee-temporelle',
+  '/art/la-table-des-savoirs',
   '/art/studies',
   '/art/characters',
   '/dev',
