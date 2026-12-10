@@ -18,6 +18,8 @@
             :src="image.src"
             :alt="image.alt"
             :ratio="image.ratio"
+            lazy
+            :sizes="PORTRAIT_SIZES"
             class="w-full h-auto object-cover"
           />
         </component>
@@ -47,6 +49,8 @@
               :src="item.image.src"
               :alt="item.image.alt"
               :ratio="item.image.ratio"
+              lazy
+              :sizes="LANDSCAPE_SIZES"
               class="w-full h-auto object-cover"
             />
           </component>
@@ -64,6 +68,8 @@
                 :src="img.src"
                 :alt="img.alt"
                 :ratio="img.ratio"
+                lazy
+                :sizes="PORTRAIT_SIZES"
                 class="w-full h-auto object-cover"
               />
             </component>
@@ -85,6 +91,11 @@ import { HOVER_DELAY_MS } from '@/constants/animations'
 defineProps<{
   imageRows: ImageRow<ResolvedArtwork>[]
 }>()
+
+// Largeur des cases de la grille (1, 2 puis 4 colonnes). Une case paysage couvre 2 colonnes :
+// toute la ligne en 2 colonnes, la moitié en 4
+const PORTRAIT_SIZES = '(min-width: 768px) 25vw, (min-width: 640px) 50vw, 100vw'
+const LANDSCAPE_SIZES = '(min-width: 768px) 50vw, 100vw'
 
 const isHovering = ref(false)
 const hoverTimeout = ref<number | null>(null)

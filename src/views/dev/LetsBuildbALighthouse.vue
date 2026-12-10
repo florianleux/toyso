@@ -43,8 +43,13 @@
     <ImageGallery :image-rows="slideRows" />
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-[1vw] my-[1vw]">
-      <div v-for="gif in gifs" :key="gif.src" class="relative w-full aspect-[16/9]">
-        <img :src="gif.src" :alt="gif.alt" class="absolute inset-0 w-full h-full object-cover" />
+      <div v-for="demo in demos" :key="demo.src" class="relative w-full aspect-[16/9]">
+        <Video
+          :src="demo.src"
+          :alt="demo.alt"
+          ratio="landscape"
+          class="absolute inset-0 w-full h-full object-cover"
+        />
       </div>
     </div>
     <ImageGallery :image-rows="voteRows" />
@@ -55,6 +60,7 @@
 import { usePageMeta } from '@/composables/usePageMeta'
 import Breadcrumb from '@/components/Breadcrumb.vue'
 import ImageGallery from '@/components/ImageGallery.vue'
+import Video from '@/components/Video.vue'
 import { LETS_BUILD_A_LIGHTHOUSE_SLIDES, LETS_BUILD_A_LIGHTHOUSE_VOTES } from '@/constants/images'
 import { useImageLayout } from '@/composables/useImageLayout'
 import { resolveArtworks, coverImage } from '@/utils/collection'
@@ -62,13 +68,14 @@ import { resolveArtworks, coverImage } from '@/utils/collection'
 const { imageRows: slideRows } = useImageLayout(resolveArtworks(LETS_BUILD_A_LIGHTHOUSE_SLIDES))
 const { imageRows: voteRows } = useImageLayout(resolveArtworks(LETS_BUILD_A_LIGHTHOUSE_VOTES))
 
-const gifs = [
+// Démos en MP4 : les GIF d'origine pesaient 42 Mo, 7 fois plus
+const demos = [
   {
-    src: '/lets-build-a-lighthouse/lighthouse-anim-01.gif',
+    src: '/lets-build-a-lighthouse/lighthouse-anim-01.mp4',
     alt: "Let's build a Lighthouse - démo 1",
   },
   {
-    src: '/lets-build-a-lighthouse/lighthouse-anim-02.gif',
+    src: '/lets-build-a-lighthouse/lighthouse-anim-02.mp4',
     alt: "Let's build a Lighthouse - démo 2",
   },
 ]
