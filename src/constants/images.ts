@@ -294,32 +294,61 @@ export const LA_TABLE_DES_SAVOIRS_THEMES: ArtworkCollection = {
   folderName: 'la-table-des-savoirs',
   altKind: 'character',
   artworks: [
-    { fileName: 'theme-classique', title: 'La Table des Savoirs - Classique', ratio: 'portrait' },
+    {
+      fileName: 'theme-classique',
+      title: 'Mascotte La Table des Savoirs - thème Classique',
+      ratio: 'portrait',
+    },
     {
       fileName: 'theme-cinema-et-tv',
-      title: 'La Table des Savoirs - Cinéma et TV',
+      title: 'Mascotte La Table des Savoirs - thème Cinéma et TV',
       ratio: 'portrait',
     },
-    { fileName: 'theme-musique', title: 'La Table des Savoirs - Musique', ratio: 'portrait' },
+    {
+      fileName: 'theme-musique',
+      title: 'Mascotte La Table des Savoirs - thème Musique',
+      ratio: 'portrait',
+    },
     {
       fileName: 'theme-web-et-jeu-video',
-      title: 'La Table des Savoirs - Web et Jeu Vidéo',
+      title: 'Mascotte La Table des Savoirs - thème Web et Jeu Vidéo',
       ratio: 'portrait',
     },
-    { fileName: 'theme-sport', title: 'La Table des Savoirs - Sport', ratio: 'portrait' },
-    { fileName: 'theme-sciences', title: 'La Table des Savoirs - Sciences', ratio: 'portrait' },
+    {
+      fileName: 'theme-sport',
+      title: 'Mascotte La Table des Savoirs - thème Sport',
+      ratio: 'portrait',
+    },
+    {
+      fileName: 'theme-sciences',
+      title: 'Mascotte La Table des Savoirs - thème Sciences',
+      ratio: 'portrait',
+    },
     {
       fileName: 'theme-plantes-et-animaux',
-      title: 'La Table des Savoirs - Plantes & Animaux',
+      title: 'Mascotte La Table des Savoirs - thème Plantes & Animaux',
       ratio: 'portrait',
     },
-    { fileName: 'theme-histoire', title: 'La Table des Savoirs - Histoire', ratio: 'portrait' },
+    {
+      fileName: 'theme-histoire',
+      title: 'Mascotte La Table des Savoirs - thème Histoire',
+      ratio: 'portrait',
+    },
     {
       fileName: 'theme-geographie',
-      title: 'La Table des Savoirs - Géographie',
+      title: 'Mascotte La Table des Savoirs - thème Géographie',
       ratio: 'portrait',
     },
-    { fileName: 'theme-autres', title: 'La Table des Savoirs - Autres', ratio: 'portrait' },
+    {
+      fileName: 'theme-autres',
+      title: 'Mascotte La Table des Savoirs - thème Autres',
+      ratio: 'portrait',
+    },
+    {
+      fileName: 'theme-noel',
+      title: 'Mascotte La Table des Savoirs - thème Noël',
+      ratio: 'portrait',
+    },
   ],
 }
 
@@ -329,17 +358,17 @@ export const LA_TABLE_DES_SAVOIRS_POSITIONS: ArtworkCollection = {
   artworks: [
     {
       fileName: 'position-neutre',
-      title: 'La Table des Savoirs - Position neutre',
+      title: 'Mascotte La Table des Savoirs - position neutre',
       ratio: 'portrait',
     },
     {
       fileName: 'position-bras-leves',
-      title: 'La Table des Savoirs - Position bras levés',
+      title: 'Mascotte La Table des Savoirs - position bras levés',
       ratio: 'portrait',
     },
     {
       fileName: 'position-bras-sur-la-taille',
-      title: 'La Table des Savoirs - Position bras sur la taille',
+      title: 'Mascotte La Table des Savoirs - position bras sur la taille',
       ratio: 'portrait',
     },
   ],
@@ -350,7 +379,7 @@ export const LA_TABLE_DES_SAVOIRS_RECHERCHES: ArtworkCollection = {
   altKind: 'character',
   artworks: Array.from({ length: 8 }, (_, i) => ({
     fileName: `recherche-0${i + 1}`,
-    title: `La Table des Savoirs - Recherches ${i + 1}`,
+    title: `Mascotte La Table des Savoirs - recherches ${i + 1}`,
     ratio: 'landscape' as const,
   })),
 }
