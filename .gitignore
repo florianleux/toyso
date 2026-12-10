@@ -28,3 +28,6 @@ coverage
 *.sw?
 
 *.tsbuildinfo
+
+# Variantes réduites des images, générées par scripts/resize-images.ts
+/public/_sizes/

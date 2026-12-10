@@ -8,9 +8,10 @@
   },
   "scripts": {
     "dev": "vite",
+    "predev": "node scripts/resize-images.ts",
     "build": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",
-    "build-only": "vite build && vite build --ssr src/entry-server.ts --outDir dist-ssr && node scripts/prerender.ts",
+    "build-only": "node scripts/resize-images.ts && vite build && vite build --ssr src/entry-server.ts --outDir dist-ssr && node scripts/prerender.ts",
     "test": "vitest run",
     "type-check": "vue-tsc --build",
     "lint": "eslint . --fix",
