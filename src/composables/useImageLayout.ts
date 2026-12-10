@@ -161,3 +161,22 @@ function createLandscapeRow<T extends Artwork>(
     newProcessedImages: processedImages,
   }
 }
+
+// Garde l'ordre donné, sans alterner portraits et paysages comme useImageLayout : lignes de 4
+// colonnes remplies dans l'ordre, un portrait prend 1 colonne, un paysage 2
+export function orderedRows<T extends Artwork>(artworks: T[]): ImageRow<T>[] {
+  const rows: LandscapeRow<T>[] = []
+  let width = 4
+  for (const artwork of artworks) {
+    const span = artwork.ratio === 'landscape' ? 2 : 1
+    if (width + span > 4) {
+      rows.push({ type: 'landscape', items: [] })
+      width = 0
+    }
+    rows[rows.length - 1]!.items.push(
+      span === 2 ? { type: 'landscape', image: artwork } : { type: 'portrait', images: [artwork] }
+    )
+    width += span
+  }
+  return rows
+}

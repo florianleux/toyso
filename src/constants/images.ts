@@ -60,6 +60,12 @@ export const ANIMATIONS: ArtworkCollection = {
     { fileName: 'glurp', title: 'Glurp', ratio: 'portrait' },
     { fileName: 'hand', title: 'Hand', ratio: 'portrait' },
     { fileName: 'hey', title: 'Hey', ratio: 'portrait' },
+    { fileName: 'mascotte-croquis', title: 'Mascotte La Table des Savoirs', ratio: 'portrait' },
+    {
+      fileName: 'mascotte-apparition',
+      title: 'Mascotte La Table des Savoirs, apparition',
+      ratio: 'portrait',
+    },
   ],
 }
 
@@ -382,4 +388,46 @@ export const LA_TABLE_DES_SAVOIRS_RECHERCHES: ArtworkCollection = {
     title: `Mascotte La Table des Savoirs - recherches ${i + 1}`,
     ratio: 'landscape' as const,
   })),
+}
+
+export const EMILIEN: ArtworkCollection = {
+  folderName: 'emilien',
+  altKind: 'default',
+  artworks: [
+    {
+      fileName: 'vignette-site-de-quiz',
+      title: "Vignette YouTube d'Emilien - Je sors un site de quiz",
+      ratio: 'landscape',
+    },
+    {
+      fileName: 'vignette-k-culture',
+      title: "Vignette YouTube d'Emilien - K Culture, Emilien VS Etoiles",
+      ratio: 'landscape',
+    },
+    {
+      fileName: 'vignette-squiz',
+      title: "Vignette YouTube d'Emilien - On joue à Squiz",
+      ratio: 'landscape',
+    },
+    {
+      fileName: 'vignette-futur-goat',
+      title: "Vignette YouTube d'Emilien - Futur GOAT, Valorant",
+      ratio: 'landscape',
+    },
+    {
+      fileName: 'ecran-attente-jour',
+      title: "Écran d'attente Twitch d'Emilien - Le live commence bientôt, jour",
+      ratio: 'landscape',
+    },
+    {
+      fileName: 'ecran-attente-nuit',
+      title: "Écran d'attente Twitch d'Emilien - Le live commence bientôt, nuit",
+      ratio: 'landscape',
+    },
+    {
+      fileName: 'zevent-donation-goals',
+      title: "Donation goals d'Emilien pour le ZEvent",
+      ratio: 'landscape',
+    },
+  ],
 }

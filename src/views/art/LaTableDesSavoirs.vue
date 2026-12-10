@@ -6,16 +6,16 @@
     <h1 class="text-title mb-[5vw] text-highlight font-gasoek">La Table des Savoirs</h1>
 
     <p class="mb-[35px] text-body font-dm">
-      J'ai conçu la mascotte de La Table des Savoirs, la
+      J'ai conçu la mascotte de La Table des Savoirs, le
       <a
         href="https://latabledessavoirs.fr"
         target="_blank"
         rel="noopener noreferrer"
         class="text-marker cursor-pointer"
-        >plateforme de quiz</a
+        >site de quiz</a
       >
-      d'Emilien, champion historique des 12 Coups de midi devenu streamer, puis je l'ai déclinée
-      pour chaque thème de culture générale, et même pour Noël.
+      d'Emilien, champion historique des 12 Coups de midi devenu streamer. Le site est aussi décliné
+      en émission mensuelle sur Twitch.
     </p>
 
     <ImageGallery :image-rows="imageRows" />
@@ -31,35 +31,15 @@ import {
   LA_TABLE_DES_SAVOIRS_RECHERCHES,
   LA_TABLE_DES_SAVOIRS_THEMES,
 } from '@/constants/images'
-import type { ImageRow } from '@/composables/useImageLayout'
+import { orderedRows } from '@/composables/useImageLayout'
 import { coverImage, resolveArtworks } from '@/utils/collection'
-import type { ResolvedArtwork } from '@/types/artwork'
 
-// Ordre strict (positions, thèmes, recherches) sans trou entre les groupes : useImageLayout
-// alterne portraits et paysages et casserait cet ordre. Lignes de 4 colonnes remplies dans
-// l'ordre, un portrait prend 1 colonne, un paysage 2.
-const artworks = [
+// Ordre strict : positions, thèmes, recherches
+const imageRows = orderedRows([
   ...resolveArtworks(LA_TABLE_DES_SAVOIRS_POSITIONS),
   ...resolveArtworks(LA_TABLE_DES_SAVOIRS_THEMES),
   ...resolveArtworks(LA_TABLE_DES_SAVOIRS_RECHERCHES),
-]
-const imageRows: ImageRow<ResolvedArtwork>[] = []
-let width = 4
-for (const artwork of artworks) {
-  const span = artwork.ratio === 'landscape' ? 2 : 1
-  if (width + span > 4) {
-    imageRows.push({ type: 'landscape', items: [] })
-    width = 0
-  }
-  const row = imageRows[imageRows.length - 1] as Extract<
-    ImageRow<ResolvedArtwork>,
-    { type: 'landscape' }
-  >
-  row.items.push(
-    span === 2 ? { type: 'landscape', image: artwork } : { type: 'portrait', images: [artwork] }
-  )
-  width += span
-}
+])
 
 usePageMeta({
   title: "La Table des Savoirs, mascotte du quiz d'Emilien",
