@@ -1,5 +1,5 @@
 <template>
-  <div class="artwork-gallery" :class="{ 'is-hovering': isHovering }">
+  <div class="artwork-gallery" :class="{ 'is-hovering': isHovering, 'uses-mouse': usesMouse }">
     <div v-for="(row, rowIndex) in imageRows" :key="`row-${row.type}-${rowIndex}`" class="mb-[1vw]">
       <div
         v-if="row.type === 'portrait'"
@@ -11,8 +11,8 @@
           :key="image.fileName"
           :to="image.to"
           class="artwork-link"
-          @mouseenter="handleMouseEnter"
-          @mouseleave="handleMouseLeave"
+          @pointerenter="handlePointerEnter"
+          @pointerleave="handlePointerLeave"
         >
           <Image
             :src="image.src"
@@ -40,8 +40,8 @@
             v-if="item.type === 'landscape' && item.image"
             :to="item.image.to"
             class="artwork-link sm:col-span-2"
-            @mouseenter="handleMouseEnter"
-            @mouseleave="handleMouseLeave"
+            @pointerenter="handlePointerEnter"
+            @pointerleave="handlePointerLeave"
           >
             <Image
               :src="item.image.src"
@@ -57,8 +57,8 @@
               :key="img.fileName"
               :to="img.to"
               class="artwork-link"
-              @mouseenter="handleMouseEnter"
-              @mouseleave="handleMouseLeave"
+              @pointerenter="handlePointerEnter"
+              @pointerleave="handlePointerLeave"
             >
               <Image
                 :src="img.src"
@@ -87,9 +87,15 @@ defineProps<{
 }>()
 
 const isHovering = ref(false)
+// Touch also fires :hover (sticky after a tap), even on hybrid devices whose
+// primary pointer is a mouse: the focus mode only follows the last mouse pointer.
+const usesMouse = ref(false)
 const hoverTimeout = ref<number | null>(null)
 
-const handleMouseEnter = () => {
+const handlePointerEnter = (event: PointerEvent) => {
+  usesMouse.value = event.pointerType === 'mouse'
+  if (!usesMouse.value) return
+
   if (hoverTimeout.value) {
     clearTimeout(hoverTimeout.value)
   }
@@ -99,7 +105,7 @@ const handleMouseEnter = () => {
   }, HOVER_DELAY_MS)
 }
 
-const handleMouseLeave = () => {
+const handlePointerLeave = () => {
   if (hoverTimeout.value) {
     clearTimeout(hoverTimeout.value)
     hoverTimeout.value = null
@@ -126,10 +132,6 @@ onBeforeUnmount(() => {
     transform 500ms ease-out;
 }
 
-.artwork-link:hover {
-  filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.5));
-}
-
 .artwork-link::after {
   content: '';
   position: absolute;
@@ -148,19 +150,23 @@ onBeforeUnmount(() => {
   background-color: #000;
 }
 
-.artwork-gallery:has(.artwork-link:hover) .artwork-link {
+.uses-mouse .artwork-link:hover {
+  filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.5));
+}
+
+.artwork-gallery.uses-mouse:has(.artwork-link:hover) .artwork-link {
   transform: scale(0.97);
 }
 
-.artwork-gallery:has(.artwork-link:hover) .artwork-link:hover {
+.artwork-gallery.uses-mouse:has(.artwork-link:hover) .artwork-link:hover {
   transform: scale(1);
 }
 
-.artwork-gallery.is-hovering:has(.artwork-link:hover) .artwork-link::after {
+.artwork-gallery.uses-mouse.is-hovering:has(.artwork-link:hover) .artwork-link::after {
   opacity: 0.7;
 }
 
-.artwork-gallery.is-hovering:has(.artwork-link:hover) .artwork-link:hover::after {
+.artwork-gallery.uses-mouse.is-hovering:has(.artwork-link:hover) .artwork-link:hover::after {
   opacity: 0;
 }
 </style>
