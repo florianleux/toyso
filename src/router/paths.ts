@@ -14,6 +14,7 @@ export const SITE_PATHS = [
   '/art/all',
   '/art/epopee-temporelle',
   '/art/la-table-des-savoirs',
+  '/art/emilien',
   '/art/studies',
   '/art/characters',
   '/dev',

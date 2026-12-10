@@ -15,8 +15,10 @@
       >.
     </p>
     <p class="text-left sm:text-right text-body font-dm">
-      J'ai travaillé pour Emilien, champion des 12 Coups de midi devenu streamer, sur son site de
-      quiz
+      J'ai travaillé pour
+      <router-link :to="{ name: 'emilien' }" class="text-marker cursor-pointer">Emilien</router-link
+      >, champion des 12 Coups de midi devenu streamer, sur ses chaînes YouTube et Twitch et sur son
+      site de quiz
       <router-link :to="{ name: 'la-table-des-savoirs' }" class="text-marker cursor-pointer"
         >La Table des Savoirs</router-link
       >.

@@ -36,7 +36,8 @@ await Promise.all(
       () => 0
     )
     if (variantTime < originalStats.mtimeMs) {
-      const resized = await sharp(original)
+      // animated : sans lui, une animation réduite ne garde que sa première image
+      const resized = await sharp(original, { animated: true })
         .resize({ width: VARIANT_WIDTH })
         .webp({ quality: 75, effort: 6 })
         .toBuffer()

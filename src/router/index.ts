@@ -10,6 +10,7 @@ const Animations = () => import('../views/art/Animations.vue')
 const All = () => import('../views/art/All.vue')
 const EpopeeTemporelle = () => import('../views/art/EpopeeTemporelle.vue')
 const LaTableDesSavoirs = () => import('../views/art/LaTableDesSavoirs.vue')
+const Emilien = () => import('../views/art/Emilien.vue')
 const Studies = () => import('../views/art/Studies.vue')
 const StudyDetail = () => import('../views/art/StudyDetail.vue')
 const Characters = () => import('../views/art/Characters.vue')
@@ -86,6 +87,12 @@ export function createAppRouter(history: RouterHistory) {
         name: 'la-table-des-savoirs',
         component: LaTableDesSavoirs,
         meta: { breadcrumb: 'La Table des Savoirs', parent: 'art' },
+      },
+      {
+        path: '/art/emilien',
+        name: 'emilien',
+        component: Emilien,
+        meta: { breadcrumb: 'Emilien', parent: 'art' },
       },
       {
         path: '/art/studies',
