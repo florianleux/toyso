@@ -94,9 +94,12 @@
     text-underline-offset: 2px;
   }
 
-  .text-marker:hover {
-    color: var(--color-text);
-    text-decoration-color: var(--color-text);
+  /* Touch screens keep :hover after a tap: hover colors for real pointers only */
+  @media (hover: hover) {
+    .text-marker:hover {
+      color: var(--color-text);
+      text-decoration-color: var(--color-text);
+    }
   }
 
   @media (min-width: 640px) {
@@ -109,9 +112,11 @@
       text-decoration: none;
     }
 
-    .text-marker:hover {
-      color: var(--color-background);
-      background-color: var(--color-text);
+    @media (hover: hover) {
+      .text-marker:hover {
+        color: var(--color-background);
+        background-color: var(--color-text);
+      }
     }
   }
 }
