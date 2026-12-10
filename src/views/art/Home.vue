@@ -15,16 +15,20 @@
       >.
     </p>
     <p class="text-left sm:text-right text-body font-dm">
-      J'ai eu l'occasion de travailler pour le youtubeur
+      J'ai travaillé pour Emilien, champion des 12 Coups de midi devenu streamer, sur son site de
+      quiz
+      <router-link :to="{ name: 'la-table-des-savoirs' }" class="text-marker cursor-pointer"
+        >La Table des Savoirs</router-link
+      >.
+    </p>
+    <p class="text-left text-body font-dm">
+      J'ai également eu l'occasion de travailler pour le youtubeur
       <router-link :to="{ name: 'epopee-temporelle' }" class="text-marker cursor-pointer"
         >Cyprien</router-link
-      >, concevoir la mascotte de la plateforme de quiz du streamer
-      <router-link :to="{ name: 'la-table-des-savoirs' }" class="text-marker cursor-pointer"
-        >Emilien</router-link
       >, illustrer un projet de jeu de société et même un jeu vidéo web que j'ai conçu et développé.
     </p>
 
-    <p class="text-left text-body font-dm">
+    <p class="text-left sm:text-right text-body font-dm">
       En parallèle, j'aime dessiner des
       <router-link :to="{ name: 'studies' }" class="text-marker cursor-pointer">
         planches d'études</router-link
