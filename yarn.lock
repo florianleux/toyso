@@ -1032,6 +1032,11 @@
     "@unhead/ssr" "^1.7.0"
     "@unhead/vue" "^1.7.0"
 
+"@zinejs/core@^1.0.3":
+  version "1.0.3"
+  resolved "https://registry.npmjs.org/@zinejs/core/-/core-1.0.3.tgz"
+  integrity sha512-nznP+YQcv/jVcq5QHAqfHzg3CaCT/Gn/M3TlHqiGXUPs5/XknOUn9ksOM+Y9OfYUYkXjUTRdfYu+SFTLIcjvGg==
+
 acorn-jsx@^5.3.2:
   version "5.3.2"
   resolved "https://registry.npmjs.org/acorn-jsx/-/acorn-jsx-5.3.2.tgz"

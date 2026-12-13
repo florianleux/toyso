@@ -1,7 +1,7 @@
 /**
  * Toutes les URL publiques du site : le sitemap et le pré-rendu lisent cette liste.
  */
-import { CHARACTERS, ILLUSTRATIONS, STUDIES } from '../constants/images'
+import { CHARACTERS, ILLUSTRATIONS, SKETCHBOOKS, STUDIES } from '../constants/images'
 import { detailPaths } from '../utils/collection'
 
 export const SITE_PATHS = [
@@ -17,6 +17,7 @@ export const SITE_PATHS = [
   '/art/emilien',
   '/art/studies',
   '/art/characters',
+  '/art/sketchbooks',
   '/dev',
   '/dev/keynotes',
   '/dev/keynotes/once-upon-a-time-in-frontend',
@@ -24,5 +25,5 @@ export const SITE_PATHS = [
   '/dev/la-haute-tour',
   '/dev/ahoy',
   '/dev/refurbished',
-  ...[ILLUSTRATIONS, STUDIES, CHARACTERS].flatMap(detailPaths),
+  ...[ILLUSTRATIONS, STUDIES, CHARACTERS, SKETCHBOOKS].flatMap(detailPaths),
 ]

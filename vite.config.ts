@@ -14,6 +14,15 @@ export default defineConfig(({ isSsrBuild }) => ({
     // Un seul CSS, lié dans le head : un CSS de route chargé par le JS fait échouer la navigation
     // quand le prérendu Netlify bloque les CSS (option « Skip CSS files »), la page reste vide
     cssCodeSplit: false,
+    rollupOptions: {
+      output: {
+        // Licence de zinejs : ses termes doivent accompagner chaque copie servie au visiteur
+        banner: (chunk) =>
+          chunk.moduleIds.some((id) => id.includes('@zinejs/core'))
+            ? '/*! @zinejs/core, PolyForm Noncommercial 1.0.0 : https://polyformproject.org/licenses/noncommercial/1.0.0 */'
+            : '',
+      },
+    },
   },
   resolve: {
     alias: {

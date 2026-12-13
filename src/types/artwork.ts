@@ -2,9 +2,20 @@ export interface Artwork {
   fileName: string
   title: string
   ratio: 'portrait' | 'landscape'
+  // Carnets : nombre de pages intérieures, rangées dans /<folderName>/<fileName>/1.webp, 2.webp…
+  // (0.webp : la couverture du livre)
+  // 0 = couverture seule, pas de page détail
+  pages?: number
 }
 
-export type AltKind = 'illustration' | 'animation' | 'traditional' | 'study' | 'character' | 'default'
+export type AltKind =
+  | 'illustration'
+  | 'animation'
+  | 'traditional'
+  | 'study'
+  | 'character'
+  | 'sketchbook'
+  | 'default'
 
 export interface ArtworkCollection {
   folderName: string
@@ -22,4 +33,6 @@ export interface ResolvedArtwork extends Artwork {
   src: string
   alt: string
   to?: string
+  // Œuvre indisponible : image grisée, ce message s'affiche au survol (ex. « Bientôt disponible »)
+  banner?: string
 }
