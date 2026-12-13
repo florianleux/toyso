@@ -10,6 +10,7 @@
           v-for="image in row.images"
           :key="image.fileName"
           :to="image.to"
+          :data-banner="image.banner"
           class="artwork-link"
           @mouseenter="handleMouseEnter"
           @mouseleave="handleMouseLeave"
@@ -41,6 +42,7 @@
             :is="item.image.to ? RouterLink : 'div'"
             v-if="item.type === 'landscape' && item.image"
             :to="item.image.to"
+            :data-banner="item.image.banner"
             class="artwork-link sm:col-span-2"
             @mouseenter="handleMouseEnter"
             @mouseleave="handleMouseLeave"
@@ -60,6 +62,7 @@
               v-for="img in item.images"
               :key="img.fileName"
               :to="img.to"
+              :data-banner="img.banner"
               class="artwork-link"
               @mouseenter="handleMouseEnter"
               @mouseleave="handleMouseLeave"
@@ -153,6 +156,42 @@ onBeforeUnmount(() => {
   transition: opacity 1000ms;
   pointer-events: none;
   z-index: 2;
+}
+
+/* Œuvre indisponible (data-banner) : image grisée, message au survol */
+/* :deep : les img viennent du composant Image */
+.artwork-link[data-banner] :deep(img) {
+  filter: grayscale(0.5) opacity(0.85);
+}
+
+.artwork-link[data-banner]::before {
+  content: attr(data-banner);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0.4em 0.9em;
+  border-radius: 999px;
+  background-color: rgb(0 0 0 / 0.7);
+  color: #fff;
+  font-family: 'DM Serif Text', serif;
+  font-size: clamp(14px, 1.4vw, 20px);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 300ms;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.artwork-link[data-banner]:hover::before {
+  opacity: 1;
+}
+
+/* Écran tactile : pas de survol, le message reste affiché */
+@media (hover: none) {
+  .artwork-link[data-banner]::before {
+    opacity: 1;
+  }
 }
 
 .dark-mode .artwork-link::after {

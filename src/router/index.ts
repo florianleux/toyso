@@ -15,6 +15,8 @@ const Studies = () => import('../views/art/Studies.vue')
 const StudyDetail = () => import('../views/art/StudyDetail.vue')
 const Characters = () => import('../views/art/Characters.vue')
 const CharacterDetail = () => import('../views/art/CharacterDetail.vue')
+const Sketchbooks = () => import('../views/art/Sketchbooks.vue')
+const SketchbookDetail = () => import('../views/art/SketchbookDetail.vue')
 const DevHome = () => import('../views/dev/Home.vue')
 const Keynotes = () => import('../views/dev/Keynotes.vue')
 const OnceUponATimeInFrontend = () => import('../views/dev/OnceUponATimeInFrontend.vue')
@@ -117,6 +119,18 @@ export function createAppRouter(history: RouterHistory) {
         name: 'character',
         component: CharacterDetail,
         meta: { breadcrumb: 'Detail', parent: 'characters' },
+      },
+      {
+        path: '/art/sketchbooks',
+        name: 'sketchbooks',
+        component: Sketchbooks,
+        meta: { breadcrumb: 'Carnets', parent: 'art' },
+      },
+      {
+        path: '/art/sketchbooks/:id',
+        name: 'sketchbook',
+        component: SketchbookDetail,
+        meta: { breadcrumb: 'Carnet', parent: 'sketchbooks' },
       },
       {
         path: '/dev',
