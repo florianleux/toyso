@@ -6,11 +6,11 @@ les pages intérieures. Le nombre de pages est dans `src/constants/images.ts` (`
 
 ## En bref
 
-1. Scanner les pages (voir « Scanner » ci-dessous), les recadrer au bord du papier.
+1. Scanner les pages sur fond noir (voir « Scanner » ci-dessous). Pas de recadrage à faire.
 2. Lancer le script :
 
    ```bash
-   node scripts/sketchbook-pages.ts 2 --spread scans/*.jpg
+   node scripts/sketchbook-pages.ts 2 --spread --cover scans/couverture.jpg scans/*.jpg
    ```
 
 3. Dans `src/constants/images.ts`, mettre `pages:` au nombre affiché à la fin du script.
@@ -22,44 +22,50 @@ sitemap.
 
 ## Scanner
 
-- **Recadrer au bord du papier**, sans marge de scanner autour. Le fond blanc du scanner qui reste
-  dans les coins arrondis est détouré par le script, pas une bande de fond le long d'un côté.
-- **Fond du scanner blanc** (couvercle fermé). Les coins sont détectés grâce au trait gris du bord
-  du papier, qui se voit sur fond blanc.
-- **Double page** (carnet ouvert à plat) : un seul scan, recadré aux bords extérieurs des deux
-  pages. Le script coupe à la reliure.
+- **Fond noir** : un carton noir mat, plus grand que le carnet, posé dessus à la place du
+  couvercle. Le script recadre au bord du papier et rend transparents les coins arrondis.
+- **Carnet droit**, aligné sur le bord de la vitre : un carnet de travers laisse des triangles de
+  fond noir le long des bords, que le script ne retire pas.
+- **Réglages** : 300 dpi, couleur, JPEG en qualité maximale, corrections automatiques coupées
+  (netteté, contraste, suppression du fond) pour garder les vraies couleurs des feutres.
+- **Double page** (carnet ouvert à plat, une main sur la reliure pour limiter l'ombre du pli) : un
+  seul scan. Le script coupe à la reliure.
+- **Couverture** : un scan du carnet fermé, passé avec `--cover`. Une couverture noire ou très
+  sombre se confond avec le fond : la scanner sur fond blanc et la recadrer à la main.
 - **Page simple** : un scan par page.
 - **Nommer les scans dans l'ordre** : `1.jpg`, `2.jpg`… `10.jpg`. Le script les trie par numéro
   (`2.jpg` passe avant `10.jpg`).
-- jpg, png ou tiff : sharp lit tout. Pas besoin d'une grande résolution : les pages sortent à
-  1200 px de haut.
+- jpg, png ou tiff : sharp lit tout. Les pages sortent à 1200 px de haut.
+- **Tester d'abord sur 2 doubles pages** et les regarder dans le livre avant de scanner le reste.
 
 ## Ce que fait le script
 
 `scripts/sketchbook-pages.ts <id> [--spread] [--cover couverture.jpg] scans…`
 
-1. **Coupe à la reliure** (`--spread`) : la colonne la plus sombre en moyenne, entre 40 et 60 % de
+1. **Recadrage** : le fond noir autour du papier est retiré.
+2. **Coupe à la reliure** (`--spread`) : la colonne la plus sombre en moyenne, entre 40 et 60 % de
    la largeur (l'ombre du pli). Gauche = page impaire, droite = page paire.
-2. **Hauteur commune** : 1200 px, comme les pages du carnet 1. La largeur suit les proportions.
-3. **Détourage des coins** : les coins arrondis réels du papier sont gardés. Le blanc du scanner
-   au-delà devient transparent, et le livre affiche la vraie forme des pages. Détail du calcul en
-   tête de `scripts/sketchbook-scan.ts`.
-4. **WebP** qualité 80 (comme le reste du site), transparence sans perte.
-5. **Numérotation à la suite** des pages déjà présentes : on peut ajouter des pages au fil des
+3. **Hauteur commune** : 1200 px, comme les pages du carnet 1. La largeur suit les proportions.
+4. **Détourage des coins** : le fond noir resté dans les coins arrondis devient transparent, et le
+   livre affiche la vraie forme des pages. Seulement à moins de 120 px de chaque coin : un dessin
+   noir qui touche le bord plus loin est gardé. Détail en tête de `scripts/sketchbook-scan.ts`.
+5. **WebP** qualité 80 (comme le reste du site), transparence sans perte.
+6. **Numérotation à la suite** des pages déjà présentes : on peut ajouter des pages au fil des
    scans.
 
 `--cover` écrit la couverture du livre en `0.webp`, même traitement.
 
 Chaque ligne affichée donne le rayon détecté pour les 4 coins (haut gauche, haut droite, bas
-gauche, bas droite). `0` = coin laissé tel quel : côté reliure (normal), ou pas de bord trouvé
-près du coin.
+gauche, bas droite). `0` = coin franc : côté reliure (normal), ou pas de fond noir dans le coin.
 
 ## Vérifier
 
 - **Coupe décalée** (un dessin très sombre près du pli) : la page de gauche est trop large ou trop
   étroite. Couper ce scan à la main en deux pages simples, puis les passer sans `--spread`.
-- **Coin resté blanc** (`0` sur un coin extérieur) : le recadrage a laissé une marge, ou le bord
-  du papier est trop pâle. Recadrer plus serré et relancer.
+- **Coin resté noir** ou **bande noire le long d'un bord** : carnet de travers sur la vitre, ou
+  carton pas assez noir (reflet). Rescanner droit, carton bien à plat.
+- **Coin d'un dessin troué** : un aplat noir qui touche le coin est pris pour du fond. Rescanner
+  ce coin sur fond blanc et couper la page à la main.
 - **Ordre des vues** : le livre montre la couverture seule, puis les pages par deux (1-2, 3-4…).
   Une double page ajoutée après un nombre impair de pages serait coupée entre deux vues : le script
   prévient.
