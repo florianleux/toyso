@@ -1,15 +1,19 @@
 /**
  * Calculs sur les scans de carnet, sans fichier : testés dans scripts/__tests__.
  * Les images sont des buffers RGBA bruts (4 octets par pixel), comme les donne sharp `.raw()`.
+ * Les scans sont faits sur fond noir (carton noir posé sur le carnet) : voir docs/carnets.md.
  */
 
-// Pixel plus clair que ça sur ses trois canaux : du blanc (papier ou fond du scanner)
-const WHITE = 240
-// Trait du bord à plus de MAX_U px du coin, sur la diagonale : ce n'est plus le bord mais un
-// dessin (crayon près du coin). Le coin est alors laissé tel quel. 25 px = rayon de 85 px au plus
-const MAX_U = 25
+// Pixel plus sombre que ça sur ses trois canaux : le fond noir du scan
+const DARK = 80
+// Pixel plus clair que ça : du papier. Entre les deux : le bord du papier, en partie transparent
+const PAPER = 200
+// Taille de la zone de chaque coin où le fond est détouré, en px sur une page de 1200 px de haut.
+// Les coins du carnet 1 ont un rayon de 85 px au plus. Plus loin, un trait noir qui touche le coin
+// est un dessin, pas le fond
+const CORNER_BOX = 120
 
-function darkness(data: Uint8Array, width: number, x: number, y: number): number {
+function lightness(data: Uint8Array, width: number, x: number, y: number): number {
   const i = (y * width + x) * 4
   return Math.min(data[i]!, data[i + 1]!, data[i + 2]!)
 }
@@ -22,43 +26,65 @@ export function spineColumn(data: Uint8Array, width: number, height: number): nu
   let bestSum = Infinity
   for (let x = Math.floor(width * 0.4); x < Math.ceil(width * 0.6); x++) {
     let sum = 0
-    for (let y = 0; y < height; y++) sum += darkness(data, width, x, y)
+    for (let y = 0; y < height; y++) sum += lightness(data, width, x, y)
     if (sum < bestSum) [best, bestSum] = [x, sum]
   }
   return best
 }
 
-// Coins arrondis réels des pages : le fond blanc du scanner autour devient transparent.
-// Pour chaque coin, on avance sur la diagonale jusqu'au trait gris du bord du papier (distance u).
-// Le bord est un quart de cercle de rayon r : u = r(√2-1)/√2 en pas de diagonale, d'où
-// r = u·(2+√2). Tout ce qui est hors de ce cercle, dans le coin, devient transparent (bord adouci
-// sur 1 px). Coin côté reliure : déjà sombre (ombre du pli), u < 2, laissé tel quel.
-// Modifie `data` et rend le rayon de chaque coin (0 = laissé tel quel) :
-// haut gauche, haut droite, bas gauche, bas droite
-export function roundCorners(data: Uint8Array, width: number, height: number): number[] {
+// Coins arrondis réels des pages : le fond noir qui reste dans les coins après le recadrage
+// devient transparent. Depuis chaque coin, on remplit de proche en proche les pixels sombres
+// (le fond) sans sortir de la zone du coin. Le papier les arrête. Les pixels du bord du papier,
+// à moitié sur le fond, deviennent en partie transparents (bord adouci).
+// Modifie `data` et rend, pour chaque coin, le rayon de l'arrondi déduit de la surface détourée
+// (0 = coin franc, côté reliure par exemple) : haut gauche, haut droite, bas gauche, bas droite
+export function clearCorners(
+  data: Uint8Array,
+  width: number,
+  height: number,
+  box = CORNER_BOX
+): number[] {
   const corners = [
-    [0, 0, 1, 1],
-    [width - 1, 0, -1, 1],
-    [0, height - 1, 1, -1],
-    [width - 1, height - 1, -1, -1],
+    [0, 0],
+    [width - 1, 0],
+    [0, height - 1],
+    [width - 1, height - 1],
   ] as const
-  return corners.map(([cx, cy, dx, dy]) => {
-    let u = 0
-    while (u <= MAX_U && darkness(data, width, cx + dx * u, cy + dy * u) >= WHITE) u++
-    if (u > MAX_U || u < 2) return 0
-    const r = u * (2 + Math.SQRT2)
-    // Centre du cercle, à r du coin sur chaque axe
-    const ox = cx + dx * r
-    const oy = cy + dy * r
-    for (let v = 0; v < Math.ceil(r); v++) {
-      for (let w = 0; w < Math.ceil(r); w++) {
-        const x = cx + dx * w
-        const y = cy + dy * v
-        const outside = Math.hypot(x - ox, y - oy) - r
-        const i = (y * width + x) * 4 + 3
-        data[i] = Math.min(data[i]!, Math.round(255 * Math.min(1, Math.max(0, 0.5 - outside))))
+  return corners.map(([cx, cy]) => {
+    const inBox = (x: number, y: number) =>
+      x >= 0 &&
+      y >= 0 &&
+      x < width &&
+      y < height &&
+      Math.abs(x - cx) < box &&
+      Math.abs(y - cy) < box
+    const cleared = new Set<number>()
+    const stack: [number, number][] = [[cx, cy]]
+    while (stack.length > 0) {
+      const [x, y] = stack.pop()!
+      const key = y * width + x
+      if (!inBox(x, y) || cleared.has(key) || lightness(data, width, x, y) >= DARK) continue
+      cleared.add(key)
+      data[key * 4 + 3] = 0
+      stack.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1])
+    }
+    // Bord adouci : un pixel voisin du fond est transparent à proportion de sa noirceur
+    for (const key of cleared) {
+      const x = key % width
+      const y = Math.floor(key / width)
+      for (const [nx, ny] of [
+        [x + 1, y],
+        [x - 1, y],
+        [x, y + 1],
+        [x, y - 1],
+      ] as const) {
+        if (!inBox(nx, ny) || cleared.has(ny * width + nx)) continue
+        const t = (lightness(data, width, nx, ny) - DARK) / (PAPER - DARK)
+        const i = (ny * width + nx) * 4 + 3
+        data[i] = Math.min(data[i]!, Math.round(255 * Math.min(1, Math.max(0, t))))
       }
     }
-    return Math.round(r)
+    // Surface hors d'un quart de cercle de rayon r, dans son carré : r²(1 - π/4)
+    return Math.round(Math.sqrt(cleared.size / (1 - Math.PI / 4)))
   })
 }
