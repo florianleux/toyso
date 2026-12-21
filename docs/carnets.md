@@ -4,6 +4,9 @@ Les carnets se feuillettent sur `/art/sketchbooks/<id>` (zinejs). Chaque page es
 `public/sketchbooks/<id>/<n>.webp` : `0.webp` est la couverture du livre, puis `1.webp`, `2.webp`…
 les pages intérieures. Le nombre de pages est dans `src/constants/images.ts` (`SKETCHBOOKS`).
 
+**Scans sur fond blanc** (couvercle du scanner fermé, comme le carnet 9) : ce mode d'emploi ne
+s'applique pas, y compris pour refaire une page. Suivre `.claude/skills/scans-carnet/SKILL.md`.
+
 ## En bref
 
 1. Scanner les pages sur fond noir (voir « Scanner » ci-dessous). Pas de recadrage à faire.
