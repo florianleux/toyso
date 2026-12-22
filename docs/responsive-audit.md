@@ -190,4 +190,3 @@ Capture : voir la n° 3 (texte de 28px à 700px, plus gros qu'à 768px).
 ## Hors périmètre (repéré au passage)
 
 - Espaces manquants autour de liens : `Engineer</a>chez` ([`src/views/dev/Home.vue:10`](../src/views/dev/Home.vue:10)), `des<router-link` ([`src/views/art/StudyDetail.vue:26`](../src/views/art/StudyDetail.vue:26)).
-- Le script anti-flash de `index.html` ajoute la classe `dark`, alors que `useDarkMode` utilise `dark-mode` : au chargement en mode sombre, la page s'affiche d'abord en clair.

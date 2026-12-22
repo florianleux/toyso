@@ -20,7 +20,8 @@
     scrollbar-gutter: stable;
   }
 
-  /* Dark mode transition overlay */
+  /* Calque du mode sombre (index.html) : il inverse les couleurs sous lui. --x et --y, posés par
+     useDarkMode : centre du cercle, en % pour rester dans l'écran si la fenêtre change de taille */
   .dark-mode-overlay {
     position: fixed;
     top: 0;
@@ -31,16 +32,12 @@
     z-index: 1;
     background: #fff;
     mix-blend-mode: difference;
-    clip-path: circle(0px at var(--x) var(--y));
+    clip-path: circle(0px at var(--x, 50%) var(--y, 50%));
     transition: clip-path 0.8s ease-in-out;
   }
 
-  .dark-mode-overlay.active {
-    clip-path: circle(150vmax at var(--x) var(--y));
-  }
-
-  .dark-mode-overlay.full {
-    clip-path: circle(100%);
+  .dark-mode .dark-mode-overlay {
+    clip-path: circle(150vmax at var(--x, 50%) var(--y, 50%));
   }
 
   /* Placer les images et vidéos au-dessus du dark-mode-overlay, sauf le logo */
