@@ -13,7 +13,7 @@
       Twitch et le web. Je dessine aussi bien sur papier qu'en numérique, à Bordeaux ou à distance.
     </p>
 
-    <ImageGallery :image-rows="imageRows" />
+    <ImageGallery :artworks="artworks" order="given" />
 
     <section>
       <h2 class="text-subtitle mb-[2vh] text-highlight font-gasoek"
@@ -104,14 +104,13 @@ import { usePageMeta } from '@/composables/usePageMeta'
 import { usePersonSchema, usePortfolioSchema } from '@/composables/useStructuredData'
 import ImageGallery from '@/components/ImageGallery.vue'
 import { ILLUSTRATIONS } from '@/constants/images'
-import { orderedRows } from '@/composables/useImageLayout'
 import { resolveArtworks } from '@/utils/collection'
 
 // Une ligne de 4 portraits, puis une de 2 paysages
 const SELECTION = ['molitor', 'game-night', 'abyss', 'morning-hunt', 'gladiator', 'legacy']
 const illustrations = resolveArtworks(ILLUSTRATIONS, { links: true })
-const imageRows = orderedRows(
-  SELECTION.flatMap((name) => illustrations.find(({ fileName }) => fileName === name) ?? [])
+const artworks = SELECTION.flatMap(
+  (name) => illustrations.find(({ fileName }) => fileName === name) ?? []
 )
 
 // Add structured data for SEO

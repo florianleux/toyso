@@ -8,7 +8,7 @@
       Cliquez sur une illustration pour voir le détail de son processus de création.
     </p>
 
-    <ImageGallery :image-rows="imageRows" />
+    <ImageGallery :artworks="artworks" />
   </div>
 </template>
 
@@ -17,10 +17,9 @@ import { usePageMeta } from '@/composables/usePageMeta'
 import Breadcrumb from '@/components/Breadcrumb.vue'
 import ImageGallery from '@/components/ImageGallery.vue'
 import { ILLUSTRATIONS } from '@/constants/images'
-import { useImageLayout } from '@/composables/useImageLayout'
 import { resolveArtworks, coverImage } from '@/utils/collection'
 
-const { imageRows } = useImageLayout(resolveArtworks(ILLUSTRATIONS, { links: true }))
+const artworks = resolveArtworks(ILLUSTRATIONS, { links: true })
 
 usePageMeta({
   title: 'Illustrations digitales',

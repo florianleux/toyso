@@ -151,7 +151,7 @@ Capture : voir la n° 6 (le trou entre `</>` et l'enveloppe).
 - **Pages :** `/art/all` surtout, et toute galerie qui mélange les ratios.
 - **Largeur :** ≥ 768px (4 colonnes).
 - **Ce qui casse :** quand une rangée « portrait » est complétée avec des images paysage, ou quand les images portrait n'ont pas toutes le même ratio, les cellules ont des hauteurs différentes. `items-center` les centre verticalement, ce qui laisse des bandes vides au-dessus et en dessous.
-- **Cause :** [`src/composables/useImageLayout.ts:103`](../src/composables/useImageLayout.ts:103) (remplissage d'une rangée portrait par des paysages), et `items-center` dans [`src/components/ImageGallery.vue:6`](../src/components/ImageGallery.vue:6) et 28.
+- **Cause :** [`src/utils/galleryRows.ts:41`](../src/utils/galleryRows.ts:41) (remplissage d'une rangée portrait par des paysages), et `items-center` dans [`src/components/ImageGallery.vue:6`](../src/components/ImageGallery.vue:6).
 - **Correction :** donner un ratio fixe aux cellules (`aspect-[3/4]` en portrait, `aspect-video` en paysage) avec `object-cover`. Autre option : ne jamais mettre de paysage dans une rangée portrait (créer une rangée paysage à la place).
 
 ![Galerie à 1440px](responsive-audit/09-galerie-1440.jpg)

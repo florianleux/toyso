@@ -9,7 +9,7 @@
       Cela me permet de m'exercer sur des sujets inédits et construire des réferences futures.
     </p>
 
-    <ImageGallery :image-rows="imageRows" />
+    <ImageGallery :artworks="artworks" order="shuffled" />
   </div>
 </template>
 
@@ -18,11 +18,9 @@ import { usePageMeta } from '@/composables/usePageMeta'
 import Breadcrumb from '@/components/Breadcrumb.vue'
 import ImageGallery from '@/components/ImageGallery.vue'
 import { STUDIES } from '@/constants/images'
-import { shuffle, useImageLayout } from '@/composables/useImageLayout'
 import { resolveArtworks, coverImage } from '@/utils/collection'
 
-// Mélanger les études de manière aléatoire
-const { imageRows } = useImageLayout(shuffle(resolveArtworks(STUDIES, { links: true })))
+const artworks = resolveArtworks(STUDIES, { links: true })
 
 usePageMeta({
   title: "Planches d'études",

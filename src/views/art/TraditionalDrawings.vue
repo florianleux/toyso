@@ -8,7 +8,7 @@
       J'utilise les feutres à alcools et l'encre.
     </p>
 
-    <ImageGallery :image-rows="imageRows" />
+    <ImageGallery :artworks="artworks" />
   </div>
 </template>
 
@@ -17,10 +17,9 @@ import { usePageMeta } from '@/composables/usePageMeta'
 import Breadcrumb from '@/components/Breadcrumb.vue'
 import ImageGallery from '@/components/ImageGallery.vue'
 import { TRADITIONAL_DRAWINGS } from '@/constants/images'
-import { useImageLayout } from '@/composables/useImageLayout'
 import { resolveArtworks, coverImage } from '@/utils/collection'
 
-const { imageRows } = useImageLayout(resolveArtworks(TRADITIONAL_DRAWINGS))
+const artworks = resolveArtworks(TRADITIONAL_DRAWINGS)
 
 usePageMeta({
   title: 'Dessins traditionnels aux feutres à alcool',

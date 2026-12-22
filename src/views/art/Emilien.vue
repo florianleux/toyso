@@ -23,7 +23,7 @@
       >, son site de quiz décliné en émission mensuelle sur Twitch.
     </p>
 
-    <ImageGallery :image-rows="imageRows" />
+    <ImageGallery :artworks="artworks" order="given" />
   </div>
 </template>
 
@@ -32,10 +32,9 @@ import { usePageMeta } from '@/composables/usePageMeta'
 import Breadcrumb from '@/components/Breadcrumb.vue'
 import ImageGallery from '@/components/ImageGallery.vue'
 import { EMILIEN } from '@/constants/images'
-import { orderedRows } from '@/composables/useImageLayout'
 import { coverImage, resolveArtworks } from '@/utils/collection'
 
-const imageRows = orderedRows(resolveArtworks(EMILIEN))
+const artworks = resolveArtworks(EMILIEN)
 
 usePageMeta({
   title: "Vignettes YouTube et écrans Twitch d'Emilien",

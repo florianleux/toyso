@@ -1,0 +1,64 @@
+import { describe, expect, it } from 'vitest'
+import { createSSRApp, h } from 'vue'
+import { renderToString } from 'vue/server-renderer'
+import { createMemoryHistory } from 'vue-router'
+import ImageGallery from '../ImageGallery.vue'
+import { createAppRouter } from '@/router'
+import type { ResolvedArtwork } from '@/types/artwork'
+
+const art = (
+  fileName: string,
+  ratio: ResolvedArtwork['ratio'],
+  extra: Partial<ResolvedArtwork> = {}
+): ResolvedArtwork => ({
+  fileName,
+  title: fileName,
+  ratio,
+  src: `/test/${fileName}.webp`,
+  alt: fileName,
+  ...extra,
+})
+
+// Balise ouvrante de chaque vignette, dans l'ordre de la page
+async function tiles(props: InstanceType<typeof ImageGallery>['$props']) {
+  const router = createAppRouter(createMemoryHistory())
+  const html = await renderToString(createSSRApp(() => h(ImageGallery, props)).use(router))
+  return html
+    .split(/(?=<(?:a|div)[^>]*artwork-link)/)
+    .slice(1)
+    .map((tile) => ({
+      tag: tile.match(/^<[^>]*>/)![0],
+      alt: tile.match(/alt="([^"]*)"/)![1],
+      sizes: tile.match(/sizes="([^"]*)"/)![1],
+    }))
+}
+
+describe('ImageGallery', () => {
+  it('donne 2 colonnes et des images plus larges aux paysages d’une ligne de paysages', async () => {
+    const [portrait, landscape] = await tiles({
+      artworks: [art('p1', 'portrait'), art('l1', 'landscape')],
+      order: 'given',
+    })
+    expect(portrait!.tag).not.toContain('sm:col-span-2')
+    expect(portrait!.sizes).toBe('(min-width: 768px) 25vw, (min-width: 640px) 50vw, 100vw')
+    expect(landscape!.tag).toContain('sm:col-span-2')
+    expect(landscape!.sizes).toBe('(min-width: 768px) 50vw, 100vw')
+  })
+
+  it('alterne portraits et paysages quand la vue ne donne pas d’ordre', async () => {
+    const rendered = await tiles({ artworks: [art('l1', 'landscape'), art('p1', 'portrait')] })
+    expect(rendered.map(({ alt }) => alt)).toEqual(['p1', 'l1'])
+  })
+
+  it('met un lien et un bandeau aux œuvres qui en ont', async () => {
+    const [linked, banner] = await tiles({
+      artworks: [
+        art('p1', 'portrait', { to: '/art/p1' }),
+        art('p2', 'portrait', { banner: 'Bientôt disponible' }),
+      ],
+    })
+    expect(linked!.tag).toMatch(/^<a .*href="\/art\/p1"/)
+    expect(linked!.tag).not.toContain('data-banner')
+    expect(banner!.tag).toMatch(/^<div .*data-banner="Bientôt disponible"/)
+  })
+})

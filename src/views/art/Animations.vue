@@ -8,7 +8,7 @@
       Chaque animation est dessinée frame par frame sur Procreate.
     </p>
 
-    <ImageGallery :image-rows="imageRows" />
+    <ImageGallery :artworks="artworks" />
   </div>
 </template>
 
@@ -17,10 +17,9 @@ import { usePageMeta } from '@/composables/usePageMeta'
 import Breadcrumb from '@/components/Breadcrumb.vue'
 import ImageGallery from '@/components/ImageGallery.vue'
 import { ANIMATIONS } from '@/constants/images'
-import { useImageLayout } from '@/composables/useImageLayout'
 import { resolveArtworks, coverImage } from '@/utils/collection'
 
-const { imageRows } = useImageLayout(resolveArtworks(ANIMATIONS))
+const artworks = resolveArtworks(ANIMATIONS)
 
 usePageMeta({
   title: 'Animations 2D frame par frame',

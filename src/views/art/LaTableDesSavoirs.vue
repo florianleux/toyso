@@ -18,7 +18,7 @@
       en émission mensuelle sur Twitch.
     </p>
 
-    <ImageGallery :image-rows="imageRows" />
+    <ImageGallery :artworks="artworks" order="given" />
   </div>
 </template>
 
@@ -31,15 +31,14 @@ import {
   LA_TABLE_DES_SAVOIRS_RECHERCHES,
   LA_TABLE_DES_SAVOIRS_THEMES,
 } from '@/constants/images'
-import { orderedRows } from '@/composables/useImageLayout'
 import { coverImage, resolveArtworks } from '@/utils/collection'
 
 // Ordre strict : positions, thèmes, recherches
-const imageRows = orderedRows([
+const artworks = [
   ...resolveArtworks(LA_TABLE_DES_SAVOIRS_POSITIONS),
   ...resolveArtworks(LA_TABLE_DES_SAVOIRS_THEMES),
   ...resolveArtworks(LA_TABLE_DES_SAVOIRS_RECHERCHES),
-])
+]
 
 usePageMeta({
   title: "La Table des Savoirs, mascotte du quiz d'Emilien",

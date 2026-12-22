@@ -28,7 +28,7 @@
       class="w-full h-auto object-cover mb-[1vw]"
     />
 
-    <ImageGallery :image-rows="screenshotRows" />
+    <ImageGallery :artworks="screenshots" />
   </div>
 </template>
 
@@ -38,10 +38,9 @@ import Breadcrumb from '@/components/Breadcrumb.vue'
 import Image from '@/components/Image.vue'
 import ImageGallery from '@/components/ImageGallery.vue'
 import { AHOY_SCREENSHOTS } from '@/constants/images'
-import { useImageLayout } from '@/composables/useImageLayout'
 import { resolveArtworks } from '@/utils/collection'
 
-const { imageRows: screenshotRows } = useImageLayout(resolveArtworks(AHOY_SCREENSHOTS))
+const screenshots = resolveArtworks(AHOY_SCREENSHOTS)
 
 const TITLE_IMAGE = '/ahoy/ahoy-accueil.webp'
 

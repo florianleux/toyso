@@ -1,84 +1,30 @@
 <template>
   <div class="artwork-gallery" :class="{ 'is-hovering': isHovering }">
-    <div v-for="(row, rowIndex) in imageRows" :key="`row-${row.type}-${rowIndex}`" class="mb-[1vw]">
-      <div
-        v-if="row.type === 'portrait'"
-        class="grid grid-cols-1 md:grid-cols-4 sm:grid-cols-2 gap-[1vw] items-center"
+    <div
+      v-for="(row, rowIndex) in rows"
+      :key="rowIndex"
+      class="mb-[1vw] grid grid-cols-1 md:grid-cols-4 sm:grid-cols-2 gap-[1vw] items-center"
+    >
+      <component
+        :is="artwork.to ? RouterLink : 'div'"
+        v-for="{ artwork, span } in row"
+        :key="artwork.src"
+        :to="artwork.to"
+        :data-banner="artwork.banner"
+        class="artwork-link"
+        :class="{ 'sm:col-span-2': span === 2 }"
+        @mouseenter="handleMouseEnter"
+        @mouseleave="handleMouseLeave"
       >
-        <component
-          :is="image.to ? RouterLink : 'div'"
-          v-for="image in row.images"
-          :key="image.fileName"
-          :to="image.to"
-          :data-banner="image.banner"
-          class="artwork-link"
-          @mouseenter="handleMouseEnter"
-          @mouseleave="handleMouseLeave"
-        >
-          <Image
-            :src="image.src"
-            :alt="image.alt"
-            :ratio="image.ratio"
-            lazy
-            :sizes="PORTRAIT_SIZES"
-            class="w-full h-auto object-cover"
-          />
-        </component>
-      </div>
-
-      <div
-        v-else-if="row.type === 'landscape'"
-        class="grid grid-cols-1 md:grid-cols-4 sm:grid-cols-2 gap-[1vw] items-center"
-      >
-        <template
-          v-for="(item, itemIndex) in row.items"
-          :key="
-            item.type === 'landscape'
-              ? item.image?.fileName
-              : item.images?.[0]?.fileName || itemIndex
-          "
-        >
-          <component
-            :is="item.image.to ? RouterLink : 'div'"
-            v-if="item.type === 'landscape' && item.image"
-            :to="item.image.to"
-            :data-banner="item.image.banner"
-            class="artwork-link sm:col-span-2"
-            @mouseenter="handleMouseEnter"
-            @mouseleave="handleMouseLeave"
-          >
-            <Image
-              :src="item.image.src"
-              :alt="item.image.alt"
-              :ratio="item.image.ratio"
-              lazy
-              :sizes="LANDSCAPE_SIZES"
-              class="w-full h-auto object-cover"
-            />
-          </component>
-          <template v-else>
-            <component
-              :is="img.to ? RouterLink : 'div'"
-              v-for="img in item.images"
-              :key="img.fileName"
-              :to="img.to"
-              :data-banner="img.banner"
-              class="artwork-link"
-              @mouseenter="handleMouseEnter"
-              @mouseleave="handleMouseLeave"
-            >
-              <Image
-                :src="img.src"
-                :alt="img.alt"
-                :ratio="img.ratio"
-                lazy
-                :sizes="PORTRAIT_SIZES"
-                class="w-full h-auto object-cover"
-              />
-            </component>
-          </template>
-        </template>
-      </div>
+        <Image
+          :src="artwork.src"
+          :alt="artwork.alt"
+          :ratio="artwork.ratio"
+          lazy
+          :sizes="SIZES[span]"
+          class="w-full h-auto object-cover"
+        />
+      </component>
     </div>
   </div>
 </template>
@@ -88,17 +34,24 @@ import { ref, onBeforeUnmount } from 'vue'
 import { RouterLink } from 'vue-router'
 import Image from '@/components/Image.vue'
 import type { ResolvedArtwork } from '@/types/artwork'
-import type { ImageRow } from '@/composables/useImageLayout'
 import { HOVER_DELAY_MS } from '@/constants/animations'
+import { galleryRows, type GalleryOrder } from '@/utils/galleryRows'
 
-defineProps<{
-  imageRows: ImageRow<ResolvedArtwork>[]
+const { artworks, order = 'alternate' } = defineProps<{
+  artworks: ResolvedArtwork[]
+  order?: GalleryOrder
 }>()
 
-// Largeur des cases de la grille (1, 2 puis 4 colonnes). Une case paysage couvre 2 colonnes :
-// toute la ligne en 2 colonnes, la moitié en 4
-const PORTRAIT_SIZES = '(min-width: 768px) 25vw, (min-width: 640px) 50vw, 100vw'
-const LANDSCAPE_SIZES = '(min-width: 768px) 50vw, 100vw'
+// Une fois par montage, pas dans un computed : un nouveau mélange déplacerait les images
+// sous les yeux du visiteur
+const rows = galleryRows(artworks, order)
+
+// Largeur des cases de la grille (1, 2 puis 4 colonnes), selon leur nombre de colonnes.
+// Une case de 2 colonnes prend toute la ligne en 2 colonnes, la moitié en 4
+const SIZES = {
+  1: '(min-width: 768px) 25vw, (min-width: 640px) 50vw, 100vw',
+  2: '(min-width: 768px) 50vw, 100vw',
+}
 
 const isHovering = ref(false)
 const hoverTimeout = ref<number | null>(null)

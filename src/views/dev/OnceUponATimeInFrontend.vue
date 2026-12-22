@@ -21,7 +21,7 @@
       interne annuelle de Back Market.
     </p>
 
-    <ImageGallery :image-rows="imageRows" />
+    <ImageGallery :artworks="artworks" />
   </div>
 </template>
 
@@ -30,10 +30,9 @@ import { usePageMeta } from '@/composables/usePageMeta'
 import Breadcrumb from '@/components/Breadcrumb.vue'
 import ImageGallery from '@/components/ImageGallery.vue'
 import { ONCE_UPON_A_TIME_IN_FRONTEND } from '@/constants/images'
-import { useImageLayout } from '@/composables/useImageLayout'
 import { resolveArtworks, coverImage } from '@/utils/collection'
 
-const { imageRows } = useImageLayout(resolveArtworks(ONCE_UPON_A_TIME_IN_FRONTEND))
+const artworks = resolveArtworks(ONCE_UPON_A_TIME_IN_FRONTEND)
 
 usePageMeta({
   title: 'Once upon a time in frontend – keynote',

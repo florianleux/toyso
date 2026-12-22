@@ -9,7 +9,7 @@
       J'aime aussi revisiter des personnages célèbres par le biais de fanart.
     </p>
 
-    <ImageGallery :image-rows="imageRows" />
+    <ImageGallery :artworks="artworks" order="shuffled" />
   </div>
 </template>
 
@@ -18,11 +18,9 @@ import { usePageMeta } from '@/composables/usePageMeta'
 import Breadcrumb from '@/components/Breadcrumb.vue'
 import ImageGallery from '@/components/ImageGallery.vue'
 import { CHARACTERS } from '@/constants/images'
-import { shuffle, useImageLayout } from '@/composables/useImageLayout'
 import { resolveArtworks, coverImage } from '@/utils/collection'
 
-// Mélanger les personnages de manière aléatoire
-const { imageRows } = useImageLayout(shuffle(resolveArtworks(CHARACTERS, { links: true })))
+const artworks = resolveArtworks(CHARACTERS, { links: true })
 
 usePageMeta({
   title: 'Character design',

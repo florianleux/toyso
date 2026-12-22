@@ -40,7 +40,7 @@
       personnes.
     </p>
 
-    <ImageGallery :image-rows="slideRows" />
+    <ImageGallery :artworks="slides" />
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-[1vw] my-[1vw]">
       <div v-for="demo in demos" :key="demo.src" class="relative w-full aspect-[16/9]">
@@ -52,7 +52,7 @@
         />
       </div>
     </div>
-    <ImageGallery :image-rows="voteRows" />
+    <ImageGallery :artworks="votes" />
   </div>
 </template>
 
@@ -62,11 +62,10 @@ import Breadcrumb from '@/components/Breadcrumb.vue'
 import ImageGallery from '@/components/ImageGallery.vue'
 import Video from '@/components/Video.vue'
 import { LETS_BUILD_A_LIGHTHOUSE_SLIDES, LETS_BUILD_A_LIGHTHOUSE_VOTES } from '@/constants/images'
-import { useImageLayout } from '@/composables/useImageLayout'
 import { resolveArtworks, coverImage } from '@/utils/collection'
 
-const { imageRows: slideRows } = useImageLayout(resolveArtworks(LETS_BUILD_A_LIGHTHOUSE_SLIDES))
-const { imageRows: voteRows } = useImageLayout(resolveArtworks(LETS_BUILD_A_LIGHTHOUSE_VOTES))
+const slides = resolveArtworks(LETS_BUILD_A_LIGHTHOUSE_SLIDES)
+const votes = resolveArtworks(LETS_BUILD_A_LIGHTHOUSE_VOTES)
 
 // Démos en MP4 : les GIF d'origine pesaient 42 Mo, 7 fois plus
 const demos = [

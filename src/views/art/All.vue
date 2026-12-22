@@ -13,7 +13,7 @@
       pour discuter de votre projet.
     </p>
 
-    <ImageGallery :image-rows="imageRows" />
+    <ImageGallery :artworks="artworks" order="shuffled" />
   </div>
 </template>
 
@@ -22,11 +22,9 @@ import { usePageMeta } from '@/composables/usePageMeta'
 import Breadcrumb from '@/components/Breadcrumb.vue'
 import ImageGallery from '@/components/ImageGallery.vue'
 import { ALL_COLLECTIONS, ILLUSTRATIONS } from '@/constants/images'
-import { shuffle, useImageLayout } from '@/composables/useImageLayout'
 import { resolveArtworks, coverImage } from '@/utils/collection'
 
-// Combiner toutes les collections et les mélanger
-const { imageRows } = useImageLayout(shuffle(ALL_COLLECTIONS.flatMap((c) => resolveArtworks(c))))
+const artworks = ALL_COLLECTIONS.flatMap((c) => resolveArtworks(c))
 
 // SEO
 usePageMeta({
