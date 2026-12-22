@@ -24,5 +24,6 @@ Au build, un rendu SSR des vrais composants exécute les `usePageMeta` de chaque
 ## Conséquences
 
 - Le contenu des pages reste invisible aux robots qui n'exécutent pas le JS (Google l'exécute). Mis à jour le 2026-10-31 : l'extension Prerender de Netlify leur sert maintenant le body, voir [0002](0002-netlify-prerender-body.md).
+- Mis à jour le 2026-12-22 : `/art` garde aussi son body dans le HTML (`STATIC_BODY_PATHS` dans `src/router/paths.ts`). Googlebot est exclu du prérendu Netlify et recevait une page sans texte. Toujours sans hydratation : le client remplace ce body au montage, une fois la route chargée. Les galeries mélangées au hasard restent exclues, leur ordre changerait sous les yeux du visiteur.
 - Ajouter une page publique = l'ajouter dans `src/router/paths.ts`.
 - Passer plus tard au rendu complet reste possible : la liste des routes et l'entrée SSR sont réutilisables.

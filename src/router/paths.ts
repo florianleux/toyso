@@ -27,3 +27,8 @@ export const SITE_PATHS = [
   '/dev/refurbished',
   ...[ILLUSTRATIONS, STUDIES, CHARACTERS, SKETCHBOOKS].flatMap(detailPaths),
 ]
+
+// Pages dont le body est aussi écrit dans le HTML, lisible sans JS par Googlebot (ADR 0001).
+// ponytail: /art seulement, une galerie mélangée au hasard changerait d'ordre au montage ;
+// y ajouter une page quand son rendu est le même au build et dans le navigateur
+export const STATIC_BODY_PATHS = ['/art']

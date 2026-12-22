@@ -30,6 +30,14 @@ export function insertHead(template: string, head: string): string {
   return template.replace('</head>', `${head}</head>`)
 }
 
+const APP_ROOT = '<div id="app"></div>'
+
+// Remplacement par fonction : un « $& » dans le body serait interprété dans une chaîne
+export function insertBody(template: string, body: string): string {
+  if (!template.includes(APP_ROOT)) throw new Error(`Le template HTML n'a pas de ${APP_ROOT}`)
+  return template.replace(APP_ROOT, () => `<div id="app">${body}</div>`)
+}
+
 const TITLE = /<title[^>]*>[^<]+<\/title>/
 
 // Garde du build : une page partagée sans ces balises redonne la carte générique,
@@ -67,6 +75,7 @@ export function unlistedRoutes(routerPaths: string[], sitePaths: string[]): stri
 // et les médias du body
 export interface RenderedPage {
   headTags: string
+  body: string
   modules: string[]
   srcs: string[]
 }

@@ -1,7 +1,7 @@
 /**
  * Entrée du build SSR, lue uniquement par scripts/prerender.ts.
- * Seul le head est gardé : le body est rendu pour exécuter les usePageMeta, puis jeté
- * après en avoir relevé les médias, qui datent la route dans le sitemap.
+ * Le head est gardé. Le body est rendu pour exécuter les usePageMeta et relever les médias,
+ * qui datent la route dans le sitemap ; il n'est écrit que pour STATIC_BODY_PATHS.
  */
 import { createSSRApp } from 'vue'
 import { renderToString } from 'vue/server-renderer'
@@ -9,8 +9,9 @@ import { createMemoryHistory } from 'vue-router'
 import { createHead, renderHeadToString } from '@vueuse/head'
 import App from './App.vue'
 import { createAppRouter } from './router'
-import { SITE_PATHS } from './router/paths'
+import { SITE_PATHS, STATIC_BODY_PATHS } from './router/paths'
 import {
+  insertBody,
   insertHead,
   mediaSrcs,
   missingHeadTags,
@@ -44,6 +45,7 @@ async function renderPage(path: string): Promise<RenderedPage> {
 
   return {
     headTags: (await renderHeadToString(head)).headTags,
+    body,
     modules: [...(context.modules ?? [])],
     srcs: mediaSrcs(body),
   }
@@ -76,7 +78,11 @@ export async function prerender(
       failures.push(`${path} : ${missing.join(', ')}`)
       continue
     }
-    pages.push({ file: routeFile(path), html: insertHead(template, rendered.headTags) })
+    const html = insertHead(template, rendered.headTags)
+    pages.push({
+      file: routeFile(path),
+      html: STATIC_BODY_PATHS.includes(path) ? insertBody(html, rendered.body) : html,
+    })
     if (kind !== 'indexed') continue
 
     const dated = pageLastmod(pageSources(rendered), lastCommit, buildTime)

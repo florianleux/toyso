@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  insertBody,
   insertHead,
   missingHeadTags,
   pageLastmod,
@@ -33,6 +34,18 @@ describe('insertHead', () => {
 
   it("échoue si le template n'a pas de </head>", () => {
     expect(() => insertHead('<html><body></body></html>', '<title>x</title>')).toThrow()
+  })
+})
+
+describe('insertBody', () => {
+  it('écrit le body dans #app, sans interpréter les « $ »', () => {
+    expect(insertBody('<body><div id="app"></div></body>', '<h1>10 $& $1</h1>')).toBe(
+      '<body><div id="app"><h1>10 $& $1</h1></div></body>'
+    )
+  })
+
+  it("échoue si le template n'a pas de #app vide", () => {
+    expect(() => insertBody('<body></body>', '<h1>x</h1>')).toThrow()
   })
 })
 
