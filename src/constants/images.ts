@@ -79,7 +79,7 @@ export const TRADITIONAL_DRAWINGS: ArtworkCollection = {
     { fileName: 'ant-samurai', title: 'Fourmi samouraï', ratio: 'portrait' },
     { fileName: 'smash-team', title: 'Équipe Smash', ratio: 'landscape' },
     { fileName: 'lizard-ranger', title: 'Lézard garde forestier', ratio: 'portrait' },
-    { fileName: 'crossfit', title: 'Champion de crossfit', ratio: 'portrait' },
+    { fileName: 'crossfit', title: 'Mat Fraser', ratio: 'portrait' },
     { fileName: 'gardener', title: 'Jardinier', ratio: 'portrait' },
     { fileName: 'bear', title: 'Ours samouraï', ratio: 'landscape' },
     { fileName: 'mole', title: 'Taupe pèlerine', ratio: 'portrait' },
