@@ -1,7 +1,7 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import type { Artwork, ArtworkCollection } from '@/types/artwork'
-import { findArtwork, imageUrl, randomOtherRoute } from '@/utils/collection'
+import { detailPath, findArtwork, imageUrl, randomOtherRoute } from '@/utils/collection'
 import { usePageMeta, type PageMeta } from '@/composables/usePageMeta'
 
 /**
@@ -15,7 +15,11 @@ export function useArtworkDetail(
 ) {
   const route = useRoute()
 
-  const artwork = computed(() => findArtwork(collection, route.params.id))
+  // Une œuvre sans page détail compte comme introuvable, même si on tape son URL
+  const artwork = computed(() => {
+    const found = findArtwork(collection, route.params.id)
+    return found && detailPath(collection, found) ? found : undefined
+  })
 
   const nextRoute = computed(() => randomOtherRoute(collection, route.params.id))
 

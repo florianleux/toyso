@@ -54,7 +54,7 @@ export function altText(collection: ArtworkCollection, artwork: Artwork): string
 
 export function detailPath(collection: ArtworkCollection, artwork: Artwork): string | undefined {
   // Carnet réduit à sa couverture : rien à feuilleter, pas de page détail
-  if (!collection.detail || artwork.pages === 0) return undefined
+  if (!collection.detail || artwork.noDetail || artwork.pages === 0) return undefined
   return `${collection.detail.basePath}/${artwork.fileName}`
 }
 

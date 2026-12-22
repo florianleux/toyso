@@ -6,6 +6,8 @@ export interface Artwork {
   // (0.webp : la couverture du livre)
   // 0 = couverture seule, pas de page détail
   pages?: number
+  // Œuvre visible dans la galerie seulement (ex. illustration sans croquis, encrage ni timelapse)
+  noDetail?: boolean
 }
 
 export type AltKind =

@@ -31,6 +31,19 @@ describe('detailPaths', () => {
   it("n'ouvre pas de page détail pour un carnet réduit à sa couverture", () => {
     expect(detailPaths(carnets)).toEqual(['/art/sketchbooks/1'])
   })
+
+  it("n'ouvre pas de page détail pour une œuvre noDetail", () => {
+    const illustrations: ArtworkCollection = {
+      folderName: 'illustrations',
+      altKind: 'illustration',
+      detail: { basePath: '/art/illustrations', routeName: 'illustration' },
+      artworks: [
+        { fileName: 'abyss', title: 'Abyss', ratio: 'portrait' },
+        { fileName: 'ebibi', title: 'Ebibi', ratio: 'portrait', noDetail: true },
+      ],
+    }
+    expect(detailPaths(illustrations)).toEqual(['/art/illustrations/abyss'])
+  })
 })
 
 describe('randomOtherRoute', () => {
