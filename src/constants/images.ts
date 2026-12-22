@@ -463,6 +463,7 @@ export const SKETCHBOOKS: ArtworkCollection = {
     { fileName: '9', title: '', ratio: 'portrait', pages: 117 },
     { fileName: '10', title: '', ratio: 'portrait', pages: 123 },
     { fileName: '11', title: '', ratio: 'portrait', pages: 0 },
+    { fileName: '12', title: '', ratio: 'portrait', pages: 121 },
   ],
 }
 

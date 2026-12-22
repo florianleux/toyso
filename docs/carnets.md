@@ -77,7 +77,7 @@ gauche, bas droite). `0` = coin franc : côté reliure (normal), ou pas de fond 
 
 ## Couverture de la grille (nouveau carnet)
 
-Les 11 carnets ont déjà leur image de grille, `public/sketchbooks/<id>.webp`. Pour un 12e carnet :
+Les 12 carnets ont déjà leur image de grille, `public/sketchbooks/<id>.webp`. Pour un 13e carnet :
 
 - photo du carnet fermé, détourée (png transparent) ;
 - recadrée au carnet (`sharp().trim()`) ;

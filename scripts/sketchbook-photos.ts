@@ -70,6 +70,8 @@ interface Config {
   // abscisse en haut et en bas de la photo tournée
   left?: Record<string, [number, number]>
   right?: Record<string, [number, number]>
+  // Px de photo à retirer en plus en bas, quand une feuille du dessous y dépasse
+  bottom?: Record<string, number>
 }
 
 const { values, positionals } = parseArgs({
@@ -412,7 +414,13 @@ function outerEdge(
 }
 
 // Une page de la photo -> surface à plat
-function flatten(photo: Photo, spine: Curve, { outer, kraft }: OuterEdge, side: 'left' | 'right') {
+function flatten(
+  photo: Photo,
+  spine: Curve,
+  { outer, kraft }: OuterEdge,
+  side: 'left' | 'right',
+  trim: number
+) {
   const { height } = photo
   const isLeft = side === 'left'
   const middle = Math.round(height / 2)
@@ -452,7 +460,7 @@ function flatten(photo: Photo, spine: Curve, { outer, kraft }: OuterEdge, side: 
   const rightX = (y: number) => (isLeft ? spine(y) - 8 : outer(y) - IN - 3)
   // Les feuilles du dessous dépassent aussi un peu en haut et en bas
   const topY = (x: number) => top(x) + 2 * IN
-  const bottomY = (x: number) => bottom(x) - 2 * IN
+  const bottomY = (x: number) => bottom(x) - 2 * IN - trim
   const { toPhoto, corners } = surface(leftX, rightX, topY, bottomY, middle)
   const [tl, tr, br, bl] = corners
   const size = [rightX(middle) - leftX(middle), bl[1] / 2 + br[1] / 2 - tl[1] / 2 - tr[1] / 2]
@@ -689,10 +697,11 @@ async function writePage(
   spine: Curve,
   edge: OuterEdge,
   side: 'left' | 'right',
-  n: number
+  n: number,
+  trim: number
 ) {
   const { kraft, pageSaturation } = edge
-  const { toPhoto, size, corners } = flatten(photo, spine, edge, side)
+  const { toPhoto, size, corners } = flatten(photo, spine, edge, side, trim)
   const page = resample(photo, toPhoto)
   const { field, paper } = paperField(page, kraft, side)
   const pixels = Buffer.alloc(W * H * 4)
@@ -815,7 +824,8 @@ for (const [k, { file, n }] of spreads.entries()) {
   console.log(
     `photo ${n}  ${basename(file)}  reliure ${Math.round(spine(0))} à ${Math.round(spine(photo.height))}`
   )
-  await writePage(photo, spine, left, 'left', 2 * k + 1)
-  await writePage(photo, spine, right, 'right', 2 * k + 2)
+  const trim = config.bottom?.[n] ?? 0
+  await writePage(photo, spine, left, 'left', 2 * k + 1, trim)
+  await writePage(photo, spine, right, 'right', 2 * k + 2, trim)
 }
 console.log(`\n${count} pages : mettre pages: ${count} au carnet ${id}`)

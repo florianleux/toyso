@@ -30,6 +30,7 @@ Importe un carnet photographié au téléphone sur le site, en local. Carnet : <
    | `turn`           | quart de tour horaire par photo : `{ "180": "6-14,16", "270": "1-5" }`                                   |
    | `coverTurn`      | la même chose pour `couverture/` : `{ "recto": 270 }`                                                    |
    | `left`, `right`  | bord extérieur relevé à la main : `{ "43": [242, 316] }`, abscisse en haut et en bas de la photo tournée |
+   | `bottom`         | px de photo à retirer en plus en bas, quand une feuille du dessous y dépasse : `{ "41": 10 }`            |
 
 4. **Essai** sur 3 photos (début, milieu, fin), hors de `public/` :
    `node scripts/sketchbook-photos.ts <ID> <DOSSIER> --only 2,32,62 --output <dossier temporaire>`
