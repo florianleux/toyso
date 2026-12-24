@@ -18,6 +18,7 @@
     v-bind="PLACEHOLDER_SIZES[ratio]"
     data-no-lastmod
     v-show="isLoading"
+    :alt
     :class
   />
 </template>

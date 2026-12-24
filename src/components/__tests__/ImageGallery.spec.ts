@@ -1,10 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { createSSRApp, h } from 'vue'
 import { renderToString } from 'vue/server-renderer'
-import { createMemoryHistory } from 'vue-router'
+import { createHead } from '@vueuse/head'
+import { createMemoryHistory, RouterView } from 'vue-router'
+import { controlNames } from './accessibleNames'
 import ImageGallery from '../ImageGallery.vue'
+import { CHARACTERS, ILLUSTRATIONS, STUDIES } from '@/constants/images'
 import { createAppRouter } from '@/router'
 import type { ResolvedArtwork } from '@/types/artwork'
+import { detailPaths } from '@/utils/collection'
 
 const art = (
   fileName: string,
@@ -61,4 +65,20 @@ describe('ImageGallery', () => {
     expect(linked!.tag).not.toContain('data-banner')
     expect(banner!.tag).toMatch(/^<div .*data-banner="Bientôt disponible"/)
   })
+
+  it.each([
+    { path: '/art/studies', collection: STUDIES },
+    { path: '/art/illustrations', collection: ILLUSTRATIONS },
+    { path: '/art/characters', collection: CHARACTERS },
+  ])(
+    '$path : chaque lien a un nom avant le chargement des images',
+    async ({ path, collection }) => {
+      const router = createAppRouter(createMemoryHistory())
+      await router.push(path)
+      const html = await renderToString(createSSRApp(RouterView).use(router).use(createHead()))
+      const names = controlNames(html)
+      expect(names.length).toBeGreaterThanOrEqual(detailPaths(collection).length)
+      expect(names).not.toContain('')
+    }
+  )
 })
