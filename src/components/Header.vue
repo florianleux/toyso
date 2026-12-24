@@ -7,13 +7,13 @@
       </router-link>
       <span class="hidden md:block mr-[5vw] text-body font-gasoek">florian <br />
         leux</span>
-      <router-link :to="{ name: 'art' }"
+      <router-link :to="{ name: 'art' }" :aria-label="t('breadcrumb.art')"
         class="flex items-center gap-1 hover:scale-120 transition-all hover:text-[var(--color-highlight)]">
         <span class="hidden md:inline text-body font-gasoek">art</span>
         <Palette :size="36" :stroke-width="1.8" class="md:ml-[5px] translate-y-[3px]" />
       </router-link>
       <span class="hidden md:block text-body font-gasoek mx-[1vw]"> & </span>
-      <router-link :to="{ name: 'dev' }"
+      <router-link :to="{ name: 'dev' }" :aria-label="t('breadcrumb.dev')"
         class="flex items-center gap-1 hover:scale-120 transition-all hover:text-[var(--color-highlight)]">
         <span class="hidden md:inline text-body font-gasoek">dev</span>
         <CodeXml :size="36" :stroke-width="1.8" class="md:ml-[5px] translate-y-[3px]" />
