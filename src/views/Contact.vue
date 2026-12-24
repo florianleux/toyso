@@ -20,7 +20,13 @@
     </template>
     <div class="max-w-4xl mx-auto">
       <div v-if="formSubmitted" class="mt-[15vh] rounded-lg text-center">
-        <h3 class="text-xl text-subtitle mb-2 text-(--color-highlight)">{{ t('contact.sent') }}</h3>
+        <h2
+          ref="sentHeading"
+          tabindex="-1"
+          class="text-xl text-subtitle mb-2 text-(--color-highlight) outline-none"
+        >
+          {{ t('contact.sent') }}
+        </h2>
         <p class="text-body font-dm">
           {{ t('contact.thanks') }}
         </p>
@@ -126,7 +132,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref, watch } from 'vue'
+import { nextTick, onMounted, ref, useTemplateRef, watch } from 'vue'
 import { usePageMeta } from '@/composables/usePageMeta'
 import { t } from '@/i18n'
 import { usePersonSchema } from '@/composables/useStructuredData'
@@ -153,6 +159,7 @@ watch(formData, (draft) => sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draf
 
 const formSubmitted = ref(false)
 const isSubmitting = ref(false)
+const sentHeading = useTemplateRef('sentHeading')
 
 // Handle form submission
 const handleSubmit = async (event: Event) => {
@@ -176,6 +183,9 @@ const handleSubmit = async (event: Event) => {
 
     formSubmitted.value = true
     formData.value = { ...EMPTY_FORM }
+    // Le formulaire disparaît avec le bouton qui avait le focus : le lecteur d'écran lit le titre
+    await nextTick()
+    sentHeading.value?.focus()
   } catch (error) {
     console.error('Form submission error:', error)
     alert(t('contact.error'))

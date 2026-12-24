@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { fileURLToPath, URL } from 'node:url'
 
 import { defineConfig } from 'vite'
@@ -29,4 +30,7 @@ export default defineConfig(({ isSsrBuild }) => ({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  // Par défaut, Vitest compile les composants pour le rendu serveur, sans leurs événements.
+  // Les tests de src/views/ envoient un formulaire : compilés pour le navigateur
+  test: { testTransformMode: { web: ['**/src/views/__tests__/*'] } },
 }))
