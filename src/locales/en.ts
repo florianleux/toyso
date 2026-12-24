@@ -3,6 +3,8 @@ import type fr from './fr'
 // Mêmes clés que fr.ts : vérifié par type-check
 const en: typeof fr = {
   header: {
+    skip: 'Skip to content',
+    nav: 'Main menu',
     logo: 'Toyso logo',
     contact: 'Contact me',
     dark: 'Switch to dark mode',

@@ -3,6 +3,8 @@
 // Les titres des œuvres sont dans constants/images.ts
 export default {
   header: {
+    skip: 'Aller au contenu',
+    nav: 'Menu principal',
     logo: 'Logo toyso',
     contact: 'Contactez-moi',
     dark: 'Activer le mode sombre',
