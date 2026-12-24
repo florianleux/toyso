@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { compile } from 'tailwindcss'
-import { createRenderer } from 'vue'
+import { createRenderer, nextTick } from 'vue'
 import { createMemoryHistory } from 'vue-router'
 import { createHead } from '@vueuse/head'
 
@@ -99,6 +99,9 @@ const MESSAGE = {
   message: 'Bonjour, un site pour mon studio ?',
 }
 
+// Contenu de sessionStorage, gardé d'une ouverture de la page à l'autre dans un même test
+const storage = new Map<string, string>()
+
 // Aucun vrai message ne part : answer remplace la réponse du serveur
 async function openContact(
   answer: () => Promise<Response> = async () => new Response(),
@@ -109,7 +112,10 @@ async function openContact(
   page = { body, activeElement: body, documentElement: { lang } }
   const alert = vi.fn()
   vi.stubGlobal('document', page)
-  vi.stubGlobal('sessionStorage', { getItem: () => null, setItem: () => {} })
+  vi.stubGlobal('sessionStorage', {
+    getItem: (key: string) => storage.get(key) ?? null,
+    setItem: (key: string, value: string) => storage.set(key, value),
+  })
   vi.stubGlobal('alert', alert)
   vi.stubGlobal('fetch', answer)
   // Le vrai FormData refuse un faux formulaire. Son contenu ne compte pas ici
@@ -123,15 +129,18 @@ async function openContact(
   const find = (matches: (element: FakeElement) => boolean) => body.all().find(matches)!
   const fields = () =>
     Object.keys(MESSAGE).map((name) => find(({ attributes }) => attributes.name === name))
+  const fill = () =>
+    fields().forEach((field, i) => {
+      field.value = Object.values(MESSAGE)[i]!
+      field.listeners[field.tag === 'select' ? 'change' : 'input']!({ target: field })
+    })
 
   return {
     alert,
+    fill,
     texts: () => fields().map((field) => field?.value),
     send: async () => {
-      fields().forEach((field, i) => {
-        field.value = Object.values(MESSAGE)[i]!
-        field.listeners[field.tag === 'select' ? 'change' : 'input']!({ target: field })
-      })
+      fill()
       find(({ tag }) => tag === 'button').focus()
       const form = find(({ tag }) => tag === 'form')
       await form.listeners.submit!({ target: [], preventDefault: () => {} })
@@ -184,6 +193,7 @@ const lowestContrast = (css: string, color: number[], opacity = 1) =>
   )
 
 afterEach(() => {
+  storage.clear()
   vi.unstubAllGlobals()
   vi.restoreAllMocks()
 })
@@ -218,6 +228,25 @@ describe('formulaire de contact', () => {
       expect(texts()).toEqual(Object.values(MESSAGE))
     }
   )
+
+  it("le navigateur propose le nom et l'email enregistrés, dans ces deux champs seulement", async () => {
+    await openContact()
+    const fields = page.body.all().filter(({ attributes }) => 'autocomplete' in attributes)
+    expect(fields.map(({ attributes }) => [attributes.id, attributes.autocomplete])).toEqual([
+      ['name', 'name'],
+      ['email', 'email'],
+    ])
+  })
+
+  it('changer de langue recharge la page : le formulaire garde les textes saisis', async () => {
+    const { fill } = await openContact()
+    fill()
+    await nextTick()
+    const { texts } = await openContact(undefined, 'en')
+    await nextTick()
+    expect(page.body.textContent).toContain('required field')
+    expect(texts()).toEqual(Object.values(MESSAGE))
+  })
 
   it('chaque placeholder a un contraste de 4,5 au moins, en clair et en sombre', async () => {
     await openContact()

@@ -63,6 +63,7 @@
             id="name"
             type="text"
             name="name"
+            autocomplete="name"
             v-model="formData.name"
             required
             class="w-full px-4 py-3 bg-transparent border border-current rounded-lg focus:outline-none focus:ring-2 focus:ring-current font-dm placeholder:text-current/70"
@@ -79,6 +80,7 @@
             id="email"
             type="email"
             name="email"
+            autocomplete="email"
             v-model="formData.email"
             required
             class="w-full px-4 py-3 bg-transparent border border-current rounded-lg focus:outline-none focus:ring-2 focus:ring-current font-dm placeholder:text-current/70"
