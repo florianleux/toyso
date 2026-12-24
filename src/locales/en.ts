@@ -234,7 +234,10 @@ const en: typeof fr = {
   sketchbook: {
     kicker: 'flip through',
     label: 'Sketchbook no. {n}',
-    hint: 'Click the edge of a page to turn it',
+    hint: 'Click the edge of a page to turn it, or use the arrow keys',
+    role: 'flipbook',
+    page: 'Page {n} of {total}',
+    pan: 'Drag to move',
     more: 'Flip through [another sketchbook](next) or go back to the [sketchbooks](sketchbooks)',
     back: 'Go back to the [sketchbooks](sketchbooks)',
     notFound: 'Sketchbook not found',

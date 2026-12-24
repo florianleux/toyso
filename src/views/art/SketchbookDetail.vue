@@ -13,13 +13,18 @@
       <!-- Le livre s'ajuste dans ce cadre en gardant les proportions des pages.
            z-2 : au-dessus du calque du mode sombre, comme les img (style.css).
            drop-shadow : suit la forme du livre (pas le cadre), pour voir les bords des pages blanches.
-           outline-none : zinejs rend le cadre focusable, sans contour de focus autour.
+           Focus au clavier : zinejs rend le livre focusable, mais le contour est sur ce cadre. Sur
+           mobile, un contour sur le livre serait coupé par le cadre.
            Mobile : le livre ouvert fait deux fois la largeur de l'écran, décalé à gauche, et seule
            la page de droite se voit. Le verso d'une page n'apparaît qu'en la tournant. Une page
            seule (couverture, dernière page) est centrée par zinejs : le livre glisse pour la montrer -->
-      <div class="relative z-2 max-sm:overflow-hidden">
+      <div
+        class="relative z-2 max-sm:overflow-hidden has-focus-visible:outline-3 has-focus-visible:outline-(--color-highlight)"
+      >
         <div
           ref="book"
+          role="group"
+          :aria-label="label"
           class="w-full h-[85vh] max-sm:w-[200%] max-sm:h-auto max-sm:aspect-[3/2] transition-transform duration-[800ms] drop-shadow-[0_4px_14px_rgb(0_0_0/0.3)] outline-none"
           :class="lonePage ? 'max-sm:-translate-x-1/4' : 'max-sm:-translate-x-1/2'"
           @pointerdown.capture="onPointer"
@@ -133,6 +138,12 @@ async function mountBook() {
     controls: false,
     // Clic droit : menu du navigateur, pas celui de zinejs (zoom, partage…)
     contextMenu: false,
+    // En anglais par défaut. Les autres textes de zinejs ne s'affichent pas avec ces options
+    strings: {
+      roledescription: t('sketchbook.role'),
+      pageAnnounce: (n, total) => t('sketchbook.page', { n, total }),
+      panHint: t('sketchbook.pan'),
+    },
   })
   // Le livre glisse pendant que la page tourne, vers la vue d'arrivée
   zine.on('flipStart', ({ to }) => (lonePage.value = isLone(to)))

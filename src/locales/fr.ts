@@ -240,7 +240,12 @@ export default {
   sketchbook: {
     kicker: 'feuilletez le',
     label: 'Carnet n°{n}',
-    hint: "Cliquez sur le bord d'une page pour la tourner",
+    hint: "Cliquez sur le bord d'une page pour la tourner, ou utilisez les flèches du clavier",
+    // Lus par un lecteur d'écran : le rôle du livre, puis la page à chaque changement
+    role: 'livre à feuilleter',
+    page: 'Page {n} sur {total}',
+    // Affiché sur le livre au premier zoom
+    pan: 'Glissez pour vous déplacer',
     more: 'Feuilletez [un autre carnet](next) ou revenez à la liste des [carnets](sketchbooks)',
     back: 'Revenez à la liste des [carnets](sketchbooks)',
     notFound: 'Carnet non trouvé',
