@@ -49,10 +49,15 @@
           </label>
         </p>
 
+        <p class="font-dm">
+          <span class="text-highlight">*</span>
+          {{ t('contact.required') }}
+        </p>
+
         <div>
           <label for="name" class="block text-body font-dm mb-2">
             {{ t('contact.name') }}
-            <span class="text-red-500">*</span>
+            <span class="text-highlight">*</span>
           </label>
           <input
             id="name"
@@ -60,7 +65,7 @@
             name="name"
             v-model="formData.name"
             required
-            class="w-full px-4 py-3 bg-transparent border border-current rounded-lg focus:outline-none focus:ring-2 focus:ring-current font-dm"
+            class="w-full px-4 py-3 bg-transparent border border-current rounded-lg focus:outline-none focus:ring-2 focus:ring-current font-dm placeholder:text-current/70"
             :placeholder="t('contact.namePlaceholder')"
           />
         </div>
@@ -68,7 +73,7 @@
         <div>
           <label for="email" class="block text-body font-dm mb-2">
             {{ t('contact.email') }}
-            <span class="text-red-500">*</span>
+            <span class="text-highlight">*</span>
           </label>
           <input
             id="email"
@@ -76,7 +81,7 @@
             name="email"
             v-model="formData.email"
             required
-            class="w-full px-4 py-3 bg-transparent border border-current rounded-lg focus:outline-none focus:ring-2 focus:ring-current font-dm"
+            class="w-full px-4 py-3 bg-transparent border border-current rounded-lg focus:outline-none focus:ring-2 focus:ring-current font-dm placeholder:text-current/70"
             :placeholder="t('contact.emailPlaceholder')"
           />
         </div>
@@ -84,7 +89,7 @@
         <div>
           <label for="subject" class="block text-body font-dm mb-2">
             {{ t('contact.subject') }}
-            <span class="text-red-500">*</span>
+            <span class="text-highlight">*</span>
           </label>
           <select
             id="subject"
@@ -104,7 +109,7 @@
         <div>
           <label for="message" class="block text-body font-dm mb-2">
             {{ t('contact.message') }}
-            <span class="text-red-500">*</span>
+            <span class="text-highlight">*</span>
           </label>
           <textarea
             id="message"
@@ -112,7 +117,7 @@
             v-model="formData.message"
             required
             rows="6"
-            class="w-full px-4 py-3 bg-transparent border border-current rounded-lg focus:outline-none focus:ring-2 focus:ring-current font-dm resize-none"
+            class="w-full px-4 py-3 bg-transparent border border-current rounded-lg focus:outline-none focus:ring-2 focus:ring-current font-dm resize-none placeholder:text-current/70"
             :placeholder="t('contact.messagePlaceholder')"
           ></textarea>
         </div>

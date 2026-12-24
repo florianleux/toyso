@@ -74,6 +74,7 @@ export default {
     both: 'Et bien entendu, je peux combiner mes deux métiers pour un projet complet!',
     sent: 'Message envoyé !',
     thanks: 'Merci pour votre message. Je vous répondrai dans les plus brefs délais.',
+    required: 'champ obligatoire',
     name: 'Nom',
     namePlaceholder: 'Votre nom',
     email: 'Email',

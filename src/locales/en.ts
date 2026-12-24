@@ -72,6 +72,7 @@ const en: typeof fr = {
     both: 'And of course, I can do both jobs on the same project!',
     sent: 'Message sent!',
     thanks: "Thanks for your message. I'll get back to you as soon as I can.",
+    required: 'required field',
     name: 'Name',
     namePlaceholder: 'Your name',
     email: 'Email',

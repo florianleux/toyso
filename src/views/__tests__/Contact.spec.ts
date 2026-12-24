@@ -1,4 +1,7 @@
+import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { compile } from 'tailwindcss'
 import { createRenderer } from 'vue'
 import { createMemoryHistory } from 'vue-router'
 import { createHead } from '@vueuse/head'
@@ -97,9 +100,13 @@ const MESSAGE = {
 }
 
 // Aucun vrai message ne part : answer remplace la réponse du serveur
-async function openContact(answer: () => Promise<Response>) {
+async function openContact(
+  answer: () => Promise<Response> = async () => new Response(),
+  lang: 'fr' | 'en' = 'fr'
+) {
+  vi.resetModules()
   const body = new FakeElement('body')
-  page = { body, activeElement: body, documentElement: { lang: 'fr' } }
+  page = { body, activeElement: body, documentElement: { lang } }
   const alert = vi.fn()
   vi.stubGlobal('document', page)
   vi.stubGlobal('sessionStorage', { getItem: () => null, setItem: () => {} })
@@ -108,7 +115,7 @@ async function openContact(answer: () => Promise<Response>) {
   // Le vrai FormData refuse un faux formulaire. Son contenu ne compte pas ici
   vi.stubGlobal('FormData', Map)
 
-  // Importés ici : i18n.ts lit la langue dans document
+  // Importés ici, et rechargés à chaque test : i18n.ts lit la langue dans document une seule fois
   const { createAppRouter } = await import('@/router')
   const { default: Contact } = await import('../Contact.vue')
   createApp(Contact).use(createAppRouter(createMemoryHistory())).use(createHead()).mount(body)
@@ -132,6 +139,50 @@ async function openContact(answer: () => Promise<Response>) {
   }
 }
 
+// CSS du site, avec celui que Tailwind génère pour les classes de ces éléments
+async function cssOf(elements: FakeElement[]) {
+  const { resolve } = createRequire(import.meta.url)
+  const read = (path: string) => readFileSync(path, 'utf8')
+  const { build } = await compile(read(resolve('../../style.css')), {
+    loadStylesheet: async (id) => {
+      const path = resolve(`${id}/index.css`)
+      return { path, base: '', content: read(path) }
+    },
+  })
+  return build(elements.flatMap(({ attributes }) => String(attributes.class ?? '').split(' ')))
+}
+
+// Couleur d'une variable de style.css, en [rouge, vert, bleu]
+const colorOf = (css: string, variable: string) =>
+  new RegExp(`${variable}: #(..)(..)(..);`)
+    .exec(css)!
+    .slice(1)
+    .map((hex) => parseInt(hex, 16))
+
+// Formule de contraste des WCAG
+const luminance = (color: number[]) => {
+  const [r, g, b] = color.map((value) =>
+    value / 255 <= 0.04045 ? value / 255 / 12.92 : ((value / 255 + 0.055) / 1.055) ** 2.4
+  )
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!
+}
+const contrast = (a: number[], b: number[]) => {
+  const [dark, light] = [luminance(a), luminance(b)].sort((x, y) => x - y)
+  return (light! + 0.05) / (dark! + 0.05)
+}
+
+// Plus petit contraste d'un texte sur le fond du site et les lignes de sa grille, en clair et en
+// sombre : le mode sombre inverse les couleurs de l'écran
+const lowestContrast = (css: string, color: number[], opacity = 1) =>
+  Math.min(
+    ...['--color-background', '--color-grid-line', '--color-grid-line-alt'].flatMap((variable) => {
+      const background = colorOf(css, variable)
+      const text = color.map((value, i) => value * opacity + background[i]! * (1 - opacity))
+      const invert = (rgb: number[]) => rgb.map((value) => 255 - value)
+      return [contrast(text, background), contrast(invert(text), invert(background))]
+    })
+  )
+
 afterEach(() => {
   vi.unstubAllGlobals()
   vi.restoreAllMocks()
@@ -139,13 +190,13 @@ afterEach(() => {
 
 describe('formulaire de contact', () => {
   it('message envoyé : le focus passe sur le titre « Message envoyé ! »', async () => {
-    const { send } = await openContact(async () => new Response())
+    const { send } = await openContact()
     await send()
     expect(page.activeElement.textContent).toBe('Message envoyé !')
   })
 
   it('message envoyé : ce titre est un <h2>, sous le <h1> de la page', async () => {
-    const { send } = await openContact(async () => new Response())
+    const { send } = await openContact()
     await send()
     const headings = page.body.all().filter(({ tag }) => /^h[1-6]$/.test(tag))
     expect(headings.map(({ tag, textContent }) => [tag, textContent])).toEqual([
@@ -167,4 +218,47 @@ describe('formulaire de contact', () => {
       expect(texts()).toEqual(Object.values(MESSAGE))
     }
   )
+
+  it('chaque placeholder a un contraste de 4,5 au moins, en clair et en sombre', async () => {
+    await openContact()
+    const fields = page.body.all().filter(({ attributes }) => attributes.placeholder)
+    expect(fields).toHaveLength(3)
+    for (const field of fields) {
+      const css = await cssOf([field])
+      // La dernière règle l'emporte : celle d'une classe, sinon les 50 % par défaut de Tailwind
+      const rules = [...css.matchAll(/::placeholder \{[^}]*currentcolor (\d+)%/g)]
+      const opacity = Number(rules.at(-1)![1]) / 100
+      const name = String(field.attributes.name)
+      expect(
+        lowestContrast(css, colorOf(css, '--color-text'), opacity),
+        name
+      ).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+
+  it('chaque astérisque a un contraste de 4,5 au moins, en clair et en sombre', async () => {
+    await openContact()
+    const asterisks = page.body.all().filter(({ text }) => text === '*')
+    // Un par champ et celui de la légende
+    expect(asterisks).toHaveLength(5)
+    const css = await cssOf(asterisks)
+    for (const { attributes } of asterisks) {
+      const rule = new RegExp(`\\.${attributes.class} \\{\\s*color: var\\((.+)\\)`).exec(css)!
+      expect(lowestContrast(css, colorOf(css, rule[1]!))).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+
+  it.each([
+    { lang: 'fr', legend: '* champ obligatoire' },
+    { lang: 'en', legend: '* required field' },
+  ] as const)('$lang : $legend est écrit avant le premier champ', async ({ lang, legend }) => {
+    await openContact(undefined, lang)
+    const elements = page.body.all()
+    const legendIndex = elements.findIndex(
+      ({ textContent, tag }) => tag === 'p' && textContent === legend
+    )
+    const firstField = elements.findIndex(({ attributes }) => 'required' in attributes)
+    expect(legendIndex).toBeGreaterThan(-1)
+    expect(legendIndex).toBeLessThan(firstField)
+  })
 })
