@@ -23,14 +23,14 @@
 
       <div class="flex items-center gap-[3vw] sm:gap-4">
         <a href="https://www.linkedin.com/in/florian-leux-255b9384/" target="_blank" rel="noopener noreferrer"
-          aria-label="LinkedIn" title="LinkedIn">
+          aria-label="LinkedIn" title="LinkedIn" class="hidden sm:block">
           <Linkedin :size="36" :stroke-width="1.8"
-            class="hidden sm:block hover:cursor-pointer hover:scale-150 transition-all text-[var(--color-text)] hover:text-[var(--color-highlight)]" />
+            class="hover:cursor-pointer hover:scale-150 transition-all text-[var(--color-text)] hover:text-[var(--color-highlight)]" />
         </a>
         <a href="https://github.com/florianleux" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
-          title="GitHub">
+          title="GitHub" class="hidden sm:block">
           <Github :size="36" :stroke-width="1.8"
-            class="hidden sm:block hover:cursor-pointer hover:scale-150 transition-all text-[var(--color-text)] hover:text-[var(--color-highlight)]" />
+            class="hover:cursor-pointer hover:scale-150 transition-all text-[var(--color-text)] hover:text-[var(--color-highlight)]" />
         </a>
         <router-link :to="{ name: 'contact' }" :aria-label="t('header.contact')" :title="t('header.contact')">
           <Mail :size="36" :stroke-width="1.8"

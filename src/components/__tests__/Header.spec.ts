@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createSSRApp } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { createMemoryHistory } from 'vue-router'
-import { controlNames } from './accessibleNames'
+import { controlNames, emptyControlNames } from './accessibleNames'
 
 // La langue est lue une seule fois, à l'import d'i18n.ts : modules rechargés pour chaque langue
 async function renderHeader(lang: string) {
@@ -49,6 +49,23 @@ describe('Header', () => {
     },
   ])('$lang : chaque lien et bouton a un nom, sans le texte masqué', async ({ lang, expected }) => {
     expect(controlNames(await renderHeader(lang))).toEqual(expected)
+  })
+
+  it('masque LinkedIn et GitHub sous 640px sans laisser de lien vide', async () => {
+    const html = await renderHeader('fr')
+    expect(emptyControlNames(html)).toEqual([])
+
+    const hiddenBelow640 = html.match(/<a [^>]*class="hidden sm:block"[^>]*>/g) ?? []
+    expect(hiddenBelow640.map((link) => link.match(/aria-label="(.*?)"/)?.[1])).toEqual([
+      'LinkedIn',
+      'GitHub',
+    ])
+  })
+
+  it('un lien vide a tout son contenu masqué, sans être masqué lui-même', () => {
+    const icon = '<svg class="hidden sm:block"></svg>'
+    const html = `<a aria-label="vide">${icon}</a><a aria-label="masqué" class="hidden sm:block">${icon}</a><a aria-label="art">${icon}<svg></svg></a>`
+    expect(emptyControlNames(html)).toEqual(['vide'])
   })
 
   it.each([

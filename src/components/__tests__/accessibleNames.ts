@@ -29,10 +29,16 @@ const accessibleName = (node: Node): string =>
 const controls = (node: Node): Node[] =>
   node.tag === 'a' || node.tag === 'button' ? [node] : (node.children ?? []).flatMap(controls)
 
+const parseHtml = (html: string) =>
+  parse(`<template>${html}</template>`, { templateParseOptions: { comments: false } }).descriptor
+    .template!.ast as Node
+
 // Nom de chaque lien et bouton du HTML, tel qu'un lecteur d'écran le lit
-export function controlNames(html: string): string[] {
-  const { descriptor } = parse(`<template>${html}</template>`, {
-    templateParseOptions: { comments: false },
-  })
-  return controls(descriptor.template!.ast as Node).map(accessibleName)
-}
+export const controlNames = (html: string): string[] =>
+  controls(parseHtml(html)).map(accessibleName)
+
+// Nom des liens et boutons qui prennent le focus alors que tout leur contenu est masqué
+export const emptyControlNames = (html: string): string[] =>
+  controls(parseHtml(html))
+    .filter((control) => !isHidden(control) && (control.children ?? []).every(isHidden))
+    .map(accessibleName)
