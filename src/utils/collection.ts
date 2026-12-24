@@ -68,7 +68,10 @@ export function resolveArtworks(
 ): ResolvedArtwork[] {
   return collection.artworks.map((artwork) => ({
     ...artwork,
-    src: imageUrl(collection, artwork),
+    src: collection.video
+      ? `/${collection.folderName}/${artwork.fileName}.mp4`
+      : imageUrl(collection, artwork),
+    video: collection.video,
     alt: altText(collection, artwork),
     to: links ? detailPath(collection, artwork) : undefined,
   }))

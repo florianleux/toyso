@@ -23,6 +23,9 @@ export interface ArtworkCollection {
   folderName: string
   artworks: Artwork[]
   altKind: AltKind
+  // Œuvres animées : la galerie lit /<folderName>/<fileName>.mp4, avec un bouton pause.
+  // La première œuvre garde aussi son .webp, l'image de partage de la collection
+  video?: boolean
   // Présents seulement pour les collections qui ont une page détail par œuvre
   detail?: {
     basePath: string
@@ -30,10 +33,12 @@ export interface ArtworkCollection {
   }
 }
 
-// Une œuvre prête à afficher : chemin d'image, alt et lien déjà résolus par sa collection
+// Une œuvre prête à afficher : chemin du média, alt et lien déjà résolus par sa collection
 export interface ResolvedArtwork extends Artwork {
   src: string
   alt: string
+  // src est un .mp4, à afficher avec Video.vue
+  video?: boolean
   to?: string
   // Œuvre indisponible : image grisée, ce message s'affiche au survol (ex. « Bientôt disponible »)
   banner?: string

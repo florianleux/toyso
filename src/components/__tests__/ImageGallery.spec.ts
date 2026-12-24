@@ -32,8 +32,10 @@ async function tiles(props: InstanceType<typeof ImageGallery>['$props']) {
     .slice(1)
     .map((tile) => ({
       tag: tile.match(/^<[^>]*>/)![0],
+      // Le média réel, rendu avant son placeholder
+      media: tile.match(/<(?:img|video)[^>]*>/)![0],
       alt: tile.match(/alt="([^"]*)"/)![1],
-      sizes: tile.match(/sizes="([^"]*)"/)![1],
+      sizes: tile.match(/sizes="([^"]*)"/)?.[1],
     }))
 }
 
@@ -64,6 +66,21 @@ describe('ImageGallery', () => {
     expect(linked!.tag).toMatch(/^<a .*href="\/art\/p1"/)
     expect(linked!.tag).not.toContain('data-banner')
     expect(banner!.tag).toMatch(/^<div .*data-banner="Bientôt disponible"/)
+  })
+
+  it('affiche une œuvre animée en vidéo avec son texte et ses contrôles, à sa place', async () => {
+    const [before, video, after] = await tiles({
+      artworks: [
+        art('p1', 'portrait'),
+        art('p2', 'portrait', { src: '/test/p2.mp4', video: true }),
+        art('p3', 'portrait'),
+      ],
+    })
+    expect(before!.media).toMatch(/^<img .*src="\/test\/p1.webp"/)
+    expect(video!.media).toMatch(/^<video .*src="\/test\/p2.mp4"/)
+    expect(video!.media).toContain(' aria-label="p2"')
+    expect(video!.media).toMatch(/ controls[ >]/)
+    expect(after!.media).toMatch(/^<img .*src="\/test\/p3.webp"/)
   })
 
   it.each([

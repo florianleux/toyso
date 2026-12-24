@@ -16,7 +16,15 @@
         @mouseenter="handleMouseEnter"
         @mouseleave="handleMouseLeave"
       >
+        <Video
+          v-if="artwork.video"
+          :src="artwork.src"
+          :alt="artwork.alt"
+          :ratio="artwork.ratio"
+          class="w-full h-auto object-cover"
+        />
         <Image
+          v-else
           :src="artwork.src"
           :alt="artwork.alt"
           :ratio="artwork.ratio"
@@ -33,6 +41,7 @@
 import { ref, onBeforeUnmount } from 'vue'
 import { RouterLink } from 'vue-router'
 import Image from '@/components/Image.vue'
+import Video from '@/components/Video.vue'
 import type { ResolvedArtwork } from '@/types/artwork'
 import { HOVER_DELAY_MS } from '@/constants/animations'
 import { galleryRows, type GalleryOrder } from '@/utils/galleryRows'

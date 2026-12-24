@@ -152,6 +152,7 @@ export const TRADITIONAL_DRAWINGS: ArtworkCollection = {
 export const ANIMATIONS: ArtworkCollection = {
   folderName: 'animations',
   altKind: 'animation',
+  video: true,
   artworks: [
     { fileName: 'sorcerer', title: 'Sorcerer', ratio: 'portrait' },
     { fileName: 'feur', title: 'Feur', ratio: 'portrait' },

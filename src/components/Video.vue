@@ -2,12 +2,13 @@
   <!-- Avant le placeholder : cachée et hors du flux, elle garde la position du placeholder.
        preload="none" et pas d'autoplay : rien ne se télécharge avant que la vidéo approche
        du viewport. src reste dans le HTML : le sitemap date la page par ses médias.
-       Sans lecture auto, Safari iOS ne charge que les métadonnées : canplay n'arriverait pas -->
+       Sans lecture auto, Safari iOS ne charge que les métadonnées : canplay n'arriverait pas.
+       controls toujours là : une lecture auto en boucle doit pouvoir être mise en pause -->
   <video
     ref="videoRef"
     :style="isLoading ? LOADING_STYLE : undefined"
     @[loadEvent]="handleLoad"
-    :controls="!autoplay"
+    controls
     preload="none"
     loop
     muted
@@ -62,10 +63,9 @@ onMounted(() => {
         return
       }
       // Lecture auto refusée (mode économie d'énergie) : la vidéo se charge quand même,
-      // sinon le placeholder resterait affiché, et montre ses contrôles pour être lancée
+      // sinon le placeholder resterait affiché
       video.play().catch(() => {
         video.preload = 'auto'
-        video.controls = true
       })
     },
     { rootMargin: '200px' }
