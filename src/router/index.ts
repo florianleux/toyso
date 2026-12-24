@@ -1,4 +1,10 @@
-import { createRouter, type RouterHistory } from 'vue-router'
+import { nextTick } from 'vue'
+import {
+  createRouter,
+  START_LOCATION,
+  type NavigationHookAfter,
+  type RouterHistory,
+} from 'vue-router'
 import { t } from '../i18n'
 
 const Home = () => import('../views/Home.vue')
@@ -29,7 +35,7 @@ const NotFound = () => import('../views/NotFound.vue')
 
 // Historique injecté : le navigateur passe createWebHistory, le pré-rendu createMemoryHistory
 export function createAppRouter(history: RouterHistory) {
-  return createRouter({
+  const router = createRouter({
     history,
     routes: [
       {
@@ -189,4 +195,22 @@ export function createAppRouter(history: RouterHistory) {
       }
     },
   })
+
+  // Le lecteur d'écran lit le nouveau contenu
+  const focusMain: NavigationHookAfter = async (to, from, failure) => {
+    // Même chemin : le carnet change #page= dans l'URL, le focus reste sur le livre
+    const samePath = from !== START_LOCATION && to.path === from.path
+    if (failure || samePath) return
+    await nextTick()
+    const main = document.querySelector('main')
+    // Sans blur, focus() ne fait rien si <main> a gardé le focus du changement de page précédent
+    main?.blur()
+    // preventScroll : le défilement revient à scrollBehavior
+    main?.focus({ preventScroll: true })
+  }
+  // Une fois la première navigation finie, même en échec : le chargement ne déplace pas le focus
+  const listen = () => router.afterEach(focusMain)
+  router.isReady().then(listen, listen)
+
+  return router
 }
