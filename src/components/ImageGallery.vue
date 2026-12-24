@@ -88,9 +88,10 @@ onBeforeUnmount(() => {
 .artwork-link {
   position: relative;
   z-index: 2;
+  /* 150 ms d'attente : traverser la galerie ou un espace entre deux images n'anime rien */
   transition:
-    filter 500ms,
-    transform 500ms ease-out;
+    filter 500ms 150ms,
+    transform 500ms ease-out 150ms;
 }
 
 .artwork-link:hover {
