@@ -66,13 +66,16 @@ export function resolveArtworks(
   collection: ArtworkCollection,
   { links = false }: { links?: boolean } = {}
 ): ResolvedArtwork[] {
-  return collection.artworks.map((artwork) => ({
-    ...artwork,
-    src: collection.video
-      ? `/${collection.folderName}/${artwork.fileName}.mp4`
-      : imageUrl(collection, artwork),
-    video: collection.video,
-    alt: altText(collection, artwork),
-    to: links ? detailPath(collection, artwork) : undefined,
-  }))
+  return collection.artworks.map((artwork) => {
+    const video = collection.video || artwork.video
+    return {
+      ...artwork,
+      src: video
+        ? `/${collection.folderName}/${artwork.fileName}.mp4`
+        : imageUrl(collection, artwork),
+      video,
+      alt: altText(collection, artwork),
+      to: links ? detailPath(collection, artwork) : undefined,
+    }
+  })
 }

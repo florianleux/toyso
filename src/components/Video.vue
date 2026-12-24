@@ -14,7 +14,7 @@
     muted
     playsinline
     :aria-label="alt"
-    :src
+    :src="reducedMotion ? `${src}#t=1` : src"
     :class
   />
   <img
@@ -32,6 +32,7 @@
 <script setup lang="ts">
 import { ref, onBeforeUnmount, onMounted } from 'vue'
 import { LOADING_STYLE, PLACEHOLDER_SIZES, useMediaLoading } from '@/composables/useMediaLoading'
+import { prefersReducedMotion } from '@/utils/reducedMotion'
 
 interface Props {
   ratio: 'portrait' | 'landscape'
@@ -46,19 +47,23 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const { isLoading, handleLoad } = useMediaLoading()
-const loadEvent = props.autoplay ? 'canplay' : 'loadedmetadata'
+// « Réduire les animations » : pas de lecture auto. #t=1 montre l'image à 1 s : la première est
+// blanche pour mascotte-apparition, et Safari iOS n'affiche rien avant lecture sans #t
+const reducedMotion = prefersReducedMotion()
+const startsAlone = props.autoplay && !reducedMotion
+const loadEvent = startsAlone ? 'canplay' : 'loadedmetadata'
 const videoRef = ref<HTMLVideoElement>()
 let observer: IntersectionObserver | undefined
 
 onMounted(() => {
   const video = videoRef.value!
-  // Lecture auto : la vidéo démarre en approchant du viewport. Sinon, seule sa première image
-  // se charge, la lecture attend les contrôles
+  // Lecture auto : la vidéo démarre en approchant du viewport. Sinon, seule une image se charge,
+  // la lecture attend les contrôles
   observer = new IntersectionObserver(
     ([entry], obs) => {
       if (!entry?.isIntersecting) return
       obs.disconnect()
-      if (!props.autoplay) {
+      if (!startsAlone) {
         video.preload = 'metadata'
         return
       }

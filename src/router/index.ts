@@ -6,6 +6,7 @@ import {
   type RouterHistory,
 } from 'vue-router'
 import { t } from '../i18n'
+import { prefersReducedMotion } from '../utils/reducedMotion'
 
 const Home = () => import('../views/Home.vue')
 const Contact = () => import('../views/Contact.vue')
@@ -191,7 +192,7 @@ export function createAppRouter(history: RouterHistory) {
       if (savedPosition) {
         return savedPosition
       } else {
-        return { top: 0, behavior: 'smooth' }
+        return { top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' }
       }
     },
   })

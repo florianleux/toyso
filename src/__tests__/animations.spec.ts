@@ -7,7 +7,7 @@ import { prerender } from '../entry-server'
 import { createAppRouter } from '../router'
 import type { PrerenderResult } from '../utils/prerender'
 
-const PUBLIC_FILES = Object.keys(import.meta.glob('/public/animations/*'))
+const PUBLIC_FILES = Object.keys(import.meta.glob(['/public/animations/*', '/public/ahoy/*']))
 
 const ANIMATIONS = [
   { file: 'sorcerer', title: 'Sorcerer' },
@@ -24,35 +24,50 @@ const ANIMATIONS = [
   controls: true,
 }))
 
+// Seule capture animée de /dev/ahoy
+const ANIMATED_DESK = {
+  tag: 'video',
+  src: '/ahoy/ahoy-bureau-anime.mp4',
+  alt: 'ahoy - le bureau d&#39;aventurier animé - Illustration par Florian Leux (Toyso)',
+  controls: true,
+}
+
 const bySrc = (a: { src: string }, b: { src: string }) => a.src.localeCompare(b.src)
 
-// Animations affichées par la page, en image ou en vidéo
-async function animations(path: string) {
+// Médias du dossier affichés par la page, en image ou en vidéo
+async function media(path: string, folder = 'animations') {
   const router = createAppRouter(createMemoryHistory())
   await router.push(path)
   const html = await renderToString(createSSRApp(RouterView).use(router).use(createHead()))
-  return [...html.matchAll(/<(img|video)[^>]* src="(\/animations\/[^"]*)"[^>]*>/g)].map(
-    ([element, tag, src]) => ({
+  return [...html.matchAll(/<(img|video)[^>]* src="([^"]*)"[^>]*>/g)]
+    .map(([element, tag, src]) => ({
       tag: tag!,
       src: src!,
       alt: / (?:aria-label|alt)="([^"]*)"/.exec(element)?.[1],
       controls: / controls[ >]/.test(element),
-    })
-  )
+    }))
+    .filter(({ src }) => src.startsWith(`/${folder}/`))
 }
 
 describe('animations des galeries', () => {
   it('/art/animations : 7 vidéos avec contrôles et texte, dans l’ordre de la collection', async () => {
-    expect(await animations('/art/animations')).toEqual(ANIMATIONS)
+    expect(await media('/art/animations')).toEqual(ANIMATIONS)
   })
 
   // Galerie mélangée au hasard : seul l'ordre change
   it('/art/all : les 7 mêmes vidéos', async () => {
-    expect((await animations('/art/all')).sort(bySrc)).toEqual([...ANIMATIONS].sort(bySrc))
+    expect((await media('/art/all')).sort(bySrc)).toEqual([...ANIMATIONS].sort(bySrc))
+  })
+
+  it('/dev/ahoy : le bureau animé est la seule vidéo, les autres captures sont des images', async () => {
+    const screenshots = await media('/dev/ahoy', 'ahoy')
+    expect(screenshots.filter(({ tag }) => tag === 'video')).toEqual([ANIMATED_DESK])
+    expect(screenshots.filter(({ tag }) => tag === 'img')).toHaveLength(9)
   })
 
   it('chaque vidéo existe dans public/', () => {
-    for (const { src } of ANIMATIONS) expect(PUBLIC_FILES).toContain(`/public${src}`)
+    for (const { src } of [...ANIMATIONS, ANIMATED_DESK])
+      expect(PUBLIC_FILES).toContain(`/public${src}`)
   })
 })
 

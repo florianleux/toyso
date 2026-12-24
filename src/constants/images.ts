@@ -446,6 +446,7 @@ export const AHOY_SCREENSHOTS: ArtworkCollection = {
       fileName: 'ahoy-bureau-anime',
       title: tr("ahoy - le bureau d'aventurier animé", "ahoy - the adventurer's desk, animated"),
       ratio: 'landscape',
+      video: true,
     },
     {
       fileName: 'ahoy-pipe',

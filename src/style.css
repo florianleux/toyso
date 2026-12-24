@@ -52,6 +52,18 @@
     position: relative;
     z-index: 2;
   }
+
+  /* « Réduire les animations ». Pas 0 ni none : l'icône du mode sombre attend la fin de sa
+     transition. Une seule fois : à cette vitesse, la roue de chargement de zinejs clignoterait */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
 @layer utilities {

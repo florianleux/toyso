@@ -1,5 +1,6 @@
 import { ref } from 'vue'
 import { DARK_MODE_TRANSITION_MS } from '@/constants/animations'
+import { prefersReducedMotion } from '@/utils/reducedMotion'
 
 const DARK_CLASS = 'dark-mode'
 
@@ -12,8 +13,11 @@ export const useDarkMode = () => {
   // Le cercle part du bouton pour assombrir la page, et s'y referme pour l'éclaircir
   const toggleWithAnimation = (buttonElement: HTMLElement) => {
     if (isAnimating) return
-    isAnimating = true
-    setTimeout(() => (isAnimating = false), DARK_MODE_TRANSITION_MS)
+    // « Réduire les animations » : pas de cercle à attendre (style.css)
+    if (!prefersReducedMotion()) {
+      isAnimating = true
+      setTimeout(() => (isAnimating = false), DARK_MODE_TRANSITION_MS)
+    }
 
     const overlay = document.querySelector<HTMLElement>('.dark-mode-overlay')!
     const button = buttonElement.getBoundingClientRect()
