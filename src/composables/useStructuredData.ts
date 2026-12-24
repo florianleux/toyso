@@ -1,5 +1,6 @@
 import { useHead } from '@vueuse/head'
 import { DEFAULT_SHARE_IMAGE, SITE_URL } from '@/constants/site'
+import { t } from '@/i18n'
 
 /**
  * Add structured data (JSON-LD) for a Person/Creator schema
@@ -9,6 +10,8 @@ export function usePersonSchema() {
   useHead({
     script: [
       {
+        // Sans id, unhead garderait le script français écrit au build à côté du script anglais
+        id: 'person-schema',
         type: 'application/ld+json',
         children: JSON.stringify({
           '@context': 'https://schema.org',
@@ -22,7 +25,7 @@ export function usePersonSchema() {
             'https://www.linkedin.com/in/florian-leux-255b9384/',
             'https://www.instagram.com/toyso', // TODO: Vérifier l'URL exacte
           ],
-          jobTitle: ['Développeur Frontend Senior', 'Illustrateur Freelance'],
+          jobTitle: [t('schema.jobDev'), t('schema.jobArt')],
           worksFor: {
             '@type': 'Organization',
             name: 'Freelance',
@@ -33,13 +36,13 @@ export function usePersonSchema() {
             addressCountry: 'FR',
           },
           knowsAbout: [
-            'Développement Web',
+            t('schema.webDevelopment'),
             'Vue.js',
             'Frontend Development',
-            'Illustration Digitale',
-            'Direction Artistique',
+            t('schema.digitalIllustration'),
+            t('schema.artDirection'),
             'Character Design',
-            'Animation 2D',
+            t('schema.animation'),
           ],
         }),
       },
@@ -54,13 +57,13 @@ export function usePortfolioSchema() {
   useHead({
     script: [
       {
+        id: 'portfolio-schema',
         type: 'application/ld+json',
         children: JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'ItemList',
-          name: 'Portfolio Illustrations Toyso',
-          description:
-            "Collection d'illustrations digitales, animations et dessins traditionnels par Toyso (Florian Leux)",
+          name: t('schema.portfolioName'),
+          description: t('schema.portfolioDescription'),
           url: `${SITE_URL}/art`,
           creator: {
             '@type': 'Person',

@@ -2,10 +2,10 @@
   <Breadcrumb />
 
   <div class="mx-auto">
-    <div class="text-subtitle font-dm">j'ai longtemps pratiqué le</div>
-    <h1 class="text-title mb-[5vw] text-highlight font-gasoek">dessin traditionnel</h1>
-    <p class="mb-[35px] text-right text-body font-dm">
-      J'utilise les feutres à alcools et l'encre.
+    <div class="text-subtitle font-dm">{{ t('traditional.kicker') }}</div>
+    <h1 class="text-title mb-[5vw] text-highlight font-gasoek">{{ t('traditional.heading') }}</h1>
+    <p class="mb-[35px] text-right text-body font-dm whitespace-pre-line">
+      {{ t('traditional.body') }}
     </p>
 
     <ImageGallery :artworks="artworks" />
@@ -14,6 +14,7 @@
 
 <script setup lang="ts">
 import { usePageMeta } from '@/composables/usePageMeta'
+import { t } from '@/i18n'
 import Breadcrumb from '@/components/Breadcrumb.vue'
 import ImageGallery from '@/components/ImageGallery.vue'
 import { TRADITIONAL_DRAWINGS } from '@/constants/images'
@@ -22,11 +23,9 @@ import { resolveArtworks, coverImage } from '@/utils/collection'
 const artworks = resolveArtworks(TRADITIONAL_DRAWINGS)
 
 usePageMeta({
-  title: 'Dessins traditionnels aux feutres à alcool',
-  description:
-    "Dessins traditionnels aux feutres à alcool et à l'encre par Florian Leux (Toyso). Portfolio de dessin traditionnel sur papier.",
-  keywords:
-    'dessin traditionnel, feutres à alcool, encre, dessin papier, florian leux, toyso, copic markers',
+  title: t('traditional.metaTitle'),
+  description: t('traditional.metaDescription'),
+  keywords: t('traditional.metaKeywords'),
   image: coverImage(TRADITIONAL_DRAWINGS),
 })
 </script>

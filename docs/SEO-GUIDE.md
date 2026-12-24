@@ -12,7 +12,8 @@
 - ✅ Structured Data (JSON-LD) - Person & Portfolio Schema
 - ✅ Sitemap XML automatique (94 URLs), lastmod daté par git
 - ✅ Robots.txt
-- ✅ Lang="fr" + meta tags Open Graph + Twitter Cards
+- ✅ Français par défaut, anglais avec `?lang=en`, liés par hreflang (voir [l'ADR 0004](adr/0004-version-anglaise.md))
+- ✅ Meta tags Open Graph + Twitter Cards
 - ✅ Canonical URLs sur toutes les pages
 
 ### Contenu

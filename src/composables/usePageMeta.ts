@@ -2,6 +2,7 @@ import { computed, toValue, type MaybeRefOrGetter } from 'vue'
 import { useRoute } from 'vue-router'
 import { useHead } from '@vueuse/head'
 import { canonicalUrl, DEFAULT_SHARE_IMAGE, SITE_URL, TITLE_SUFFIX } from '@/constants/site'
+import { lang as pageLang, type Lang } from '@/i18n'
 
 export interface PageMeta {
   // Titre court, sans le nom : le suffixe « | Florian Leux » est ajouté ici
@@ -14,7 +15,7 @@ export interface PageMeta {
 }
 
 type MetaTag = { name: string; content: string } | { property: string; content: string }
-type LinkTag = { rel: string; href: string }
+type LinkTag = { rel: string; href: string; hreflang?: string }
 
 interface PageHead {
   title: string
@@ -26,7 +27,7 @@ interface PageHead {
  * Balises SEO d'une page : og:*, twitter:image et canonical sont dérivés du titre,
  * de la description et du chemin, pour qu'ils ne puissent pas diverger.
  */
-export function buildPageHead(page: PageMeta, path: string): PageHead {
+export function buildPageHead(page: PageMeta, path: string, lang: Lang = 'fr'): PageHead {
   const title = `${page.title}${TITLE_SUFFIX}`
   const meta: MetaTag[] = [{ name: 'description', content: page.description }]
   if (page.keywords) meta.push({ name: 'keywords', content: page.keywords })
@@ -36,9 +37,10 @@ export function buildPageHead(page: PageMeta, path: string): PageHead {
     return { title, meta, link: [] }
   }
 
-  const url = canonicalUrl(path)
+  const url = canonicalUrl(path, lang)
   const image = `${SITE_URL}${page.image ?? DEFAULT_SHARE_IMAGE}`
   meta.push(
+    { property: 'og:locale', content: lang === 'en' ? 'en_US' : 'fr_FR' },
     { property: 'og:title', content: title },
     { property: 'og:description', content: page.description },
     { property: 'og:image', content: image },
@@ -46,10 +48,22 @@ export function buildPageHead(page: PageMeta, path: string): PageHead {
     { name: 'twitter:image', content: image }
   )
 
-  return { title, meta, link: [{ rel: 'canonical', href: url }] }
+  // Les robots reçoivent toujours le français sans ?lang= : ces liens leur donnent la page anglaise.
+  // x-default (ni français ni anglais) : l'anglais, comme pour les visiteurs hors francophonie
+  const english = canonicalUrl(path, 'en')
+  return {
+    title,
+    meta,
+    link: [
+      { rel: 'canonical', href: url },
+      { rel: 'alternate', hreflang: 'fr', href: canonicalUrl(path) },
+      { rel: 'alternate', hreflang: 'en', href: english },
+      { rel: 'alternate', hreflang: 'x-default', href: english },
+    ],
+  }
 }
 
 export function usePageMeta(page: MaybeRefOrGetter<PageMeta>) {
   const route = useRoute()
-  useHead(computed(() => buildPageHead(toValue(page), route.path)))
+  useHead(computed(() => buildPageHead(toValue(page), route.path, pageLang)))
 }

@@ -2,8 +2,8 @@
   <Breadcrumb />
 
   <div class="mx-auto">
-    <div class="text-subtitle font-dm">j'aime remplir des</div>
-    <h1 class="text-title mb-[5vw] text-highlight font-gasoek">carnets</h1>
+    <div class="text-subtitle font-dm">{{ t('sketchbooks.kicker') }}</div>
+    <h1 class="text-title mb-[5vw] text-highlight font-gasoek">{{ t('sketchbooks.heading') }}</h1>
 
     <ImageGallery :artworks="artworks" />
   </div>
@@ -11,6 +11,7 @@
 
 <script setup lang="ts">
 import { usePageMeta } from '@/composables/usePageMeta'
+import { t } from '@/i18n'
 import Breadcrumb from '@/components/Breadcrumb.vue'
 import ImageGallery from '@/components/ImageGallery.vue'
 import { SKETCHBOOKS } from '@/constants/images'
@@ -22,15 +23,18 @@ const artworks = resolveArtworks(SKETCHBOOKS, { links: true })
   .map((carnet) =>
     carnet.to
       ? carnet
-      : { ...carnet, banner: 'Bientôt disponible', alt: `${carnet.alt} (bientôt disponible)` }
+      : {
+          ...carnet,
+          banner: t('sketchbooks.soon'),
+          alt: t('sketchbooks.soonAlt', { alt: carnet.alt }),
+        }
   )
   .sort((a, b) => Number(!a.to) - Number(!b.to))
 
 usePageMeta({
-  title: 'Carnets de croquis',
-  description: 'Carnets de croquis de Florian Leux (Toyso), à feuilleter page par page.',
-  keywords: 'carnets de croquis, sketchbook, croquis, dessin, florian leux, toyso',
-  // Partage : la couverture seule du premier carnet, pas celle de la grille et son grand cadre
+  title: t('sketchbooks.metaTitle'),
+  description: t('sketchbooks.metaDescription'),
+  keywords: t('sketchbooks.metaKeywords'),
   image: pageUrls(SKETCHBOOKS, SKETCHBOOKS.artworks[0]!)[0],
 })
 </script>

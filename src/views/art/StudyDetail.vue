@@ -3,7 +3,7 @@
     <Breadcrumb :custom-label="artwork?.title" />
 
     <div v-if="artwork">
-      <div class="text-subtitle font-dm">une planche d'études sur </div>
+      <div class="text-subtitle font-dm">{{ t('study.kicker') }}</div>
       <h1 class="text-title mb-[3vw] text-highlight font-gasoek lowercase">
         {{ artwork.title }}
       </h1>
@@ -19,18 +19,11 @@
         </div>
       </div>
       <p class="text-body text-right font-dm mt-[3vh]">
-        Vous pouvez en découvrir
-        <router-link :to="nextRoute" class="text-marker cursor-pointer">une autre</router-link>
-        ou revenir à la liste des<router-link
-          :to="{ name: 'studies' }"
-          class="text-marker cursor-pointer"
-        >
-          planches d'études
-        </router-link>
+        <RichText :text="t('study.more')" :links="{ next: nextRoute }" />
       </p>
     </div>
 
-    <h1 v-else class="text-center text-subtitle font-dm mt-[5vw]">Planche d'études non trouvée</h1>
+    <h1 v-else class="text-center text-subtitle font-dm mt-[5vw]">{{ t('study.notFound') }}</h1>
   </div>
 </template>
 
@@ -39,15 +32,17 @@ import { computed } from 'vue'
 import { STUDIES } from '@/constants/images'
 import { altText } from '@/utils/collection'
 import { useArtworkDetail } from '@/composables/useArtworkDetail'
+import { t } from '@/i18n'
+import RichText from '@/components/RichText.vue'
 import Breadcrumb from '@/components/Breadcrumb.vue'
 import Image from '@/components/Image.vue'
 
 const { artwork, nextRoute } = useArtworkDetail(STUDIES, (artwork) => ({
-  title: artwork ? `${artwork.title} – planche d'études` : "Planche d'études",
+  title: artwork ? t('study.metaTitle', { title: artwork.title }) : t('study.metaTitleNotFound'),
   description: artwork
-    ? `Planche d'études "${artwork.title}" par Florian Leux (Toyso) : des variations dessinées sur un même thème, sur Procreate.`
-    : "Processus de création d'illustrations digitales par Florian Leux (Toyso).",
-  keywords: `${artwork?.title || "planche d'études"}, processus création planche d'études, timelapse planche d'études, florian leux, toyso, planche d'études digitale`,
+    ? t('study.metaDescription', { title: artwork.title })
+    : t('study.metaDescriptionNotFound'),
+  keywords: t('study.metaKeywords', { title: artwork?.title || t('study.metaTitleNotFound') }),
 }))
 
 const artworkAlt = computed(() => (artwork.value ? altText(STUDIES, artwork.value) : ''))

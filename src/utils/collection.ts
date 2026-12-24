@@ -2,13 +2,8 @@
  * Tout ce qu'on peut demander à une collection d'œuvres.
  */
 import type { Artwork, ArtworkCollection, ResolvedArtwork } from '../types/artwork'
-import {
-  getAnimationAlt,
-  getCharacterAlt,
-  getIllustrationAlt,
-  getStudyAlt,
-  getTraditionalDrawingAlt,
-} from './altText'
+import { t } from '../i18n'
+import { artworkAlt } from './altText'
 
 export function findArtwork(collection: ArtworkCollection, id: unknown): Artwork | undefined {
   return collection.artworks.find((artwork) => artwork.fileName === id)
@@ -35,20 +30,14 @@ export function coverImage(collection: ArtworkCollection): string {
 
 export function altText(collection: ArtworkCollection, artwork: Artwork): string {
   switch (collection.altKind) {
-    case 'illustration':
-      return getIllustrationAlt(artwork.title)
-    case 'animation':
-      return getAnimationAlt(artwork.title)
-    case 'traditional':
-      return getTraditionalDrawingAlt(artwork.title)
-    case 'study':
-      return getStudyAlt(artwork.title)
-    case 'character':
-      return getCharacterAlt(artwork.title)
     case 'sketchbook':
-      return `Couverture du carnet de croquis ${artwork.title || `n°${artwork.fileName}`} - Florian Leux (Toyso)`
+      return t('alt.sketchbook', {
+        name: artwork.title || t('alt.sketchbookNumber', { n: artwork.fileName }),
+      })
+    case 'default':
+      return t('alt.by', { title: artwork.title, type: t('alt.type.default') })
     default:
-      return `${artwork.title} - Illustration par Florian Leux (Toyso)`
+      return artworkAlt(artwork.title, collection.altKind)
   }
 }
 

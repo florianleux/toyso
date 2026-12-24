@@ -25,7 +25,7 @@ Le lastmod d'une route est la date du dernier commit (committer date) parmi les 
 
 - Un refactor qui touche une vue redate sa page, même sans changement visible.
 - Un composant partagé qui affiche un média fixe doit le marquer `data-no-lastmod`, sinon ce média date chaque page qui l'utilise.
-- Corriger un titre d'œuvre dans `images.ts` ne redate aucune page.
+- Corriger un titre d'œuvre dans `images.ts` ou un texte dans `src/locales/` ne redate aucune page (mis à jour le 2026-12-24 : les textes étaient dans les vues, voir [0004](0004-version-anglaise.md)).
 - Netlify clonerait sans tronquer l'historique (clone « blobless », d'après des retours d'utilisateurs, pas la doc officielle). Si ça change, la garde fait échouer le build au lieu de publier de fausses dates.
 - `public/robots.txt` est servi tel quel (le plugin le remplaçait par sa version).
 - Seuls les attributs `src` des balises `img`, `video` et `source` du body rendu au build sont lus. Un média en `srcset`, `poster`, `<audio>`, `<iframe>`, image de fond CSS ou chargé côté client (`onMounted`) ne daterait pas sa page ; aucun n'existe au 2026-10-31.

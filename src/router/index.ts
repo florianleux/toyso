@@ -1,4 +1,5 @@
 import { createRouter, type RouterHistory } from 'vue-router'
+import { t } from '../i18n'
 
 const Home = () => import('../views/Home.vue')
 const Contact = () => import('../views/Contact.vue')
@@ -40,49 +41,49 @@ export function createAppRouter(history: RouterHistory) {
         path: '/contact',
         name: 'contact',
         component: Contact,
-        meta: { breadcrumb: 'Contact' },
+        meta: { breadcrumb: t('breadcrumb.contact') },
       },
       {
         path: '/art',
         name: 'art',
         component: ArtHome,
-        meta: { breadcrumb: 'Art' },
+        meta: { breadcrumb: t('breadcrumb.art') },
       },
       {
         path: '/art/illustrations',
         name: 'illustrations',
         component: Illustrations,
-        meta: { breadcrumb: 'Illustrations', parent: 'art' },
+        meta: { breadcrumb: t('breadcrumb.illustrations'), parent: 'art' },
       },
       {
         path: '/art/traditional-drawings',
         name: 'traditional-drawings',
         component: TraditionalDrawings,
-        meta: { breadcrumb: 'Dessin traditionnel', parent: 'art' },
+        meta: { breadcrumb: t('breadcrumb.traditional'), parent: 'art' },
       },
       {
         path: '/art/illustrations/:id',
         name: 'illustration',
         component: IllustrationDetail,
-        meta: { breadcrumb: 'Detail', parent: 'illustrations' },
+        meta: { breadcrumb: t('breadcrumb.detail'), parent: 'illustrations' },
       },
       {
         path: '/art/animations',
         name: 'animations',
         component: Animations,
-        meta: { breadcrumb: 'Animations', parent: 'art' },
+        meta: { breadcrumb: t('breadcrumb.animations'), parent: 'art' },
       },
       {
         path: '/art/all',
         name: 'all',
         component: All,
-        meta: { breadcrumb: 'Tout', parent: 'art' },
+        meta: { breadcrumb: t('breadcrumb.all'), parent: 'art' },
       },
       {
         path: '/art/epopee-temporelle',
         name: 'epopee-temporelle',
         component: EpopeeTemporelle,
-        meta: { breadcrumb: 'Épopée temporelle', parent: 'art' },
+        meta: { breadcrumb: t('breadcrumb.epopee'), parent: 'art' },
       },
       {
         path: '/art/la-table-des-savoirs',
@@ -100,49 +101,49 @@ export function createAppRouter(history: RouterHistory) {
         path: '/art/studies',
         name: 'studies',
         component: Studies,
-        meta: { breadcrumb: "Planches d'études", parent: 'art' },
+        meta: { breadcrumb: t('breadcrumb.studies'), parent: 'art' },
       },
       {
         path: '/art/studies/:id',
         name: 'study',
         component: StudyDetail,
-        meta: { breadcrumb: 'Detail', parent: 'studies' },
+        meta: { breadcrumb: t('breadcrumb.detail'), parent: 'studies' },
       },
       {
         path: '/art/characters',
         name: 'characters',
         component: Characters,
-        meta: { breadcrumb: 'Personnages', parent: 'art' },
+        meta: { breadcrumb: t('breadcrumb.characters'), parent: 'art' },
       },
       {
         path: '/art/characters/:id',
         name: 'character',
         component: CharacterDetail,
-        meta: { breadcrumb: 'Detail', parent: 'characters' },
+        meta: { breadcrumb: t('breadcrumb.detail'), parent: 'characters' },
       },
       {
         path: '/art/sketchbooks',
         name: 'sketchbooks',
         component: Sketchbooks,
-        meta: { breadcrumb: 'Carnets', parent: 'art' },
+        meta: { breadcrumb: t('breadcrumb.sketchbooks'), parent: 'art' },
       },
       {
         path: '/art/sketchbooks/:id',
         name: 'sketchbook',
         component: SketchbookDetail,
-        meta: { breadcrumb: 'Carnet', parent: 'sketchbooks' },
+        meta: { breadcrumb: t('breadcrumb.sketchbook'), parent: 'sketchbooks' },
       },
       {
         path: '/dev',
         name: 'dev',
         component: DevHome,
-        meta: { breadcrumb: 'Dev' },
+        meta: { breadcrumb: t('breadcrumb.dev') },
       },
       {
         path: '/dev/keynotes',
         name: 'keynotes',
         component: Keynotes,
-        meta: { breadcrumb: 'Keynotes', parent: 'dev' },
+        meta: { breadcrumb: t('breadcrumb.keynotes'), parent: 'dev' },
       },
       {
         path: '/dev/keynotes/once-upon-a-time-in-frontend',

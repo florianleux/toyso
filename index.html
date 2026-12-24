@@ -11,7 +11,6 @@
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:locale" content="fr_FR">
     <meta property="og:site_name" content="Florian Leux - Toyso">
 
     <!-- Twitter -->
@@ -24,6 +23,18 @@
     <link rel="prefetch" href="/placeholders/placeholder-landscape.webp" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=DM+Serif+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+
+    <!-- Langue, décidée ici et nulle part ailleurs : ?lang=, sinon le cookie posé par
+         netlify/edge-functions/lang.ts, sinon le français. src/i18n.ts lit l'attribut posé ici.
+         webdriver : le navigateur du prérendu Netlify, dont un cookie gardé d'une page à l'autre
+         ferait servir l'anglais sur une URL française -->
+    <script>
+      (function() {
+        const asked = /[?&]lang=(fr|en)\b/.exec(location.search)?.[1];
+        const saved = !navigator.webdriver && /(?:^|; )lang=(fr|en)\b/.exec(document.cookie)?.[1];
+        document.documentElement.lang = asked || saved || 'fr';
+      })();
+    </script>
 
     <!-- Mode sombre, décidé ici et nulle part ailleurs, avant le premier affichage : le choix
          enregistré, sinon sombre de 23 h à 5 h. useDarkMode lit la classe posée ici -->

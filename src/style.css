@@ -20,6 +20,12 @@
     scrollbar-gutter: stable;
   }
 
+  /* Body écrit au build en français (STATIC_BODY_PATHS) : caché en anglais jusqu'au montage de Vue,
+     qui pose data-v-app */
+  html[lang='en'] body > #app:not([data-v-app]) {
+    visibility: hidden;
+  }
+
   /* Calque du mode sombre (index.html) : il inverse les couleurs sous lui. --x et --y, posés par
      useDarkMode : centre du cercle, en % pour rester dans l'écran si la fenêtre change de taille */
   .dark-mode-overlay {

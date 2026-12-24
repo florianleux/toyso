@@ -3,7 +3,7 @@
     <Breadcrumb :custom-label="artwork?.title" />
 
     <div v-if="artwork">
-      <div class="text-subtitle font-dm">les étapes de création de</div>
+      <div class="text-subtitle font-dm">{{ t('illustration.kicker') }}</div>
       <h1 class="text-title mb-[5vw] text-highlight font-gasoek lowercase">
         {{ artwork.title }}
       </h1>
@@ -50,45 +50,46 @@
         </div>
       </div>
       <p class="text-body text-right font-dm mt-[5vw]">
-        Vous pouvez en découvrir
-        <router-link :to="nextRoute" class="text-marker cursor-pointer"> une autre </router-link>
-        ou revenir à la liste des
-        <router-link :to="{ name: 'illustrations' }" class="text-marker cursor-pointer">
-          illustrations
-        </router-link>
+        <RichText :text="t('illustration.more')" :links="{ next: nextRoute }" />
       </p>
     </div>
 
-    <h1 v-else class="text-center text-subtitle font-dm mt-[5vw]">Illustration non trouvée</h1>
+    <h1 v-else class="text-center text-subtitle font-dm mt-[5vw]">{{
+      t('illustration.notFound')
+    }}</h1>
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
 import { ILLUSTRATIONS } from '@/constants/images'
-import { getSketchAlt, getInkingAlt, getIllustrationAlt } from '@/utils/altText'
+import { artworkAlt } from '@/utils/altText'
 import { useArtworkDetail } from '@/composables/useArtworkDetail'
+import { t } from '@/i18n'
+import RichText from '@/components/RichText.vue'
 import Breadcrumb from '@/components/Breadcrumb.vue'
 import Image from '@/components/Image.vue'
 import Video from '@/components/Video.vue'
 
 const { artwork, nextRoute } = useArtworkDetail(ILLUSTRATIONS, (artwork) => ({
-  title: artwork ? `${artwork.title} – illustration` : 'Illustration',
+  title: artwork
+    ? t('illustration.metaTitle', { title: artwork.title })
+    : t('illustration.metaTitleNotFound'),
   description: artwork
-    ? `Découvrez le processus de création complet de l'illustration "${artwork.title}" par Florian Leux (Toyso) : du croquis au résultat final avec timelapse.`
-    : "Processus de création d'illustrations digitales par Florian Leux (Toyso).",
-  keywords: `${artwork?.title || 'illustration'}, processus création illustration, timelapse illustration, florian leux, toyso, illustration digitale`,
+    ? t('illustration.metaDescription', { title: artwork.title })
+    : t('illustration.metaDescriptionNotFound'),
+  keywords: t('illustration.metaKeywords', {
+    title: artwork?.title || t('illustration.metaTitleNotFound'),
+  }),
 }))
 
 // Alt texts SEO pour chaque étape du processus
-const sketchAlt = computed(() => (artwork.value ? getSketchAlt(artwork.value.title) : ''))
-const inkingAlt = computed(() => (artwork.value ? getInkingAlt(artwork.value.title) : ''))
+const sketchAlt = computed(() => (artwork.value ? artworkAlt(artwork.value.title, 'sketch') : ''))
+const inkingAlt = computed(() => (artwork.value ? artworkAlt(artwork.value.title, 'inking') : ''))
 const illustrationAlt = computed(() =>
-  artwork.value ? getIllustrationAlt(artwork.value.title) : ''
+  artwork.value ? artworkAlt(artwork.value.title, 'illustration') : ''
 )
 const timelapseAlt = computed(() =>
-  artwork.value
-    ? `Timelapse création ${artwork.value.title} - Processus illustration par Florian Leux (Toyso)`
-    : ''
+  artwork.value ? t('alt.timelapse', { title: artwork.value.title }) : ''
 )
 </script>

@@ -2,28 +2,20 @@
   <Breadcrumb />
 
   <div class="mx-auto">
-    <div class="text-subtitle font-dm">à l'abordage avec</div>
+    <div class="text-subtitle font-dm">{{ t('ahoy.kicker') }}</div>
     <h1 class="text-title mb-[5vw] text-highlight font-gasoek">Ahoy!</h1>
 
     <p class="mb-[35px] text-body font-dm">
-      Une
-      <a href="https://ahoy.florianleux.fr/" target="_blank" class="text-marker cursor-pointer"
-        >bataille navale pirate</a
-      >, où le joueur place sa flotte puis affronte tour à tour 5 capitaines ennemis.
+      <RichText :text="t('ahoy.intro')" :links="{ game: 'https://ahoy.florianleux.fr/' }" />
     </p>
 
-    <p class="mb-[35px] text-right text-body font-dm">
-      Chaque adversaire a sa propre stratégie de tir et ses pouvoirs.
-    </p>
+    <p class="mb-[35px] text-right text-body font-dm">{{ t('ahoy.opponents') }}</p>
 
-    <p class="mb-[35px] text-left text-body font-dm">
-      Je l'ai imaginé, conçu et développé avec Vue.js, un projet commencé en 2020 pour apprendre le
-      framework.
-    </p>
+    <p class="mb-[35px] text-left text-body font-dm">{{ t('ahoy.credits') }}</p>
 
     <Image
       :src="TITLE_IMAGE"
-      alt="Ahoy! - écran d'accueil"
+      :alt="t('ahoy.alt')"
       ratio="landscape"
       class="w-full h-auto object-cover mb-[1vw]"
     />
@@ -34,6 +26,8 @@
 
 <script setup lang="ts">
 import { usePageMeta } from '@/composables/usePageMeta'
+import { t } from '@/i18n'
+import RichText from '@/components/RichText.vue'
 import Breadcrumb from '@/components/Breadcrumb.vue'
 import Image from '@/components/Image.vue'
 import ImageGallery from '@/components/ImageGallery.vue'
@@ -45,9 +39,8 @@ const screenshots = resolveArtworks(AHOY_SCREENSHOTS)
 const TITLE_IMAGE = '/ahoy/ahoy-accueil.webp'
 
 usePageMeta({
-  title: 'Ahoy! – bataille navale pirate',
-  description:
-    'Ahoy!, bataille navale au thème pirate imaginée, conçue et développée par Florian Leux avec Vue.js : 5 capitaines ennemis, chacun avec sa stratégie et ses pouvoirs.',
+  title: t('ahoy.metaTitle'),
+  description: t('ahoy.metaDescription'),
   image: TITLE_IMAGE,
 })
 </script>

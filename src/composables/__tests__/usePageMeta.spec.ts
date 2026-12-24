@@ -22,10 +22,28 @@ describe('buildPageHead', () => {
 
   it('aligne og:url sur la canonical', () => {
     const head = buildPageHead(page, '/art/illustrations')
-    expect(head.link).toEqual([
-      { rel: 'canonical', href: 'https://florianleux.fr/art/illustrations' },
-    ])
+    expect(head.link[0]).toEqual({
+      rel: 'canonical',
+      href: 'https://florianleux.fr/art/illustrations',
+    })
     expect(metaOf(head)['og:url']).toBe('https://florianleux.fr/art/illustrations')
+  })
+
+  it('page anglaise : canonical et og:url avec ?lang=en, og:locale en_US', () => {
+    const head = buildPageHead(page, '/art', 'en')
+    expect(head.link[0]?.href).toBe('https://florianleux.fr/art?lang=en')
+    expect(metaOf(head)['og:url']).toBe('https://florianleux.fr/art?lang=en')
+    expect(metaOf(head)['og:locale']).toBe('en_US')
+  })
+
+  it('annonce les deux langues aux moteurs, pareil depuis chacune', () => {
+    const alternates = [
+      { rel: 'alternate', hreflang: 'fr', href: 'https://florianleux.fr/art' },
+      { rel: 'alternate', hreflang: 'en', href: 'https://florianleux.fr/art?lang=en' },
+      { rel: 'alternate', hreflang: 'x-default', href: 'https://florianleux.fr/art?lang=en' },
+    ]
+    expect(buildPageHead(page, '/art', 'fr').link.slice(1)).toEqual(alternates)
+    expect(buildPageHead(page, '/art', 'en').link.slice(1)).toEqual(alternates)
   })
 
   it('garde le slash final sur la racine', () => {

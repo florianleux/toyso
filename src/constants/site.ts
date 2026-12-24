@@ -2,9 +2,9 @@
 export const SITE_URL = 'https://florianleux.fr'
 
 // URL canonique d'une page : vue-router accepte aussi /art/, la canonical et le sitemap
-// ne doivent pas dépendre de l'URL tapée
-export function canonicalUrl(path: string): string {
-  return `${SITE_URL}${path.replace(/\/+$/, '') || '/'}`
+// ne doivent pas dépendre de l'URL tapée. La page anglaise est la même avec ?lang=en
+export function canonicalUrl(path: string, lang = 'fr'): string {
+  return `${SITE_URL}${path.replace(/\/+$/, '') || '/'}${lang === 'en' ? '?lang=en' : ''}`
 }
 
 export const TITLE_SUFFIX = ' | Florian Leux'

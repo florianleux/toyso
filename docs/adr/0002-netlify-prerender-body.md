@@ -10,7 +10,7 @@ L'ADR 0001 ne pré-rend que le head : les robots qui n'exécutent pas le JS (rob
 
 On garde le pré-rendu du head au build (0001) et on laisse l'extension Netlify rendre le body pour les robots. Elle ne touche que les user-agents classés robots par Netlify ; les visiteurs reçoivent la SPA normale.
 
-- `window.prerenderReady` vaut `false` dans `index.html` et passe à `true` dans `src/main.ts` après `router.isReady()` puis `nextTick` : la capture attend que la route soit rendue (9 s au plus).
+- `window.prerenderReady` vaut `false` dans `index.html` et passe à `true` dans `src/main.ts` une fois la route montée et le head écrit : la capture attend jusque-là (9 s au plus). Mis à jour le 2026-12-24 : c'était juste après le montage, 10 ms avant le head, et une page anglaise aurait été capturée avec le titre français (voir [0004](0004-version-anglaise.md)).
 - `build.cssCodeSplit: false` : tout le CSS est dans un seul fichier lié dans le head. L'option « Skip CSS files » de l'extension bloquait le CSS d'`ImageGallery`, chargé par le JS ; le chargement de la route échouait et les 11 pages avec galerie sortaient vides.
 - Réglages Netlify conservés : « Skip user-agents supporting JavaScript » (Googlebot et Bingbot exécutent le JS eux-mêmes) et « Skip CSS files, images, videos and fonts » (capture plus rapide, les images n'entrent pas dans le HTML).
 

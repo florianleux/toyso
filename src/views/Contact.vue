@@ -1,35 +1,28 @@
 <template>
   <div class="mx-auto py-16">
-    <div class="text-subtitle font-dm">vous avez un projet en tête ?</div>
-    <h1 class="text-title mb-8 text-highlight font-gasoek">contactez-moi</h1>
+    <div class="text-subtitle font-dm">{{ t('contact.kicker') }}</div>
+    <h1 class="text-title mb-8 text-highlight font-gasoek">{{ t('contact.heading') }}</h1>
 
     <template v-if="!formSubmitted">
       <p class="mb-[2vw] text-left text-body font-dm">
-        Je crée des sites web modernes avec Vue.js et Nuxt
+        {{ t('contact.dev') }}
         <br />
-        <span class="italic"
-          >Applications web, sites vitrines, direction technique frontend, design systems, web
-          design.</span
-        >
+        <span class="italic">{{ t('contact.devList') }}</span>
       </p>
       <p class="mb-[2vw] text-right text-body font-dm">
-        Je réalise des illustrations numériques pour vos projets créatifs.
+        {{ t('contact.art') }}
         <br />
-
-        <span class="italic">
-          Illustrations de livres, jeux de société, jeux vidéos, character design, direction
-          artistique.</span
-        >
+        <span class="italic">{{ t('contact.artList') }}</span>
       </p>
       <p class="mb-[2vw] text-left text-body font-dm">
-        Et bien entendu, je peux combiner mes deux métiers pour un projet complet!
+        {{ t('contact.both') }}
       </p>
     </template>
     <div class="max-w-4xl mx-auto">
       <div v-if="formSubmitted" class="mt-[15vh] rounded-lg text-center">
-        <h3 class="text-xl text-subtitle mb-2 text-(--color-highlight)">Message envoyé !</h3>
+        <h3 class="text-xl text-subtitle mb-2 text-(--color-highlight)">{{ t('contact.sent') }}</h3>
         <p class="text-body font-dm">
-          Merci pour votre message. Je vous répondrai dans les plus brefs délais.
+          {{ t('contact.thanks') }}
         </p>
       </div>
 
@@ -52,7 +45,7 @@
 
         <div>
           <label for="name" class="block text-body font-dm mb-2">
-            Nom
+            {{ t('contact.name') }}
             <span class="text-red-500">*</span>
           </label>
           <input
@@ -62,13 +55,13 @@
             v-model="formData.name"
             required
             class="w-full px-4 py-3 bg-transparent border border-current rounded-lg focus:outline-none focus:ring-2 focus:ring-current font-dm"
-            placeholder="Votre nom"
+            :placeholder="t('contact.namePlaceholder')"
           />
         </div>
 
         <div>
           <label for="email" class="block text-body font-dm mb-2">
-            Email
+            {{ t('contact.email') }}
             <span class="text-red-500">*</span>
           </label>
           <input
@@ -78,13 +71,13 @@
             v-model="formData.email"
             required
             class="w-full px-4 py-3 bg-transparent border border-current rounded-lg focus:outline-none focus:ring-2 focus:ring-current font-dm"
-            placeholder="votre@email.com"
+            :placeholder="t('contact.emailPlaceholder')"
           />
         </div>
 
         <div>
           <label for="subject" class="block text-body font-dm mb-2">
-            Sujet
+            {{ t('contact.subject') }}
             <span class="text-red-500">*</span>
           </label>
           <select
@@ -94,17 +87,17 @@
             required
             class="w-full px-4 py-3 bg-transparent border border-current rounded-lg focus:outline-none focus:ring-2 focus:ring-current font-dm"
           >
-            <option value="">Sélectionnez un sujet</option>
-            <option value="dev">Développement Web</option>
-            <option value="illustration">Illustration / Direction Artistique</option>
-            <option value="both">Les deux (Dev + Illustration)</option>
-            <option value="other">Autre</option>
+            <option value="">{{ t('contact.subjectPlaceholder') }}</option>
+            <option value="dev">{{ t('contact.subjectDev') }}</option>
+            <option value="illustration">{{ t('contact.subjectIllustration') }}</option>
+            <option value="both">{{ t('contact.subjectBoth') }}</option>
+            <option value="other">{{ t('contact.subjectOther') }}</option>
           </select>
         </div>
 
         <div>
           <label for="message" class="block text-body font-dm mb-2">
-            Message
+            {{ t('contact.message') }}
             <span class="text-red-500">*</span>
           </label>
           <textarea
@@ -114,7 +107,7 @@
             required
             rows="6"
             class="w-full px-4 py-3 bg-transparent border border-current rounded-lg focus:outline-none focus:ring-2 focus:ring-current font-dm resize-none"
-            placeholder="Décrivez votre projet..."
+            :placeholder="t('contact.messagePlaceholder')"
           ></textarea>
         </div>
 
@@ -124,7 +117,7 @@
             :disabled="isSubmitting"
             class="!px-8 py-4 hover:cursor-pointer text-marker rounded-lg font-gasoek text-body hover:opacity-90 transition-opacity duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {{ isSubmitting ? 'ENVOI EN COURS...' : 'ENVOYER' }}
+            {{ t(isSubmitting ? 'contact.sending' : 'contact.send') }}
           </button>
         </div>
       </form>
@@ -133,28 +126,30 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref, watch } from 'vue'
 import { usePageMeta } from '@/composables/usePageMeta'
+import { t } from '@/i18n'
 import { usePersonSchema } from '@/composables/useStructuredData'
 
 // SEO
 usePageMeta({
-  title: 'Contact – dev & illustration freelance',
-  description:
-    "Contactez Florian Leux (Toyso) pour vos projets de développement web ou d'illustration. Freelance basé à Bordeaux, disponible en remote.",
-  keywords:
-    'contact florian leux, contact toyso, devis développeur bordeaux, devis illustrateur bordeaux, freelance bordeaux contact',
+  title: t('contact.metaTitle'),
+  description: t('contact.metaDescription'),
+  keywords: t('contact.metaKeywords'),
 })
 
 usePersonSchema()
 
 // Form state
-const formData = ref({
-  name: '',
-  email: '',
-  subject: '',
-  message: '',
+const EMPTY_FORM = { name: '', email: '', subject: '', message: '' }
+const formData = ref({ ...EMPTY_FORM })
+
+// Brouillon gardé pour l'onglet : changer de langue recharge la page
+const DRAFT_KEY = 'contactDraft'
+onMounted(() => {
+  Object.assign(formData.value, JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? '{}'))
 })
+watch(formData, (draft) => sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft)), { deep: true })
 
 const formSubmitted = ref(false)
 const isSubmitting = ref(false)
@@ -180,9 +175,10 @@ const handleSubmit = async (event: Event) => {
     if (!response.ok) throw new Error(`HTTP ${response.status}`)
 
     formSubmitted.value = true
+    formData.value = { ...EMPTY_FORM }
   } catch (error) {
     console.error('Form submission error:', error)
-    alert('Une erreur est survenue. Veuillez réessayer.')
+    alert(t('contact.error'))
   } finally {
     isSubmitting.value = false
   }

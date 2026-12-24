@@ -2,10 +2,10 @@
   <Breadcrumb />
 
   <div class="mx-auto">
-    <div class="text-subtitle font-dm">voici une sélection de mes</div>
-    <h1 class="text-title mb-[5vw] text-highlight font-gasoek">illustrations</h1>
-    <p class="mb-[35px] text-right text-body font-dm">
-      Cliquez sur une illustration pour voir le détail de son processus de création.
+    <div class="text-subtitle font-dm">{{ t('illustrations.kicker') }}</div>
+    <h1 class="text-title mb-[5vw] text-highlight font-gasoek">{{ t('illustrations.heading') }}</h1>
+    <p class="mb-[35px] text-right text-body font-dm whitespace-pre-line">
+      {{ t('illustrations.body') }}
     </p>
 
     <ImageGallery :artworks="artworks" />
@@ -14,6 +14,7 @@
 
 <script setup lang="ts">
 import { usePageMeta } from '@/composables/usePageMeta'
+import { t } from '@/i18n'
 import Breadcrumb from '@/components/Breadcrumb.vue'
 import ImageGallery from '@/components/ImageGallery.vue'
 import { ILLUSTRATIONS } from '@/constants/images'
@@ -22,11 +23,9 @@ import { resolveArtworks, coverImage } from '@/utils/collection'
 const artworks = resolveArtworks(ILLUSTRATIONS, { links: true })
 
 usePageMeta({
-  title: 'Illustrations digitales',
-  description:
-    'Illustrations digitales de Florian Leux (Toyso) : character design, livres et jeux de société. Découvrez le processus de création de chaque illustration.',
-  keywords:
-    'illustrations digitales, character design, illustration livre, illustration jeu de société, portfolio illustration, florian leux, toyso',
+  title: t('illustrations.metaTitle'),
+  description: t('illustrations.metaDescription'),
+  keywords: t('illustrations.metaKeywords'),
   image: coverImage(ILLUSTRATIONS),
 })
 </script>

@@ -3,11 +3,11 @@
     <Breadcrumb :custom-label="label" />
 
     <div v-if="artwork?.pages">
-      <div class="text-subtitle font-dm">feuilletez le</div>
+      <div class="text-subtitle font-dm">{{ t('sketchbook.kicker') }}</div>
       <h1 class="text-title mb-[3vw] text-highlight font-gasoek lowercase">{{ label }}</h1>
 
       <p class="text-body text-right font-dm mb-[3vh]">
-        Cliquez sur le bord d'une page pour la tourner
+        {{ t('sketchbook.hint') }}
       </p>
 
       <!-- Le livre s'ajuste dans ce cadre en gardant les proportions des pages.
@@ -28,18 +28,12 @@
       </div>
       <p class="text-body text-right font-dm mt-[3vh]">
         <!-- Un seul carnet feuilletable : pas d'« autre carnet », le tirage retomberait sur lui -->
-        <template v-if="nextRoute.params.id !== artwork.fileName">
-          Feuilletez
-          <router-link :to="nextRoute" class="text-marker cursor-pointer">
-            un autre carnet
-          </router-link>
-          ou revenez
-        </template>
-        <template v-else>Revenez</template>
-        à la liste des
-        <router-link :to="{ name: 'sketchbooks' }" class="text-marker cursor-pointer">
-          carnets
-        </router-link>
+        <RichText
+          :text="
+            t(nextRoute.params.id !== artwork.fileName ? 'sketchbook.more' : 'sketchbook.back')
+          "
+          :links="{ next: nextRoute }"
+        />
       </p>
       <!-- Pré-rendu seulement (jamais dans le navigateur) : liste les pages pour que le sitemap
            date la route par elles -->
@@ -48,7 +42,9 @@
       </template>
     </div>
 
-    <h1 v-else class="text-center text-subtitle font-dm mt-[5vw]">Carnet non trouvé</h1>
+    <h1 v-else class="text-center text-subtitle font-dm mt-[5vw]">{{
+      t('sketchbook.notFound')
+    }}</h1>
   </div>
 </template>
 
@@ -58,12 +54,16 @@ import type { Zine } from '@zinejs/core'
 import { SKETCHBOOKS } from '@/constants/images'
 import { pageUrls } from '@/utils/collection'
 import { useArtworkDetail } from '@/composables/useArtworkDetail'
+import { t } from '@/i18n'
+import RichText from '@/components/RichText.vue'
 import Breadcrumb from '@/components/Breadcrumb.vue'
 
 const { artwork, nextRoute } = useArtworkDetail(SKETCHBOOKS, (artwork) => ({
-  title: artwork ? `Carnet de croquis n°${artwork.fileName}` : 'Carnet de croquis',
-  description: 'Carnet de croquis feuilleté page par page, par Florian Leux (Toyso).',
-  keywords: 'carnet de croquis, sketchbook, dessin, florian leux, toyso',
+  title: artwork
+    ? t('sketchbook.metaTitle', { n: artwork.fileName })
+    : t('sketchbook.metaTitleNotFound'),
+  description: t('sketchbook.metaDescription'),
+  keywords: t('sketchbook.metaKeywords'),
   // Partage : la couverture seule (0.webp), pas celle de la grille, centrée dans un grand cadre
   image: artwork && pageUrls(SKETCHBOOKS, artwork)[0],
 }))
@@ -73,7 +73,9 @@ const IS_SSR = import.meta.env.SSR
 const pages = computed(() => (artwork.value ? pageUrls(SKETCHBOOKS, artwork.value) : []))
 
 const label = computed(() =>
-  artwork.value ? artwork.value.title || `Carnet n°${artwork.value.fileName}` : 'Carnet'
+  artwork.value
+    ? artwork.value.title || t('sketchbook.label', { n: artwork.value.fileName })
+    : t('breadcrumb.sketchbook')
 )
 
 const book = useTemplateRef('book')

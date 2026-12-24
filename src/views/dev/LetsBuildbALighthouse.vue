@@ -2,43 +2,26 @@
   <Breadcrumb />
 
   <div class="mx-auto">
-    <div class="text-subtitle font-dm">ma keynote</div>
+    <div class="text-subtitle font-dm">{{ t('lighthouse.kicker') }}</div>
     <h1 class="text-title mb-[5vw] text-highlight font-gasoek">Let's build a Lighthouse</h1>
 
     <p class="mb-[35px] text-body font-dm">
-      Une conférence immersive et interactive sur le score Lighthouse et les performances web. Le
-      public joue le role d'un équipage de pirates chargé d'améliorer le score Lighthouse de
-      <a
-        href="https://blackmarket.florianleux.fr/"
-        target="_blank"
-        class="text-marker cursor-pointer"
-        >BlackMarket</a
-      >, un site parodique de BackMarket au score Lighthouse catastrophique.
+      <RichText
+        :text="t('lighthouse.intro')"
+        :links="{ blackmarket: 'https://blackmarket.florianleux.fr/' }"
+      />
     </p>
 
     <p class="mb-[35px] text-right text-body font-dm">
-      Pour cela il doivent pour chaque métrique composant le score Lighthouse, voter via une
-      <a
-        href="https://pirate-crew.florianleux.fr/"
-        target="_blank"
-        class="text-marker cursor-pointer"
-        >application web de vote</a
-      >
-      développée pour l'occasion quel patch ils veulent appliquer. En fonction du vote, le phare,
-      allégorie du score lighthouse, se met à jour et les slides suivantes se concentrent sur le
-      patch choisi.
+      <RichText
+        :text="t('lighthouse.votes')"
+        :links="{ vote: 'https://pirate-crew.florianleux.fr/' }"
+      />
     </p>
 
-    <p class="mb-[35px] text-left text-body font-dm"
-      >Chaque occurence de cette présentation est unique, car le contenu des slides est directement
-      déterminé par les 5 votes du public.
-    </p>
+    <p class="mb-[35px] text-left text-body font-dm">{{ t('lighthouse.unique') }}</p>
 
-    <p class="mb-[35px] text-right text-body font-dm">
-      Cette conférence a été présentée pour la première fois lors de l'édition 2026 de la BackCon,
-      la convention technique interne annuelle de Back Market, en anglais devant un public de 75
-      personnes.
-    </p>
+    <p class="mb-[35px] text-right text-body font-dm">{{ t('lighthouse.event') }}</p>
 
     <ImageGallery :artworks="slides" />
 
@@ -58,6 +41,8 @@
 
 <script setup lang="ts">
 import { usePageMeta } from '@/composables/usePageMeta'
+import { t } from '@/i18n'
+import RichText from '@/components/RichText.vue'
 import Breadcrumb from '@/components/Breadcrumb.vue'
 import ImageGallery from '@/components/ImageGallery.vue'
 import Video from '@/components/Video.vue'
@@ -71,18 +56,17 @@ const votes = resolveArtworks(LETS_BUILD_A_LIGHTHOUSE_VOTES)
 const demos = [
   {
     src: '/lets-build-a-lighthouse/lighthouse-anim-01.mp4',
-    alt: "Let's build a Lighthouse - démo 1",
+    alt: t('lighthouse.demoAlt', { n: 1 }),
   },
   {
     src: '/lets-build-a-lighthouse/lighthouse-anim-02.mp4',
-    alt: "Let's build a Lighthouse - démo 2",
+    alt: t('lighthouse.demoAlt', { n: 2 }),
   },
 ]
 
 usePageMeta({
-  title: "Let's build a Lighthouse – keynote web perf",
-  description:
-    'Conférence interactive de Florian Leux sur le score Lighthouse et les performances web, dans une thématique pirate. Le public décide du contenu.',
+  title: t('lighthouse.metaTitle'),
+  description: t('lighthouse.metaDescription'),
   image: coverImage(LETS_BUILD_A_LIGHTHOUSE_SLIDES),
 })
 </script>

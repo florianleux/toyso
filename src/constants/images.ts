@@ -1,4 +1,8 @@
+import { lang } from '../i18n'
 import type { ArtworkCollection } from '../types/artwork'
+
+// Titre d'une œuvre dans les deux langues. Un titre écrit seul est le même en français et en anglais
+const tr = (fr: string, en: string) => (lang === 'en' ? en : fr)
 
 export const ILLUSTRATIONS: ArtworkCollection = {
   folderName: 'illustrations',
@@ -29,15 +33,45 @@ export const ILLUSTRATIONS: ArtworkCollection = {
     { fileName: 'roleplay', title: 'The fellowship', ratio: 'landscape' },
     { fileName: 'izakaya', title: 'Izakaya', ratio: 'landscape' },
     { fileName: 'ebibi', title: 'Ebibi', ratio: 'portrait', noDetail: true },
-    { fileName: 'doudous', title: 'Doudous en folie', ratio: 'landscape', noDetail: true },
-    { fileName: 'potimarron', title: 'Potimarron', ratio: 'portrait', noDetail: true },
-    { fileName: 'buttercup', title: 'Potiron Buttercup', ratio: 'portrait', noDetail: true },
-    { fileName: 'one-too-many', title: 'Courge One too many', ratio: 'portrait', noDetail: true },
-    { fileName: 'sukuna', title: 'Courge Sukuna', ratio: 'portrait', noDetail: true },
-    { fileName: 'mormon-squash', title: 'Courge mormone', ratio: 'portrait', noDetail: true },
+    {
+      fileName: 'doudous',
+      title: tr('Doudous en folie', 'Cuddly toys gone wild'),
+      ratio: 'landscape',
+      noDetail: true,
+    },
+    {
+      fileName: 'potimarron',
+      title: tr('Potimarron', 'Red kuri squash'),
+      ratio: 'portrait',
+      noDetail: true,
+    },
+    {
+      fileName: 'buttercup',
+      title: tr('Potiron Buttercup', 'Buttercup squash'),
+      ratio: 'portrait',
+      noDetail: true,
+    },
+    {
+      fileName: 'one-too-many',
+      title: tr('Courge One too many', 'One Too Many pumpkin'),
+      ratio: 'portrait',
+      noDetail: true,
+    },
+    {
+      fileName: 'sukuna',
+      title: tr('Courge Sukuna', 'Sukuna squash'),
+      ratio: 'portrait',
+      noDetail: true,
+    },
+    {
+      fileName: 'mormon-squash',
+      title: tr('Courge mormone', 'Mormon squash'),
+      ratio: 'portrait',
+      noDetail: true,
+    },
     {
       fileName: 'cucurbita-maxima',
-      title: 'Planche de courges',
+      title: tr('Planche de courges', 'Page of squashes'),
       ratio: 'landscape',
       noDetail: true,
     },
@@ -61,37 +95,57 @@ export const TRADITIONAL_DRAWINGS: ArtworkCollection = {
     { fileName: 'white', title: 'White jeleton', ratio: 'portrait' },
     { fileName: 'dino', title: 'Dino jeleton', ratio: 'portrait' },
     { fileName: 'hammond', title: 'Before the park', ratio: 'portrait' },
-    { fileName: 'owl', title: 'Hibou samouraï', ratio: 'portrait' },
-    { fileName: 'spider', title: 'Araignée samouraï', ratio: 'portrait' },
-    { fileName: 'badger', title: 'Blaireau samouraï', ratio: 'landscape' },
-    { fileName: 'eagle', title: 'Aigle kendoka', ratio: 'portrait' },
-    { fileName: 'octopus', title: 'Pieuvre rock', ratio: 'landscape' },
-    { fileName: 'gorilla-king', title: 'Roi gorille', ratio: 'portrait' },
-    { fileName: 'pug', title: 'Carlin samouraï', ratio: 'portrait' },
-    { fileName: 'rafting', title: 'Dinosaures en rafting', ratio: 'landscape' },
-    { fileName: 'beagle', title: 'Beagle geisha', ratio: 'portrait' },
-    { fileName: 'space-ape-king', title: "Roi singe de l'espace", ratio: 'portrait' },
-    { fileName: 'lumberjack', title: 'Bûcheron', ratio: 'landscape' },
-    { fileName: 'skeleton', title: 'Squelette guerrier', ratio: 'portrait' },
+    { fileName: 'owl', title: tr('Hibou samouraï', 'Samurai owl'), ratio: 'portrait' },
+    { fileName: 'spider', title: tr('Araignée samouraï', 'Samurai spider'), ratio: 'portrait' },
+    { fileName: 'badger', title: tr('Blaireau samouraï', 'Samurai badger'), ratio: 'landscape' },
+    { fileName: 'eagle', title: tr('Aigle kendoka', 'Kendoka eagle'), ratio: 'portrait' },
+    { fileName: 'octopus', title: tr('Pieuvre rock', 'Rock octopus'), ratio: 'landscape' },
+    { fileName: 'gorilla-king', title: tr('Roi gorille', 'Gorilla king'), ratio: 'portrait' },
+    { fileName: 'pug', title: tr('Carlin samouraï', 'Samurai pug'), ratio: 'portrait' },
+    {
+      fileName: 'rafting',
+      title: tr('Dinosaures en rafting', 'Dinosaurs on a raft'),
+      ratio: 'landscape',
+    },
+    { fileName: 'beagle', title: tr('Beagle geisha', 'Geisha beagle'), ratio: 'portrait' },
+    {
+      fileName: 'space-ape-king',
+      title: tr("Roi singe de l'espace", 'Space ape king'),
+      ratio: 'portrait',
+    },
+    { fileName: 'lumberjack', title: tr('Bûcheron', 'Lumberjack'), ratio: 'landscape' },
+    {
+      fileName: 'skeleton',
+      title: tr('Squelette guerrier', 'Skeleton warrior'),
+      ratio: 'portrait',
+    },
     { fileName: 'frankenstein', title: 'Frankenstein', ratio: 'portrait' },
-    { fileName: 'crocodile', title: 'Crocodile ninja', ratio: 'landscape' },
-    { fileName: 'gazelle', title: 'Gazelle geisha', ratio: 'portrait' },
-    { fileName: 'ant-samurai', title: 'Fourmi samouraï', ratio: 'portrait' },
-    { fileName: 'smash-team', title: 'Équipe Smash', ratio: 'landscape' },
-    { fileName: 'lizard-ranger', title: 'Lézard garde forestier', ratio: 'portrait' },
+    { fileName: 'crocodile', title: tr('Crocodile ninja', 'Ninja crocodile'), ratio: 'landscape' },
+    { fileName: 'gazelle', title: tr('Gazelle geisha', 'Geisha gazelle'), ratio: 'portrait' },
+    { fileName: 'ant-samurai', title: tr('Fourmi samouraï', 'Samurai ant'), ratio: 'portrait' },
+    { fileName: 'smash-team', title: tr('Équipe Smash', 'Smash team'), ratio: 'landscape' },
+    {
+      fileName: 'lizard-ranger',
+      title: tr('Lézard garde forestier', 'Lizard ranger'),
+      ratio: 'portrait',
+    },
     { fileName: 'crossfit', title: 'Mat Fraser', ratio: 'portrait' },
-    { fileName: 'gardener', title: 'Jardinier', ratio: 'portrait' },
-    { fileName: 'bear', title: 'Ours samouraï', ratio: 'landscape' },
-    { fileName: 'mole', title: 'Taupe pèlerine', ratio: 'portrait' },
-    { fileName: 'centipede', title: 'Mille-pattes', ratio: 'landscape' },
-    { fileName: 'platypus', title: 'Ornithorynque ninja', ratio: 'portrait' },
-    { fileName: 'nestlings', title: 'Oisillons', ratio: 'landscape' },
-    { fileName: 'llama', title: 'Lama montagnard', ratio: 'portrait' },
-    { fileName: 'raccoon', title: 'Raton laveur kabuki', ratio: 'landscape' },
-    { fileName: 'kendo', title: 'Duel de kendo', ratio: 'portrait' },
-    { fileName: 'rabbit', title: 'Lapine geisha', ratio: 'landscape' },
-    { fileName: 'pufferfish', title: 'Poisson-globe samouraï', ratio: 'portrait' },
-    { fileName: 'squid', title: 'Calamar samouraï', ratio: 'landscape' },
+    { fileName: 'gardener', title: tr('Jardinier', 'Gardener'), ratio: 'portrait' },
+    { fileName: 'bear', title: tr('Ours samouraï', 'Samurai bear'), ratio: 'landscape' },
+    { fileName: 'mole', title: tr('Taupe pèlerine', 'Pilgrim mole'), ratio: 'portrait' },
+    { fileName: 'centipede', title: tr('Mille-pattes', 'Centipede'), ratio: 'landscape' },
+    { fileName: 'platypus', title: tr('Ornithorynque ninja', 'Ninja platypus'), ratio: 'portrait' },
+    { fileName: 'nestlings', title: tr('Oisillons', 'Nestlings'), ratio: 'landscape' },
+    { fileName: 'llama', title: tr('Lama montagnard', 'Mountaineer llama'), ratio: 'portrait' },
+    { fileName: 'raccoon', title: tr('Raton laveur kabuki', 'Kabuki raccoon'), ratio: 'landscape' },
+    { fileName: 'kendo', title: tr('Duel de kendo', 'Kendo duel'), ratio: 'portrait' },
+    { fileName: 'rabbit', title: tr('Lapine geisha', 'Geisha rabbit'), ratio: 'landscape' },
+    {
+      fileName: 'pufferfish',
+      title: tr('Poisson-globe samouraï', 'Samurai pufferfish'),
+      ratio: 'portrait',
+    },
+    { fileName: 'squid', title: tr('Calamar samouraï', 'Samurai squid'), ratio: 'landscape' },
   ],
 }
 
@@ -104,10 +158,17 @@ export const ANIMATIONS: ArtworkCollection = {
     { fileName: 'glurp', title: 'Glurp', ratio: 'portrait' },
     { fileName: 'hand', title: 'Hand', ratio: 'portrait' },
     { fileName: 'hey', title: 'Hey', ratio: 'portrait' },
-    { fileName: 'mascotte-croquis', title: 'Mascotte La Table des Savoirs', ratio: 'portrait' },
+    {
+      fileName: 'mascotte-croquis',
+      title: tr('Mascotte La Table des Savoirs', 'La Table des Savoirs mascot'),
+      ratio: 'portrait',
+    },
     {
       fileName: 'mascotte-apparition',
-      title: 'Mascotte La Table des Savoirs, apparition',
+      title: tr(
+        'Mascotte La Table des Savoirs, apparition',
+        'La Table des Savoirs mascot, entrance'
+      ),
       ratio: 'portrait',
     },
   ],
@@ -118,40 +179,52 @@ export const STUDIES: ArtworkCollection = {
   altKind: 'study',
   detail: { basePath: '/art/studies', routeName: 'study' },
   artworks: [
-    { fileName: 'angry', title: 'Des gens en colère', ratio: 'landscape' },
-    { fileName: 'assassins', title: 'Des assassins', ratio: 'landscape' },
-    { fileName: 'bacon', title: 'De la charcuterie', ratio: 'landscape' },
-    { fileName: 'bakers', title: 'Des boulangers', ratio: 'landscape' },
-    { fileName: 'bonsais', title: 'Des bonsaïs', ratio: 'landscape' },
-    { fileName: 'cabbages', title: 'Des choux', ratio: 'landscape' },
-    { fileName: 'cats', title: 'Des chats', ratio: 'landscape' },
-    { fileName: 'crabs', title: 'Des crabes', ratio: 'landscape' },
-    { fileName: 'desserts', title: 'Des desserts', ratio: 'landscape' },
-    { fileName: 'detectives', title: 'Des détectives', ratio: 'landscape' },
-    { fileName: 'dogs', title: 'Des chiens', ratio: 'landscape' },
-    { fileName: 'engines', title: 'Des engins de chantier', ratio: 'landscape' },
-    { fileName: 'fair', title: 'Des américains', ratio: 'landscape' },
-    { fileName: 'far-west', title: 'Le Far West', ratio: 'landscape' },
-    { fileName: 'fighters', title: 'Des combattants', ratio: 'landscape' },
-    { fileName: 'ghosts', title: 'Des fantômes', ratio: 'landscape' },
-    { fileName: 'grannies', title: 'Des grand-mères', ratio: 'landscape' },
-    { fileName: 'hats', title: 'Des chapeaux', ratio: 'landscape' },
-    { fileName: 'kaijus', title: 'Des kaijus', ratio: 'landscape' },
-    { fileName: 'knights', title: 'Des chevaliers', ratio: 'landscape' },
-    { fileName: 'lighthouses', title: 'Des phares', ratio: 'landscape' },
-    { fileName: 'lord-of-the-rings', title: 'Le Seigneur des Anneaux', ratio: 'landscape' },
-    { fileName: 'magicians', title: 'Des magiciens', ratio: 'landscape' },
-    { fileName: 'mushrooms', title: 'Des champignons', ratio: 'landscape' },
-    { fileName: 'natives', title: 'Des amérindiens', ratio: 'landscape' },
-    { fileName: 'phantom-menace', title: 'De la Menace Fantôme', ratio: 'landscape' },
-    { fileName: 'pigs', title: 'Des cochons', ratio: 'landscape' },
-    { fileName: 'pirates', title: 'Des pirates', ratio: 'landscape' },
-    { fileName: 'plants', title: 'Des plantes', ratio: 'landscape' },
-    { fileName: 'sandwiches', title: 'Des sandwichs', ratio: 'landscape' },
-    { fileName: 'skate', title: 'Du skate', ratio: 'landscape' },
-    { fileName: 'tatoo', title: 'Des tatoués', ratio: 'landscape' },
-    { fileName: 'tennis', title: 'Du tennis', ratio: 'landscape' },
-    { fileName: 'tools', title: 'Des outils', ratio: 'landscape' },
+    { fileName: 'angry', title: tr('Des gens en colère', 'Angry people'), ratio: 'landscape' },
+    { fileName: 'assassins', title: tr('Des assassins', 'Assassins'), ratio: 'landscape' },
+    { fileName: 'bacon', title: tr('De la charcuterie', 'Cured meats'), ratio: 'landscape' },
+    { fileName: 'bakers', title: tr('Des boulangers', 'Bakers'), ratio: 'landscape' },
+    { fileName: 'bonsais', title: tr('Des bonsaïs', 'Bonsai trees'), ratio: 'landscape' },
+    { fileName: 'cabbages', title: tr('Des choux', 'Cabbages'), ratio: 'landscape' },
+    { fileName: 'cats', title: tr('Des chats', 'Cats'), ratio: 'landscape' },
+    { fileName: 'crabs', title: tr('Des crabes', 'Crabs'), ratio: 'landscape' },
+    { fileName: 'desserts', title: tr('Des desserts', 'Desserts'), ratio: 'landscape' },
+    { fileName: 'detectives', title: tr('Des détectives', 'Detectives'), ratio: 'landscape' },
+    { fileName: 'dogs', title: tr('Des chiens', 'Dogs'), ratio: 'landscape' },
+    {
+      fileName: 'engines',
+      title: tr('Des engins de chantier', 'Construction vehicles'),
+      ratio: 'landscape',
+    },
+    { fileName: 'fair', title: tr('Des américains', 'Americans'), ratio: 'landscape' },
+    { fileName: 'far-west', title: tr('Le Far West', 'The Wild West'), ratio: 'landscape' },
+    { fileName: 'fighters', title: tr('Des combattants', 'Fighters'), ratio: 'landscape' },
+    { fileName: 'ghosts', title: tr('Des fantômes', 'Ghosts'), ratio: 'landscape' },
+    { fileName: 'grannies', title: tr('Des grand-mères', 'Grannies'), ratio: 'landscape' },
+    { fileName: 'hats', title: tr('Des chapeaux', 'Hats'), ratio: 'landscape' },
+    { fileName: 'kaijus', title: tr('Des kaijus', 'Kaiju'), ratio: 'landscape' },
+    { fileName: 'knights', title: tr('Des chevaliers', 'Knights'), ratio: 'landscape' },
+    { fileName: 'lighthouses', title: tr('Des phares', 'Lighthouses'), ratio: 'landscape' },
+    {
+      fileName: 'lord-of-the-rings',
+      title: tr('Le Seigneur des Anneaux', 'The Lord of the Rings'),
+      ratio: 'landscape',
+    },
+    { fileName: 'magicians', title: tr('Des magiciens', 'Wizards'), ratio: 'landscape' },
+    { fileName: 'mushrooms', title: tr('Des champignons', 'Mushrooms'), ratio: 'landscape' },
+    { fileName: 'natives', title: tr('Des amérindiens', 'Native Americans'), ratio: 'landscape' },
+    {
+      fileName: 'phantom-menace',
+      title: tr('De la Menace Fantôme', 'The Phantom Menace'),
+      ratio: 'landscape',
+    },
+    { fileName: 'pigs', title: tr('Des cochons', 'Pigs'), ratio: 'landscape' },
+    { fileName: 'pirates', title: tr('Des pirates', 'Pirates'), ratio: 'landscape' },
+    { fileName: 'plants', title: tr('Des plantes', 'Plants'), ratio: 'landscape' },
+    { fileName: 'sandwiches', title: tr('Des sandwichs', 'Sandwiches'), ratio: 'landscape' },
+    { fileName: 'skate', title: tr('Du skate', 'Skateboarding'), ratio: 'landscape' },
+    { fileName: 'tatoo', title: tr('Des tatoués', 'Tattooed people'), ratio: 'landscape' },
+    { fileName: 'tennis', title: tr('Du tennis', 'Tennis'), ratio: 'landscape' },
+    { fileName: 'tools', title: tr('Des outils', 'Tools'), ratio: 'landscape' },
   ],
 }
 
@@ -162,11 +235,11 @@ export const CHARACTERS: ArtworkCollection = {
   artworks: [
     { fileName: 'ant', title: 'Salahzhar', ratio: 'portrait' },
     { fileName: 'cars', title: 'Rusty', ratio: 'landscape' },
-    { fileName: 'chainsaw', title: 'Tronchatonneuse', ratio: 'portrait' },
+    { fileName: 'chainsaw', title: tr('Tronchatonneuse', 'Chainpaw'), ratio: 'portrait' },
     { fileName: 'dandelion', title: 'Volgar', ratio: 'portrait' },
     { fileName: 'et', title: 'X-124-BG', ratio: 'landscape' },
     { fileName: 'farmer', title: 'Richard', ratio: 'portrait' },
-    { fileName: 'forge', title: 'Forgeron', ratio: 'portrait' },
+    { fileName: 'forge', title: tr('Forgeron', 'Blacksmith'), ratio: 'portrait' },
     { fileName: 'harry', title: 'Harry', ratio: 'portrait' },
     { fileName: 'hagrid', title: 'Hagrid', ratio: 'portrait' },
     { fileName: 'jacko', title: 'Jack-o', ratio: 'portrait' },
@@ -174,15 +247,15 @@ export const CHARACTERS: ArtworkCollection = {
     { fileName: 'lovegirl', title: 'Love Girl', ratio: 'portrait' },
     { fileName: 'luchalibre', title: 'Los hermanos', ratio: 'landscape' },
     { fileName: 'oktoberfest', title: 'Octo Berfest', ratio: 'portrait' },
-    { fileName: 'perfume', title: 'Le parfumeur', ratio: 'landscape' },
+    { fileName: 'perfume', title: tr('Le parfumeur', 'The perfumer'), ratio: 'landscape' },
     { fileName: 'pigbot', title: 'Pigbot', ratio: 'landscape' },
     { fileName: 'pirate', title: 'R4CKH4M', ratio: 'landscape' },
     { fileName: 'tournesol', title: 'Triphon', ratio: 'portrait' },
     { fileName: 'vlad', title: 'Vlad', ratio: 'portrait' },
-    { fileName: 'yellow', title: 'Monsieur jaune', ratio: 'portrait' },
-    { fileName: 'king', title: 'Roi', ratio: 'portrait' },
-    { fileName: 'knight', title: 'Chevalier', ratio: 'portrait' },
-    { fileName: 'peasant', title: 'Paysan', ratio: 'portrait' },
+    { fileName: 'yellow', title: tr('Monsieur jaune', 'Mister Yellow'), ratio: 'portrait' },
+    { fileName: 'king', title: tr('Roi', 'King'), ratio: 'portrait' },
+    { fileName: 'knight', title: tr('Chevalier', 'Knight'), ratio: 'portrait' },
+    { fileName: 'peasant', title: tr('Paysan', 'Peasant'), ratio: 'portrait' },
   ],
 }
 
@@ -296,14 +369,34 @@ export const LA_HAUTE_TOUR_SCREENSHOTS: ArtworkCollection = {
   folderName: 'la-haute-tour',
   altKind: 'default',
   artworks: [
-    { fileName: 'haute-tour-intro', title: "la haute tour - l'introduction", ratio: 'landscape' },
-    { fileName: 'haute-tour-question', title: 'la haute tour - une question', ratio: 'landscape' },
-    { fileName: 'haute-tour-mimic', title: 'la haute tour - le mimic', ratio: 'landscape' },
-    { fileName: 'haute-tour-volumen', title: 'la haute tour - le volumen', ratio: 'landscape' },
-    { fileName: 'haute-tour-grimoire', title: 'la haute tour - le grimoire', ratio: 'landscape' },
+    {
+      fileName: 'haute-tour-intro',
+      title: tr("la haute tour - l'introduction", 'la haute tour - the introduction'),
+      ratio: 'landscape',
+    },
+    {
+      fileName: 'haute-tour-question',
+      title: tr('la haute tour - une question', 'la haute tour - a question'),
+      ratio: 'landscape',
+    },
+    {
+      fileName: 'haute-tour-mimic',
+      title: tr('la haute tour - le mimic', 'la haute tour - the mimic'),
+      ratio: 'landscape',
+    },
+    {
+      fileName: 'haute-tour-volumen',
+      title: tr('la haute tour - le volumen', 'la haute tour - the scroll'),
+      ratio: 'landscape',
+    },
+    {
+      fileName: 'haute-tour-grimoire',
+      title: tr('la haute tour - le grimoire', 'la haute tour - the spellbook'),
+      ratio: 'landscape',
+    },
     {
       fileName: 'haute-tour-porte',
-      title: 'la haute tour - la porte de la lune',
+      title: tr('la haute tour - la porte de la lune', 'la haute tour - the moon door'),
       ratio: 'landscape',
     },
   ],
@@ -313,19 +406,51 @@ export const AHOY_SCREENSHOTS: ArtworkCollection = {
   folderName: 'ahoy',
   altKind: 'default',
   artworks: [
-    { fileName: 'ahoy-placement', title: 'ahoy - la phase de placement', ratio: 'landscape' },
-    { fileName: 'ahoy-flotte', title: 'ahoy - la flotte placée', ratio: 'landscape' },
-    { fileName: 'ahoy-combat', title: 'ahoy - le début du combat', ratio: 'landscape' },
-    { fileName: 'ahoy-reglages', title: 'ahoy - les paramètres', ratio: 'landscape' },
-    { fileName: 'ahoy-adversaire', title: 'ahoy - le prochain adversaire', ratio: 'landscape' },
-    { fileName: 'ahoy-combat-avance', title: 'ahoy - le combat', ratio: 'landscape' },
-    { fileName: 'ahoy-bureau', title: "ahoy - le bureau d'aventurier", ratio: 'landscape' },
     {
-      fileName: 'ahoy-bureau-anime',
-      title: "ahoy - le bureau d'aventurier animé",
+      fileName: 'ahoy-placement',
+      title: tr('ahoy - la phase de placement', 'ahoy - placing the fleet'),
       ratio: 'landscape',
     },
-    { fileName: 'ahoy-pipe', title: 'ahoy - le fumeur de pipe', ratio: 'landscape' },
+    {
+      fileName: 'ahoy-flotte',
+      title: tr('ahoy - la flotte placée', 'ahoy - the fleet in place'),
+      ratio: 'landscape',
+    },
+    {
+      fileName: 'ahoy-combat',
+      title: tr('ahoy - le début du combat', 'ahoy - the start of the battle'),
+      ratio: 'landscape',
+    },
+    {
+      fileName: 'ahoy-reglages',
+      title: tr('ahoy - les paramètres', 'ahoy - the settings'),
+      ratio: 'landscape',
+    },
+    {
+      fileName: 'ahoy-adversaire',
+      title: tr('ahoy - le prochain adversaire', 'ahoy - the next opponent'),
+      ratio: 'landscape',
+    },
+    {
+      fileName: 'ahoy-combat-avance',
+      title: tr('ahoy - le combat', 'ahoy - the battle'),
+      ratio: 'landscape',
+    },
+    {
+      fileName: 'ahoy-bureau',
+      title: tr("ahoy - le bureau d'aventurier", "ahoy - the adventurer's desk"),
+      ratio: 'landscape',
+    },
+    {
+      fileName: 'ahoy-bureau-anime',
+      title: tr("ahoy - le bureau d'aventurier animé", "ahoy - the adventurer's desk, animated"),
+      ratio: 'landscape',
+    },
+    {
+      fileName: 'ahoy-pipe',
+      title: tr('ahoy - le fumeur de pipe', 'ahoy - the pipe smoker'),
+      ratio: 'landscape',
+    },
   ],
 }
 
@@ -333,20 +458,36 @@ export const REFURBISHED_SCREENSHOTS: ArtworkCollection = {
   folderName: 'refurbished',
   altKind: 'default',
   artworks: [
-    { fileName: 'refurbished-menu', title: 'refurbished - le menu', ratio: 'landscape' },
+    {
+      fileName: 'refurbished-menu',
+      title: tr('refurbished - le menu', 'refurbished - the menu'),
+      ratio: 'landscape',
+    },
     {
       fileName: 'refurbished-reparation',
-      title: 'refurbished - la réparation',
+      title: tr('refurbished - la réparation', 'refurbished - the repair'),
       ratio: 'landscape',
     },
-    { fileName: 'refurbished-transport', title: 'refurbished - le transport', ratio: 'landscape' },
-    { fileName: 'refurbished-livraison', title: 'refurbished - la livraison', ratio: 'landscape' },
+    {
+      fileName: 'refurbished-transport',
+      title: tr('refurbished - le transport', 'refurbished - the transport'),
+      ratio: 'landscape',
+    },
+    {
+      fileName: 'refurbished-livraison',
+      title: tr('refurbished - la livraison', 'refurbished - the delivery'),
+      ratio: 'landscape',
+    },
     {
       fileName: 'refurbished-buddy',
-      title: 'refurbished - le choix du personnage',
+      title: tr('refurbished - le choix du personnage', 'refurbished - choosing a character'),
       ratio: 'landscape',
     },
-    { fileName: 'refurbished-mission', title: 'refurbished - la mission', ratio: 'landscape' },
+    {
+      fileName: 'refurbished-mission',
+      title: tr('refurbished - la mission', 'refurbished - the mission'),
+      ratio: 'landscape',
+    },
   ],
 }
 
@@ -356,57 +497,90 @@ export const LA_TABLE_DES_SAVOIRS_THEMES: ArtworkCollection = {
   artworks: [
     {
       fileName: 'theme-classique',
-      title: 'Mascotte La Table des Savoirs - thème Classique',
+      title: tr(
+        'Mascotte La Table des Savoirs - thème Classique',
+        'La Table des Savoirs mascot - Classic theme'
+      ),
       ratio: 'portrait',
     },
     {
       fileName: 'theme-cinema-et-tv',
-      title: 'Mascotte La Table des Savoirs - thème Cinéma et TV',
+      title: tr(
+        'Mascotte La Table des Savoirs - thème Cinéma et TV',
+        'La Table des Savoirs mascot - Film and TV theme'
+      ),
       ratio: 'portrait',
     },
     {
       fileName: 'theme-musique',
-      title: 'Mascotte La Table des Savoirs - thème Musique',
+      title: tr(
+        'Mascotte La Table des Savoirs - thème Musique',
+        'La Table des Savoirs mascot - Music theme'
+      ),
       ratio: 'portrait',
     },
     {
       fileName: 'theme-web-et-jeu-video',
-      title: 'Mascotte La Table des Savoirs - thème Web et Jeu Vidéo',
+      title: tr(
+        'Mascotte La Table des Savoirs - thème Web et Jeu Vidéo',
+        'La Table des Savoirs mascot - Web and Video Games theme'
+      ),
       ratio: 'portrait',
     },
     {
       fileName: 'theme-sport',
-      title: 'Mascotte La Table des Savoirs - thème Sport',
+      title: tr(
+        'Mascotte La Table des Savoirs - thème Sport',
+        'La Table des Savoirs mascot - Sports theme'
+      ),
       ratio: 'portrait',
     },
     {
       fileName: 'theme-sciences',
-      title: 'Mascotte La Table des Savoirs - thème Sciences',
+      title: tr(
+        'Mascotte La Table des Savoirs - thème Sciences',
+        'La Table des Savoirs mascot - Science theme'
+      ),
       ratio: 'portrait',
     },
     {
       fileName: 'theme-plantes-et-animaux',
-      title: 'Mascotte La Table des Savoirs - thème Plantes & Animaux',
+      title: tr(
+        'Mascotte La Table des Savoirs - thème Plantes & Animaux',
+        'La Table des Savoirs mascot - Plants & Animals theme'
+      ),
       ratio: 'portrait',
     },
     {
       fileName: 'theme-histoire',
-      title: 'Mascotte La Table des Savoirs - thème Histoire',
+      title: tr(
+        'Mascotte La Table des Savoirs - thème Histoire',
+        'La Table des Savoirs mascot - History theme'
+      ),
       ratio: 'portrait',
     },
     {
       fileName: 'theme-geographie',
-      title: 'Mascotte La Table des Savoirs - thème Géographie',
+      title: tr(
+        'Mascotte La Table des Savoirs - thème Géographie',
+        'La Table des Savoirs mascot - Geography theme'
+      ),
       ratio: 'portrait',
     },
     {
       fileName: 'theme-autres',
-      title: 'Mascotte La Table des Savoirs - thème Autres',
+      title: tr(
+        'Mascotte La Table des Savoirs - thème Autres',
+        'La Table des Savoirs mascot - Other theme'
+      ),
       ratio: 'portrait',
     },
     {
       fileName: 'theme-noel',
-      title: 'Mascotte La Table des Savoirs - thème Noël',
+      title: tr(
+        'Mascotte La Table des Savoirs - thème Noël',
+        'La Table des Savoirs mascot - Christmas theme'
+      ),
       ratio: 'portrait',
     },
   ],
@@ -418,17 +592,26 @@ export const LA_TABLE_DES_SAVOIRS_POSITIONS: ArtworkCollection = {
   artworks: [
     {
       fileName: 'position-neutre',
-      title: 'Mascotte La Table des Savoirs - position neutre',
+      title: tr(
+        'Mascotte La Table des Savoirs - position neutre',
+        'La Table des Savoirs mascot - neutral pose'
+      ),
       ratio: 'portrait',
     },
     {
       fileName: 'position-bras-leves',
-      title: 'Mascotte La Table des Savoirs - position bras levés',
+      title: tr(
+        'Mascotte La Table des Savoirs - position bras levés',
+        'La Table des Savoirs mascot - arms up'
+      ),
       ratio: 'portrait',
     },
     {
       fileName: 'position-bras-sur-la-taille',
-      title: 'Mascotte La Table des Savoirs - position bras sur la taille',
+      title: tr(
+        'Mascotte La Table des Savoirs - position bras sur la taille',
+        'La Table des Savoirs mascot - hands on hips'
+      ),
       ratio: 'portrait',
     },
   ],
@@ -439,7 +622,10 @@ export const LA_TABLE_DES_SAVOIRS_RECHERCHES: ArtworkCollection = {
   altKind: 'character',
   artworks: Array.from({ length: 8 }, (_, i) => ({
     fileName: `recherche-0${i + 1}`,
-    title: `Mascotte La Table des Savoirs - recherches ${i + 1}`,
+    title: tr(
+      `Mascotte La Table des Savoirs - recherches ${i + 1}`,
+      `La Table des Savoirs mascot - sketches ${i + 1}`
+    ),
     ratio: 'landscape' as const,
   })),
 }
@@ -473,37 +659,58 @@ export const EMILIEN: ArtworkCollection = {
   artworks: [
     {
       fileName: 'vignette-site-de-quiz',
-      title: "Vignette YouTube d'Emilien - Je sors un site de quiz",
+      title: tr(
+        "Vignette YouTube d'Emilien - Je sors un site de quiz",
+        'YouTube thumbnail for Emilien - Je sors un site de quiz'
+      ),
       ratio: 'landscape',
     },
     {
       fileName: 'vignette-k-culture',
-      title: "Vignette YouTube d'Emilien - K Culture, Emilien VS Etoiles",
+      title: tr(
+        "Vignette YouTube d'Emilien - K Culture, Emilien VS Etoiles",
+        'YouTube thumbnail for Emilien - K Culture, Emilien VS Etoiles'
+      ),
       ratio: 'landscape',
     },
     {
       fileName: 'vignette-squiz',
-      title: "Vignette YouTube d'Emilien - On joue à Squiz",
+      title: tr(
+        "Vignette YouTube d'Emilien - On joue à Squiz",
+        'YouTube thumbnail for Emilien - On joue à Squiz'
+      ),
       ratio: 'landscape',
     },
     {
       fileName: 'vignette-futur-goat',
-      title: "Vignette YouTube d'Emilien - Futur GOAT, Valorant",
+      title: tr(
+        "Vignette YouTube d'Emilien - Futur GOAT, Valorant",
+        'YouTube thumbnail for Emilien - Futur GOAT, Valorant'
+      ),
       ratio: 'landscape',
     },
     {
       fileName: 'ecran-attente-jour',
-      title: "Écran d'attente Twitch d'Emilien - Le live commence bientôt, jour",
+      title: tr(
+        "Écran d'attente Twitch d'Emilien - Le live commence bientôt, jour",
+        '"Starting soon" Twitch screen for Emilien, day'
+      ),
       ratio: 'landscape',
     },
     {
       fileName: 'ecran-attente-nuit',
-      title: "Écran d'attente Twitch d'Emilien - Le live commence bientôt, nuit",
+      title: tr(
+        "Écran d'attente Twitch d'Emilien - Le live commence bientôt, nuit",
+        '"Starting soon" Twitch screen for Emilien, night'
+      ),
       ratio: 'landscape',
     },
     {
       fileName: 'zevent-donation-goals',
-      title: "Donation goals d'Emilien pour le ZEvent",
+      title: tr(
+        "Donation goals d'Emilien pour le ZEvent",
+        "Emilien's donation goals for the ZEvent"
+      ),
       ratio: 'landscape',
     },
   ],
