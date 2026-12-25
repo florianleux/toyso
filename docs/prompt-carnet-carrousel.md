@@ -11,8 +11,8 @@ Fais le carrousel Instagram d'un carnet. Carnet : <ID>. Nom affiché : <NOM>. An
 
 - Le carnet doit déjà être sur le site : le script lit `public/sketchbooks/<ID>/<page>.webp`. Sinon, commence par `docs/prompt-carnet-photos.md`.
 - Script : `carrousels.local/carrousel.mjs`. Il lit aussi `carrousels.local/lettres.json` (tracés des polices du site) et `public/sceau.webp`.
-- `carrousels.local/` est ignoré par git (`*.local`). Le script et les polices n'existent que sur le Mac de Flo : s'ils manquent, dis-le-moi avant de les réécrire.
-- `reels.local/carrousel.mjs` est un ancien brouillon (ombre trop noire, vidéo incomplète). Ne t'en sers pas. Ne modifie rien d'autre dans `reels.local/`.
+- Git ignore `carrousels.local/` (`*.local`), sauf `carrousel.mjs`, `lettres.json`, `table-sh-t-show.mjs` et `repartition-sh-t-show.mjs`, ajoutés avec `git add -f`. Les images rendues n'existent que sur mon Mac.
+- `reels.local/carrousel.mjs` est un ancien brouillon, absent de git (ombre trop noire, vidéo incomplète). Ne t'en sers pas. Ne modifie rien d'autre dans `reels.local/`.
 - Il faut `sharp` (déjà dans le projet) et `ffmpeg`. Chrome n'est pas nécessaire.
 
 ## Mise en page validée

@@ -9,7 +9,7 @@ Fais les reels Instagram du carnet <ID> : le livre du site se feuillette sur le 
 
 ## Où est le script
 
-Dans `reels.local/`, sur mon Mac. Ce dossier est ignoré par git (`*.local`) : le script n'est ni versionné ni sauvegardé. S'il n'y est plus, dis-le-moi avant de le réécrire.
+Dans `reels.local/`. Git ignore ce dossier (`*.local`), sauf `reel.mjs` et `page.js`, ajoutés avec `git add -f`. Les vidéos n'existent que sur mon Mac.
 
 | Fichier              | Contenu                                                                     |
 | -------------------- | --------------------------------------------------------------------------- |
