@@ -6,6 +6,7 @@
     :sizes
     :loading="lazy ? 'lazy' : undefined"
     :decoding="lazy ? 'async' : undefined"
+    :fetchpriority="priority ? 'high' : undefined"
     :style="isLoading ? LOADING_STYLE : undefined"
     @load="handleLoad"
     :alt
@@ -13,7 +14,6 @@
     :class
   />
   <img
-    fetchpriority="high"
     :src="`/placeholders/placeholder-${ratio}.webp`"
     v-bind="PLACEHOLDER_SIZES[ratio]"
     data-no-lastmod
@@ -35,7 +35,9 @@ defineProps<{
   alt: string
   // Image sous la ligne de flottaison (galeries) : chargée en approchant du viewport
   lazy?: boolean
-  // Largeur affichée, pour choisir entre variante 900 px et original. Sans : 100vw
+  // Plus grande image visible à l'arrivée : téléchargée avant les autres
+  priority?: boolean
+  // Largeur affichée, pour choisir entre les variantes et l'original. Sans : 100vw
   sizes?: string
 }>()
 

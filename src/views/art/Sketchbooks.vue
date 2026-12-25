@@ -5,7 +5,7 @@
     <div class="text-subtitle font-dm">{{ t('sketchbooks.kicker') }}</div>
     <h1 class="text-title mb-[5vw] text-highlight font-gasoek">{{ t('sketchbooks.heading') }}</h1>
 
-    <ImageGallery :artworks="artworks" />
+    <ImageGallery above-fold :artworks="artworks" />
   </div>
 </template>
 

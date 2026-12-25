@@ -51,6 +51,24 @@ describe('ImageGallery', () => {
     expect(landscape!.sizes).toBe('(min-width: 768px) 50vw, 100vw')
   })
 
+  it('charge sans attendre la première ligne visible à l’arrivée, la première image d’abord', async () => {
+    const artworks = ['p1', 'p2', 'p3', 'p4', 'p5'].map((name) => art(name, 'portrait'))
+    const attrs = async (aboveFold: boolean) =>
+      (await tiles({ artworks, order: 'given', aboveFold })).map(({ media }) => [
+        media.includes('loading="lazy"'),
+        media.includes('fetchpriority="high"'),
+      ])
+
+    expect(await attrs(true)).toEqual([
+      [false, true],
+      [false, false],
+      [false, false],
+      [false, false],
+      [true, false],
+    ])
+    expect(await attrs(false)).toEqual(artworks.map(() => [true, false]))
+  })
+
   it('alterne portraits et paysages quand la vue ne donne pas d’ordre', async () => {
     const rendered = await tiles({ artworks: [art('l1', 'landscape'), art('p1', 'portrait')] })
     expect(rendered.map(({ alt }) => alt)).toEqual(['p1', 'l1'])

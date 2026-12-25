@@ -7,7 +7,7 @@
     >
       <component
         :is="artwork.to ? RouterLink : 'div'"
-        v-for="{ artwork, span } in row"
+        v-for="({ artwork, span }, index) in row"
         :key="artwork.src"
         :to="artwork.to"
         :data-banner="artwork.banner"
@@ -28,7 +28,8 @@
           :src="artwork.src"
           :alt="artwork.alt"
           :ratio="artwork.ratio"
-          lazy
+          :lazy="!aboveFold || rowIndex > 0"
+          :priority="aboveFold && rowIndex === 0 && index === 0"
           :sizes="SIZES[span]"
           class="w-full h-auto object-cover"
         />
@@ -49,6 +50,8 @@ import { galleryRows, type GalleryOrder } from '@/utils/galleryRows'
 const { artworks, order = 'alternate' } = defineProps<{
   artworks: ResolvedArtwork[]
   order?: GalleryOrder
+  // Première ligne visible à l'arrivée : ses images se chargent sans attendre
+  aboveFold?: boolean
 }>()
 
 // Une fois par montage, pas dans un computed : un nouveau mélange déplacerait les images

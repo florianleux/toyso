@@ -8,7 +8,7 @@
       {{ t('illustrations.body') }}
     </p>
 
-    <ImageGallery :artworks="artworks" />
+    <ImageGallery above-fold :artworks="artworks" />
   </div>
 </template>
 

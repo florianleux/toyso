@@ -18,7 +18,6 @@
     :class
   />
   <img
-    fetchpriority="high"
     :src="`/placeholders/placeholder-${ratio}.webp`"
     v-bind="PLACEHOLDER_SIZES[ratio]"
     data-no-lastmod

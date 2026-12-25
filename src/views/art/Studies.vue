@@ -8,7 +8,7 @@
       {{ t('studies.body') }}
     </p>
 
-    <ImageGallery :artworks="artworks" order="shuffled" />
+    <ImageGallery above-fold :artworks="artworks" order="shuffled" />
   </div>
 </template>
 

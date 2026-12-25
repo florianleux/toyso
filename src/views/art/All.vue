@@ -8,7 +8,7 @@
       <RichText :text="t('all.body')" />
     </p>
 
-    <ImageGallery :artworks="artworks" order="shuffled" />
+    <ImageGallery above-fold :artworks="artworks" order="shuffled" />
   </div>
 </template>
 

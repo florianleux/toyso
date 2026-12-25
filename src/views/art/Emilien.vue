@@ -15,7 +15,7 @@
       <RichText :text="t('emilien.mascot')" />
     </p>
 
-    <ImageGallery :artworks="artworks" order="given" />
+    <ImageGallery above-fold :artworks="artworks" order="given" />
   </div>
 </template>
 
