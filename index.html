@@ -17,12 +17,11 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:creator" content="@toyso">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Polices de toutes les pages, déclarées dans src/style.css. L'italique n'est que sur /contact -->
+    <link rel="preload" as="font" type="font/woff2" href="/src/assets/fonts/gasoek-one.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/src/assets/fonts/dm-serif-text.woff2" crossorigin>
     <link rel="prefetch" href="/placeholders/placeholder-portrait.webp" crossorigin>
     <link rel="prefetch" href="/placeholders/placeholder-landscape.webp" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=DM+Serif+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 
     <!-- Langue, décidée ici et nulle part ailleurs : ?lang=, sinon le cookie posé par
          netlify/edge-functions/lang.ts, sinon le français. src/i18n.ts lit l'attribut posé ici.

@@ -1,5 +1,54 @@
 @import 'tailwindcss';
 
+/* Fichiers latin de Google Fonts (Gasoek One v4, DM Serif Text v13) : ils ont tous les caractères
+   du français et de l'anglais */
+@font-face {
+  font-family: 'Gasoek One';
+  font-display: swap;
+  src: url('./assets/fonts/gasoek-one.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'DM Serif Text';
+  font-display: swap;
+  src: url('./assets/fonts/dm-serif-text.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'DM Serif Text';
+  font-style: italic;
+  font-display: swap;
+  src: url('./assets/fonts/dm-serif-text-italic.woff2') format('woff2');
+}
+
+/* Polices de secours à la taille des vraies : le texte garde ses lignes quand la police arrive.
+   size-adjust : rapport des largeurs mesurées sur des textes du site. ascent et descent : ceux de
+   la vraie police, divisés par size-adjust.
+   ponytail: Android n'a ni Arial ni Times New Roman, il garde sa police par défaut */
+@font-face {
+  font-family: 'Gasoek One Fallback';
+  src: local('Arial');
+  size-adjust: 125.5%;
+  ascent-override: 92.4%;
+  descent-override: 23.1%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'DM Serif Text Fallback';
+  src: local('Times New Roman');
+  size-adjust: 109.8%;
+  ascent-override: 94.7%;
+  descent-override: 31%;
+  line-gap-override: 0%;
+}
+
+/* Donne les classes font-gasoek et font-dm */
+@theme {
+  --font-gasoek: 'Gasoek One', 'Gasoek One Fallback', cursive;
+  --font-dm: 'DM Serif Text', 'DM Serif Text Fallback', serif;
+}
+
 @layer base {
   :root {
     --color-highlight: #d00408;
@@ -10,7 +59,7 @@
   }
 
   html {
-    font-family: 'DM Serif Text', serif;
+    font-family: var(--font-dm);
     color: var(--color-text);
     background-color: var(--color-background);
     background-image:
@@ -67,14 +116,6 @@
 }
 
 @layer utilities {
-  .font-gasoek {
-    font-family: 'Gasoek One', cursive;
-  }
-
-  .font-dm {
-    font-family: 'DM Serif Text', serif;
-  }
-
   /* Tailles fluides, calées sur le rendu d'origine à 375 et 1440px :
      titre 37,5 → 57,6px, sous-titre 22,5 → 28,8px, corps 20,3 → 21,6px.
      min() garde les petits écrans en vw. */

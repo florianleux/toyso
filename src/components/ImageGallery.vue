@@ -137,7 +137,7 @@ onBeforeUnmount(() => {
   border-radius: 999px;
   background-color: rgb(0 0 0 / 0.7);
   color: #fff;
-  font-family: 'DM Serif Text', serif;
+  font-family: var(--font-dm);
   font-size: clamp(14px, 1.4vw, 20px);
   white-space: nowrap;
   opacity: 0;
