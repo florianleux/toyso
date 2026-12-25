@@ -89,6 +89,6 @@ Puis ajouter le carnet à `SKETCHBOOKS` dans `src/constants/images.ts`.
 
 ## Après
 
-`npm run dev` et `npm run build` lancent `scripts/resize-images.ts`, qui crée les variantes 900 px
-(`public/_sizes/`, non commité) et met à jour `src/constants/image-widths.json` : rien à faire à la
+`npm run dev` et `npm run build` lancent `scripts/resize-images.ts`, qui crée les variantes réduites
+de la couverture (`public/_sizes/`, non commité) et met à jour `src/constants/image-widths.json` : rien à faire à la
 main.

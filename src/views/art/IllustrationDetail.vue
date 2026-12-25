@@ -14,6 +14,7 @@
       >
         <div>
           <Image
+            :sizes="SIZES"
             class="w-full h-full object-cover"
             :src="`/sketches/${artwork.fileName}.webp`"
             :alt="sketchAlt"
@@ -23,6 +24,7 @@
 
         <div>
           <Image
+            :sizes="SIZES"
             class="w-full h-full object-cover"
             :src="`/inkings/${artwork.fileName}.webp`"
             :alt="inkingAlt"
@@ -31,6 +33,7 @@
         </div>
         <div>
           <Image
+            :sizes="SIZES"
             class="w-full h-full object-cover"
             :src="`/illustrations/${artwork.fileName}.webp`"
             :alt="illustrationAlt"
@@ -70,6 +73,9 @@ import RichText from '@/components/RichText.vue'
 import Breadcrumb from '@/components/Breadcrumb.vue'
 import Image from '@/components/Image.vue'
 import Video from '@/components/Video.vue'
+
+// Largeur des cases de la grille : 1, 2 puis 4 colonnes
+const SIZES = '(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw'
 
 const { artwork, nextRoute } = useArtworkDetail(ILLUSTRATIONS, (artwork) => ({
   title: artwork

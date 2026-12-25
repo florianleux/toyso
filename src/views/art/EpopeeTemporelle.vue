@@ -14,6 +14,7 @@
       <div class="col-span-1 relative w-full aspect-[16/9]">
         <Image
           :src="ILLUSTRATION"
+          sizes="(min-width: 768px) 50vw, 100vw"
           :alt="t('epopee.alt')"
           :ratio="`landscape`"
           class="absolute inset-0 w-full h-full object-cover"
