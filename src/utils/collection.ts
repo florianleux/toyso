@@ -28,12 +28,14 @@ export function coverImage(collection: ArtworkCollection): string {
   return imageUrl(collection, collection.artworks[0]!)
 }
 
+export function sketchbookName(artwork: Artwork): string {
+  return artwork.title || t('alt.sketchbookNumber', { n: artwork.fileName })
+}
+
 export function altText(collection: ArtworkCollection, artwork: Artwork): string {
   switch (collection.altKind) {
     case 'sketchbook':
-      return t('alt.sketchbook', {
-        name: artwork.title || t('alt.sketchbookNumber', { n: artwork.fileName }),
-      })
+      return t('alt.sketchbook', { name: sketchbookName(artwork) })
     case 'default':
       return t('alt.by', { title: artwork.title, type: t('alt.type.default') })
     default:

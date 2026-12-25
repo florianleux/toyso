@@ -57,7 +57,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
 import type { Zine } from '@zinejs/core'
 import { SKETCHBOOKS } from '@/constants/images'
-import { pageUrls } from '@/utils/collection'
+import { pageUrls, sketchbookName } from '@/utils/collection'
 import { useArtworkDetail } from '@/composables/useArtworkDetail'
 import { t } from '@/i18n'
 import RichText from '@/components/RichText.vue'
@@ -65,7 +65,7 @@ import Breadcrumb from '@/components/Breadcrumb.vue'
 
 const { artwork, nextRoute } = useArtworkDetail(SKETCHBOOKS, (artwork) => ({
   title: artwork
-    ? t('sketchbook.metaTitle', { n: artwork.fileName })
+    ? t('sketchbook.metaTitle', { name: sketchbookName(artwork) })
     : t('sketchbook.metaTitleNotFound'),
   description: t('sketchbook.metaDescription'),
   keywords: t('sketchbook.metaKeywords'),
@@ -78,9 +78,7 @@ const IS_SSR = import.meta.env.SSR
 const pages = computed(() => (artwork.value ? pageUrls(SKETCHBOOKS, artwork.value) : []))
 
 const label = computed(() =>
-  artwork.value
-    ? artwork.value.title || t('sketchbook.label', { n: artwork.value.fileName })
-    : t('breadcrumb.sketchbook')
+  artwork.value ? sketchbookName(artwork.value) : t('breadcrumb.sketchbook')
 )
 
 const book = useTemplateRef('book')

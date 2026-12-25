@@ -239,8 +239,7 @@ export default {
     metaKeywords: 'carnets de croquis, sketchbook, croquis, dessin, florian leux, toyso',
   },
   sketchbook: {
-    kicker: 'feuilletez le',
-    label: 'Carnet n°{n}',
+    kicker: 'feuilletez le carnet',
     hint: "Cliquez sur le bord d'une page pour la tourner, ou utilisez les flèches du clavier",
     // Lus par un lecteur d'écran : le rôle du livre, puis la page à chaque changement
     role: 'livre à feuilleter',
@@ -250,7 +249,7 @@ export default {
     more: 'Feuilletez [un autre carnet](next) ou revenez à la liste des [carnets](sketchbooks)',
     back: 'Revenez à la liste des [carnets](sketchbooks)',
     notFound: 'Carnet non trouvé',
-    metaTitle: 'Carnet de croquis n°{n}',
+    metaTitle: 'Carnet de croquis {name}',
     metaTitleNotFound: 'Carnet de croquis',
     metaDescription: 'Carnet de croquis feuilleté page par page, par Florian Leux (Toyso).',
     metaKeywords: 'carnet de croquis, sketchbook, dessin, florian leux, toyso',

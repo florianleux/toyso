@@ -55,8 +55,8 @@ afterEach(() => {
 
 describe('carnet à feuilleter', () => {
   it.each([
-    { lang: 'fr', name: 'Carnet n°9' },
-    { lang: 'en', name: 'Sketchbook no. 9' },
+    { lang: 'fr', name: 'Burger' },
+    { lang: 'en', name: 'Burger' },
   ])('$lang : le livre est un groupe qui porte le nom du carnet', async ({ lang, name }) => {
     const { html } = await openSketchbook(lang)
     const [book] = /<div[^>]* role="group"[^>]*>/.exec(html) ?? []

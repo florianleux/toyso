@@ -233,8 +233,7 @@ const en: typeof fr = {
     metaKeywords: 'sketchbooks, sketchbook tour, sketches, drawing, florian leux, toyso',
   },
   sketchbook: {
-    kicker: 'flip through',
-    label: 'Sketchbook no. {n}',
+    kicker: 'flip through the sketchbook',
     hint: 'Click the edge of a page to turn it, or use the arrow keys',
     role: 'flipbook',
     page: 'Page {n} of {total}',
@@ -242,7 +241,7 @@ const en: typeof fr = {
     more: 'Flip through [another sketchbook](next) or go back to the [sketchbooks](sketchbooks)',
     back: 'Go back to the [sketchbooks](sketchbooks)',
     notFound: 'Sketchbook not found',
-    metaTitle: 'Sketchbook no. {n}',
+    metaTitle: 'Sketchbook {name}',
     metaTitleNotFound: 'Sketchbook',
     metaDescription: 'A sketchbook by Florian Leux (Toyso), to flip through page by page.',
     metaKeywords: 'sketchbook, sketchbook tour, drawing, florian leux, toyso',

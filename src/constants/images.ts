@@ -634,13 +634,13 @@ export const LA_TABLE_DES_SAVOIRS_RECHERCHES: ArtworkCollection = {
 
 // Carnets de croquis : la couverture de la grille en /sketchbooks/<id>.webp (cadre commun, carnets fins
 // à 3/5 de la hauteur des larges), le livre dans /sketchbooks/<id>/ (0.webp = couverture).
-// Titres à venir. `pages: 0` : couverture seule, pas de page détail
+// Sans titre, le carnet s'appelle « n°<id> ». `pages: 0` : couverture seule, pas de page détail
 export const SKETCHBOOKS: ArtworkCollection = {
   folderName: 'sketchbooks',
   altKind: 'sketchbook',
   detail: { basePath: '/art/sketchbooks', routeName: 'sketchbook' },
   artworks: [
-    { fileName: '1', title: '', ratio: 'portrait', pages: 91 },
+    { fileName: '1', title: 'Patchole', ratio: 'portrait', pages: 91 },
     { fileName: '2', title: '', ratio: 'portrait', pages: 0 },
     { fileName: '3', title: '', ratio: 'portrait', pages: 0 },
     { fileName: '4', title: '', ratio: 'portrait', pages: 0 },
@@ -648,10 +648,10 @@ export const SKETCHBOOKS: ArtworkCollection = {
     { fileName: '6', title: '', ratio: 'portrait', pages: 0 },
     { fileName: '7', title: '', ratio: 'portrait', pages: 0 },
     { fileName: '8', title: '', ratio: 'portrait', pages: 0 },
-    { fileName: '9', title: '', ratio: 'portrait', pages: 117 },
-    { fileName: '10', title: '', ratio: 'portrait', pages: 123 },
+    { fileName: '9', title: 'Burger', ratio: 'portrait', pages: 117 },
+    { fileName: '10', title: tr('Monstres', 'Monsters'), ratio: 'portrait', pages: 123 },
     { fileName: '11', title: '', ratio: 'portrait', pages: 0 },
-    { fileName: '12', title: '', ratio: 'portrait', pages: 121 },
+    { fileName: '12', title: "King's row", ratio: 'portrait', pages: 121 },
   ],
 }
 
