@@ -22,15 +22,18 @@ Importe un carnet photographié au téléphone sur le site, en local. Carnet : <
 2. **Sens des photos.** La page illustrée est toujours celle de droite. Le sens change plusieurs fois dans une série : note-le photo par photo. Certains dessins sont couchés sur leur page, c'est normal.
 3. **Configuration.** Écris `scripts/sketchbooks/<ID>.json` :
 
-   | Clé              | Contenu                                                                                                  |
-   | ---------------- | -------------------------------------------------------------------------------------------------------- |
-   | `photos`         | nombre de photos du dossier, obligatoire. Une photo ajoutée ou retirée décale tous les numéros           |
-   | `recto`, `verso` | numéros des photos de couverture                                                                         |
-   | `skip`           | doublons                                                                                                 |
-   | `turn`           | quart de tour horaire par photo : `{ "180": "6-14,16", "270": "1-5" }`                                   |
-   | `coverTurn`      | la même chose pour `couverture/` : `{ "recto": 270 }`                                                    |
-   | `left`, `right`  | bord extérieur relevé à la main : `{ "43": [242, 316] }`, abscisse en haut et en bas de la photo tournée |
-   | `bottom`         | px de photo à retirer en plus en bas, quand une feuille du dessous y dépasse : `{ "41": 10 }`            |
+   | Clé               | Contenu                                                                                                  |
+   | ----------------- | -------------------------------------------------------------------------------------------------------- |
+   | `photos`          | nombre de photos du dossier, obligatoire. Une photo ajoutée ou retirée décale tous les numéros           |
+   | `recto`, `verso`  | numéros des photos de couverture                                                                         |
+   | `skip`            | doublons                                                                                                 |
+   | `turn`            | quart de tour horaire par photo : `{ "180": "6-14,16", "270": "1-5" }`                                   |
+   | `coverTurn`       | la même chose pour `couverture/` : `{ "recto": 270 }`                                                    |
+   | `left`, `right`   | bord extérieur relevé à la main : `{ "43": [242, 316] }`, abscisse en haut et en bas de la photo tournée |
+   | `bottom`          | px de photo à retirer en plus en bas, quand une feuille du dessous y dépasse : `{ "41": 10 }`            |
+   | `spine`           | reliure relevée à la main, en haut et en bas de la photo tournée : `{ "27": [2036, 2073] }`              |
+   | `edges`           | bords haut et bas d'une page (numéro de page), en points `[x, y]`, quand un aplat noir touche le bord    |
+   | `kraftSaturation` | seuil papier / carton, 0.28 par défaut. À 0.4 pour le carnet 13, photographié sous une lumière chaude    |
 
 4. **Essai** sur 3 photos (début, milieu, fin), hors de `public/` :
    `node scripts/sketchbook-photos.ts <ID> <DOSSIER> --only 2,32,62 --output <dossier temporaire>`
@@ -62,7 +65,8 @@ Importe un carnet photographié au téléphone sur le site, en local. Carnet : <
 
 - Liseré au bord extérieur : le script s'est arrêté sur une feuille du dessous. Relève le bord sur la photo et mets-le dans `left` ou `right`.
 - Cadre au crayon pâle près du bord : il peut être pris pour le bord de la feuille. Même correction.
-- Grand aplat noir qui couvre un coin : il se confond avec le fond et la page sort déformée. Aucun réglage ne le corrige, signale-le-moi.
+- Grand aplat noir qui touche un bord : il se confond avec le fond et la page sort déformée, en bandes décalées. Relève ses bords haut et bas dans `edges` (carnet 13, pages 91 et 92).
+- Lumière chaude d'un côté : le papier est pris pour du carton, le bord droit s'arrête trop tôt et la reliure tombe à côté du pli. Relève `kraftSaturation`, puis vérifie le pli sur chaque photo et corrige-le avec `spine`.
 - Ombre ou trait gris dans un coin : regarde la photo avant de corriger, il y est souvent déjà (coin plié, ombre de la main).
 - Petits points gris près de la reliure : perforations du papier. Tolérés s'ils sont très pâles, à signaler.
 

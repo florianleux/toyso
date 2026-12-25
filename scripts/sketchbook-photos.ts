@@ -66,10 +66,17 @@ interface Config {
   // Quarts de tour des photos du sous-dossier couverture/, qui n'ont pas de numéro
   coverTurn?: { recto?: number; verso?: number }
   boost?: keyof typeof BOOSTS
+  // Sous une lumière chaude, le papier dépasse KRAFT_SATURATION et les bords s'arrêtent trop tôt : à relever
+  kraftSaturation?: number
   // Bord extérieur relu à l'œil, quand le script s'arrête sur une feuille du dessous ou sur un trait :
   // abscisse en haut et en bas de la photo tournée
   left?: Record<string, [number, number]>
   right?: Record<string, [number, number]>
+  // Reliure relevée sur la photo tournée, quand le pli n'est pas là où le script le place
+  spine?: Record<string, [number, number]>
+  // Bords haut et bas relevés à l'œil, quand un aplat noir se confond avec le fond : points [x, y] de la
+  // photo tournée, de gauche à droite. Par numéro de page, pas de photo
+  edges?: Record<string, { top: Point[]; bottom: Point[] }>
   // Px de photo à retirer en plus en bas, quand une feuille du dessous y dépasse
   bottom?: Record<string, number>
 }
@@ -375,7 +382,7 @@ const collect = (from: number, to: number, find: (t: number) => number | null) =
 const isPageAt =
   (at: ReturnType<typeof sampler>, kraft: boolean) => (x: number, y: number, threshold: number) => {
     const { max, saturation } = at(x, y)
-    return max > threshold && (kraft || saturation < KRAFT_SATURATION)
+    return max > threshold && (kraft || saturation < (config.kraftSaturation ?? KRAFT_SATURATION))
   }
 
 // Bord extérieur d'une page, du haut en bas. `inner` : milieu approximatif du carnet
@@ -413,13 +420,24 @@ function outerEdge(
   return { outer, kraft, pageSaturation }
 }
 
+// Ligne brisée, prolongée au-delà de ses deux bouts
+function polyline(points: Point[]): Curve {
+  return (t) => {
+    const next = points.findIndex(([x]) => x >= t)
+    const i = next < 0 ? points.length - 1 : Math.max(1, next)
+    const [[x0, y0], [x1, y1]] = [points[i - 1], points[i]]
+    return y0 + ((y1 - y0) * (t - x0)) / (x1 - x0)
+  }
+}
+
 // Une page de la photo -> surface à plat
 function flatten(
   photo: Photo,
   spine: Curve,
   { outer, kraft }: OuterEdge,
   side: 'left' | 'right',
-  trim: number
+  trim: number,
+  fixed?: { top: Point[]; bottom: Point[] }
 ) {
   const { height } = photo
   const isLeft = side === 'left'
@@ -452,8 +470,8 @@ function flatten(
       ])
     )
   }
-  const top = edge(5)
-  const bottom = edge(height - 6)
+  const top = fixed ? polyline(fixed.top) : edge(5)
+  const bottom = fixed ? polyline(fixed.bottom) : edge(height - 6)
 
   const IN = 5
   const leftX = (y: number) => (isLeft ? outer(y) + IN + 3 : spine(y) + 14)
@@ -701,7 +719,7 @@ async function writePage(
   trim: number
 ) {
   const { kraft, pageSaturation } = edge
-  const { toPhoto, size, corners } = flatten(photo, spine, edge, side, trim)
+  const { toPhoto, size, corners } = flatten(photo, spine, edge, side, trim, config.edges?.[n])
   const page = resample(photo, toPhoto)
   const { field, paper } = paperField(page, kraft, side)
   const pixels = Buffer.alloc(W * H * 4)
@@ -820,7 +838,10 @@ for (const [k, { file, n }] of spreads.entries()) {
   ] as const)
     if (fix) edge.outer = (y) => fix[0] + ((fix[1] - fix[0]) * y) / photo.height
   const kraft = left.kraft ? 'left' : right.kraft ? 'right' : null
-  const spine = findSpine(photo, left.outer, right.outer, kraft)
+  const fold = config.spine?.[n]
+  const spine = fold
+    ? (y: number) => fold[0] + ((fold[1] - fold[0]) * y) / photo.height
+    : findSpine(photo, left.outer, right.outer, kraft)
   console.log(
     `photo ${n}  ${basename(file)}  reliure ${Math.round(spine(0))} à ${Math.round(spine(photo.height))}`
   )
