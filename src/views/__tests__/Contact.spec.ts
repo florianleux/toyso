@@ -58,6 +58,11 @@ class FakeElement {
     if (isControl || 'tabindex' in this.attributes) page.activeElement = this
   }
 
+  // Vue y cherche l'élément qui a le focus avant de remplir un champ
+  getRootNode() {
+    return page
+  }
+
   remove() {
     if (this.all().includes(page.activeElement)) page.activeElement = page.body
     this.parent?.children.splice(this.parent.children.indexOf(this), 1)
@@ -110,6 +115,7 @@ async function openContact(
   page = { body, activeElement: body, documentElement: { lang } }
   const alert = vi.fn()
   vi.stubGlobal('document', page)
+  vi.stubGlobal('Document', { [Symbol.hasInstance]: (node: unknown) => node === page })
   vi.stubGlobal('sessionStorage', {
     getItem: (key: string) => storage.get(key) ?? null,
     setItem: (key: string, value: string) => storage.set(key, value),
