@@ -1,6 +1,9 @@
 export interface Artwork {
   fileName: string
   title: string
+  // Ce que montre l'image, lu comme alt : une phrase, 150 caractères au plus. Reprend le texte écrit
+  // dessus. Obligatoire, sauf pour les carnets (« Couverture du carnet… »)
+  description?: string
   ratio: 'portrait' | 'landscape'
   // Carnets : nombre de pages intérieures, rangées dans /<folderName>/<fileName>/1.webp, 2.webp…
   // (0.webp : la couverture du livre)
@@ -12,19 +15,9 @@ export interface Artwork {
   video?: boolean
 }
 
-export type AltKind =
-  | 'illustration'
-  | 'animation'
-  | 'traditional'
-  | 'study'
-  | 'character'
-  | 'sketchbook'
-  | 'default'
-
 export interface ArtworkCollection {
   folderName: string
   artworks: Artwork[]
-  altKind: AltKind
   // Toutes les œuvres sont animées. La première garde aussi son .webp, l'image de partage de la
   // collection
   video?: boolean

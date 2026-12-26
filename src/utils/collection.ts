@@ -3,7 +3,6 @@
  */
 import type { Artwork, ArtworkCollection, ResolvedArtwork } from '../types/artwork'
 import { t } from '../i18n'
-import { artworkAlt } from './altText'
 
 export function findArtwork(collection: ArtworkCollection, id: unknown): Artwork | undefined {
   return collection.artworks.find((artwork) => artwork.fileName === id)
@@ -32,15 +31,8 @@ export function sketchbookName(artwork: Artwork): string {
   return artwork.title || t('alt.sketchbookNumber', { n: artwork.fileName })
 }
 
-export function altText(collection: ArtworkCollection, artwork: Artwork): string {
-  switch (collection.altKind) {
-    case 'sketchbook':
-      return t('alt.sketchbook', { name: sketchbookName(artwork) })
-    case 'default':
-      return t('alt.by', { title: artwork.title, type: t('alt.type.default') })
-    default:
-      return artworkAlt(artwork.title, collection.altKind)
-  }
+export function altText(artwork: Artwork): string {
+  return artwork.description ?? t('alt.sketchbook', { name: sketchbookName(artwork) })
 }
 
 export function detailPath(collection: ArtworkCollection, artwork: Artwork): string | undefined {
@@ -76,7 +68,7 @@ export function resolveArtworks(
         ? `/${collection.folderName}/${artwork.fileName}.mp4`
         : imageUrl(collection, artwork),
       video,
-      alt: altText(collection, artwork),
+      alt: altText(artwork),
       to: links ? detailPath(collection, artwork) : undefined,
     }
   })

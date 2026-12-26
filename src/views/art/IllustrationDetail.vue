@@ -17,7 +17,7 @@
             :sizes="SIZES"
             class="w-full h-full object-cover"
             :src="`/sketches/${artwork.fileName}.webp`"
-            :alt="sketchAlt"
+            :alt="t('alt.sketch', { description })"
             :ratio="artwork.ratio"
           />
         </div>
@@ -27,7 +27,7 @@
             :sizes="SIZES"
             class="w-full h-full object-cover"
             :src="`/inkings/${artwork.fileName}.webp`"
-            :alt="inkingAlt"
+            :alt="t('alt.inking', { description })"
             :ratio="artwork.ratio"
           />
         </div>
@@ -36,7 +36,7 @@
             :sizes="SIZES"
             class="w-full h-full object-cover"
             :src="`/illustrations/${artwork.fileName}.webp`"
-            :alt="illustrationAlt"
+            :alt="description"
             :ratio="artwork.ratio"
           />
         </div>
@@ -44,7 +44,7 @@
           <Video
             class="w-full h-full object-cover"
             :src="`/timelapses/${artwork.fileName}.mp4`"
-            :alt="timelapseAlt"
+            :alt="t('alt.timelapse', { description })"
             :ratio="artwork.ratio"
             autoplay
             loop
@@ -66,7 +66,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { ILLUSTRATIONS } from '@/constants/images'
-import { artworkAlt } from '@/utils/altText'
+import { altText } from '@/utils/collection'
 import { useArtworkDetail } from '@/composables/useArtworkDetail'
 import { t } from '@/i18n'
 import RichText from '@/components/RichText.vue'
@@ -89,13 +89,6 @@ const { artwork, nextRoute } = useArtworkDetail(ILLUSTRATIONS, (artwork) => ({
   }),
 }))
 
-// Alt texts SEO pour chaque étape du processus
-const sketchAlt = computed(() => (artwork.value ? artworkAlt(artwork.value.title, 'sketch') : ''))
-const inkingAlt = computed(() => (artwork.value ? artworkAlt(artwork.value.title, 'inking') : ''))
-const illustrationAlt = computed(() =>
-  artwork.value ? artworkAlt(artwork.value.title, 'illustration') : ''
-)
-const timelapseAlt = computed(() =>
-  artwork.value ? t('alt.timelapse', { title: artwork.value.title }) : ''
-)
+// Chaque étape décrit la même image : son nom les distingue
+const description = computed(() => (artwork.value ? altText(artwork.value) : ''))
 </script>

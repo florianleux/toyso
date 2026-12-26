@@ -4,7 +4,6 @@ import { detailPaths, pageUrls, randomOtherRoute } from '../collection'
 
 const carnets: ArtworkCollection = {
   folderName: 'sketchbooks',
-  altKind: 'sketchbook',
   detail: { basePath: '/art/sketchbooks', routeName: 'sketchbook' },
   artworks: [
     { fileName: '1', title: '', ratio: 'portrait', pages: 91 },
@@ -35,7 +34,6 @@ describe('detailPaths', () => {
   it("n'ouvre pas de page détail pour une œuvre noDetail", () => {
     const illustrations: ArtworkCollection = {
       folderName: 'illustrations',
-      altKind: 'illustration',
       detail: { basePath: '/art/illustrations', routeName: 'illustration' },
       artworks: [
         { fileName: 'abyss', title: 'Abyss', ratio: 'portrait' },

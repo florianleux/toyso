@@ -120,17 +120,14 @@ app.use(VueGtag, {
 })
 ```
 
-### ✅ Alt Tags SEO Optimisés
+### Textes alternatifs
 
-Les alt tags ont été **automatiquement optimisés** pour toutes les images :
+L'`alt` d'une œuvre est son champ `description`, en français et en anglais, dans `src/constants/images.ts` : une phrase de 150 caractères au plus qui dit ce que montre l'image. Sur une slide, une vignette ou une capture d'écran, elle reprend aussi le texte écrit dessus.
 
-**Format utilisé** :
-- Illustrations : `"[Titre] - Illustration digitale par Florian Leux (Toyso) - Character design et illustration digitale"`
-- Animations : `"[Titre] - Animation 2D frame par frame par Florian Leux (Toyso) - Réalisée sur Procreate"`
-- Dessins traditionnels : `"[Titre] - Dessin traditionnel aux feutres à alcool par Florian Leux (Toyso) - Portfolio illustrateur Bordeaux"`
-- Processus création : Étapes distinctes (croquis, encrage, illustration finale, timelapse)
+- Page détail d'une illustration : l'étape (croquis, encrage, timelapse), suivie de la description
+- Carnets : « Couverture du carnet de croquis… », sans description
 
-**Aucune action requise** - c'est déjà implémenté ! ✨
+`src/__tests__/altTexts.spec.ts` échoue si une description manque, dépasse 150 caractères ou sert deux fois dans une collection.
 
 ---
 

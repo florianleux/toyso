@@ -45,5 +45,5 @@ const { artwork, nextRoute } = useArtworkDetail(STUDIES, (artwork) => ({
   keywords: t('study.metaKeywords', { title: artwork?.title || t('study.metaTitleNotFound') }),
 }))
 
-const artworkAlt = computed(() => (artwork.value ? altText(STUDIES, artwork.value) : ''))
+const artworkAlt = computed(() => (artwork.value ? altText(artwork.value) : ''))
 </script>

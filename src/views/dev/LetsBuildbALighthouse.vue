@@ -56,11 +56,11 @@ const votes = resolveArtworks(LETS_BUILD_A_LIGHTHOUSE_VOTES)
 const demos = [
   {
     src: '/lets-build-a-lighthouse/lighthouse-anim-01.mp4',
-    alt: t('lighthouse.demoAlt', { n: 1 }),
+    alt: t('lighthouse.introDemoAlt'),
   },
   {
     src: '/lets-build-a-lighthouse/lighthouse-anim-02.mp4',
-    alt: t('lighthouse.demoAlt', { n: 2 }),
+    alt: t('lighthouse.votesDemoAlt'),
   },
 ]
 

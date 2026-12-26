@@ -31,29 +31,11 @@ const en: typeof fr = {
     keynotes: 'Talks',
   },
   alt: {
-    by: '{title} - {type} by Florian Leux (Toyso)',
-    type: {
-      default: 'Illustration',
-      illustration: 'Digital illustration',
-      animation: 'Frame-by-frame 2D animation',
-      traditional: 'Traditional drawing in alcohol markers',
-      sketch: 'Rough sketch',
-      inking: 'Digital inking',
-      study: 'Page of studies',
-      character: 'Character design',
-    },
-    context: {
-      illustration: 'Character design and digital illustration',
-      animation: 'Made in Procreate',
-      traditional: 'Illustrator portfolio, Bordeaux',
-      sketch: 'Work in progress',
-      inking: 'Inking stage',
-      study: 'Drawn in Procreate',
-      character: 'Character creation',
-    },
+    sketch: 'Sketch: {description}',
+    inking: 'Inking: {description}',
+    timelapse: 'Timelapse: {description}',
     sketchbookNumber: 'no. {n}',
     sketchbook: 'Cover of sketchbook {name} - Florian Leux (Toyso)',
-    timelapse: 'Timelapse of {title} - Illustration process by Florian Leux (Toyso)',
   },
   home: {
     hello: 'Hi! My name is',
@@ -189,7 +171,8 @@ const en: typeof fr = {
     middle: 'to illustrate a scene from an episode of the audio series',
     heading: "l'épopée temporelle",
     episode: '[Season 2, episode 6](episode)',
-    alt: "Illustration for L'épopée temporelle S02E06",
+    alt: 'Three terrified characters in front of a time bomb, surrounded by pipes, cables and dials',
+    videoAlt: 'Timelapse of the illustration: the sketch, the inking, then the colouring',
     metaTitle: "L'épopée temporelle, for Cyprien",
     metaDescription:
       "Illustration by Florian Leux (Toyso) for an episode of L'épopée temporelle, the YouTube audio series by Cyprien.",
@@ -330,7 +313,10 @@ const en: typeof fr = {
       "Every run of this talk is different, because the audience's 5 votes decide what is on the slides.",
     event:
       "I first gave this talk at the 2026 edition of BackCon, Back Market's annual internal tech conference, in English, to an audience of 75 people.",
-    demoAlt: "Let's build a Lighthouse - demo {n}",
+    introDemoAlt:
+      'Demo: the audience answers a poll about web performance, then the Lighthouse score towers and the BlackMarket site scroll by',
+    votesDemoAlt:
+      'Demo: a vote between "TTFB" and "The critical rendering path", 75 pirate heads pick a side and option A wins with 56%',
     metaTitle: "Let's build a Lighthouse, web perf talk",
     metaDescription:
       'Interactive, pirate-themed talk by Florian Leux about the Lighthouse score and web performance. The audience decides the content.',
@@ -342,7 +328,7 @@ const en: typeof fr = {
     multiplayer:
       "It's a multiplayer game: each player joins one of two rival guilds, can cast spells on friends and foes, and has to team up with the rest of the guild to open the boss doors.",
     credits: 'I came up with it, designed it, illustrated it and developed it with Nuxt.',
-    alt: 'La Haute Tour - title screen',
+    alt: 'Title screen: the golden "La Haute Tour" logo among the clouds and a "Connexion" button',
     metaTitle: 'La Haute Tour, trivia game',
     metaDescription:
       'La Haute Tour, a web trivia game designed, illustrated and developed by Florian Leux with Nuxt: 6 floors, chests, spells and bosses.',
@@ -354,7 +340,7 @@ const en: typeof fr = {
     opponents: 'Each opponent has their own firing strategy and powers.',
     credits:
       'I came up with it, designed it and developed it with Vue.js. I started it in 2020 to learn the framework.',
-    alt: 'Ahoy! - home screen',
+    alt: 'Home screen "Ahoy !": a pirate wanted poster for £100,000 in front of a harbour, and the new game form',
     metaTitle: 'Ahoy!, pirate Battleship',
     metaDescription:
       'Ahoy!, a pirate-themed Battleship game designed and developed by Florian Leux with Vue.js: 5 enemy captains, each with their own strategy and powers.',
@@ -366,7 +352,7 @@ const en: typeof fr = {
     team: "I co-created it with [Guillaume Amat](guillaume), a colleague, and developed it with Three.js. It's meant to be played with a controller, at conferences.",
     credits:
       'I did the art direction, the illustrations and the 3D (to learn Blender), and I worked on the code too.',
-    alt: 'Refurbished! - 35 seconds of gameplay, from repair to delivery',
+    alt: '35 seconds of gameplay: a pig and a crocodile repair phone parts in the workshop, then assemble and deliver the phone',
     metaTitle: 'Refurbished!, 3D co-op game',
     metaDescription:
       'Refurbished!, a 3D co-op game and a tribute to Overcooked set in the world of Back Market, co-created by Florian Leux and Guillaume Amat with Three.js.',

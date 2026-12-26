@@ -23,7 +23,7 @@
       <div class="col-span-1 relative w-full aspect-[16/9]">
         <Video
           :src="`/epopee-temporelle/epopee-temporelle.mp4`"
-          :alt="`L'épopée temporelle -- S02E06 -- Cyprien`"
+          :alt="t('epopee.videoAlt')"
           :ratio="`landscape`"
           :autoplay="false"
           class="absolute inset-0 w-full h-full object-cover"

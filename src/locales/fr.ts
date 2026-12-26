@@ -1,6 +1,6 @@
 // Textes du site. Un lien s'écrit [libellé](cible), voir RichText.vue. {title}, {n} : valeurs passées
 // à t(). « @ », « { », « } » et « | » sont réservés par vue-i18n : écrire {'@'}.
-// Les titres des œuvres sont dans constants/images.ts
+// Les titres et descriptions des œuvres sont dans constants/images.ts
 export default {
   header: {
     skip: 'Aller au contenu',
@@ -32,29 +32,12 @@ export default {
     keynotes: 'Keynotes',
   },
   alt: {
-    by: '{title} - {type} par Florian Leux (Toyso)',
-    type: {
-      default: 'Illustration',
-      illustration: 'Illustration digitale',
-      animation: 'Animation 2D frame par frame',
-      traditional: 'Dessin traditionnel aux feutres à alcool',
-      sketch: 'Croquis préparatoire',
-      inking: 'Encrage numérique',
-      study: "Planche d'études",
-      character: 'Character design',
-    },
-    context: {
-      illustration: 'Character design et illustration digitale',
-      animation: 'Réalisée sur Procreate',
-      traditional: 'Portfolio illustrateur Bordeaux',
-      sketch: 'Processus de création',
-      inking: 'Étape encrage',
-      study: 'Dessin sur Procreate',
-      character: 'Création de personnage',
-    },
+    // Étapes d'une illustration, page détail
+    sketch: 'Croquis : {description}',
+    inking: 'Encrage : {description}',
+    timelapse: 'Timelapse : {description}',
     sketchbookNumber: 'n°{n}',
     sketchbook: 'Couverture du carnet de croquis {name} - Florian Leux (Toyso)',
-    timelapse: 'Timelapse création {title} - Processus illustration par Florian Leux (Toyso)',
   },
   home: {
     hello: "Bienvenue! Je m'appelle",
@@ -195,7 +178,8 @@ export default {
     middle: "pour illustrer un passage d'un épisode de sa saga audio",
     heading: "l'épopée temporelle",
     episode: '[Saison 2, épisode 6](episode)',
-    alt: "Illustration L'épopée temporelle S02E06",
+    alt: 'Trois personnages effarés devant une bombe à retardement, au milieu de tuyaux, de câbles et de cadrans',
+    videoAlt: "Timelapse de l'illustration : le croquis, l'encrage, puis la mise en couleur",
     metaTitle: "L'épopée temporelle, pour Cyprien",
     metaDescription:
       "Illustration de Florian Leux (Toyso) pour l'épisode L'épopée temporelle de la saga audio Youtube de Cyprien.",
@@ -342,7 +326,10 @@ export default {
       'Chaque occurence de cette présentation est unique, car le contenu des slides est directement déterminé par les 5 votes du public.',
     event:
       "Cette conférence a été présentée pour la première fois lors de l'édition 2026 de la BackCon, la convention technique interne annuelle de Back Market, en anglais devant un public de 75 personnes.",
-    demoAlt: "Let's build a Lighthouse - démo {n}",
+    introDemoAlt:
+      'Démo : le public répond à un sondage sur les performances web, puis les phares du score Lighthouse et le site BlackMarket défilent',
+    votesDemoAlt:
+      "Démo : vote entre « TTFB » et « The critical rendering path », 75 têtes de pirates se répartissent et l'option A gagne à 56 %",
     metaTitle: "Let's build a Lighthouse – keynote web perf",
     metaDescription:
       'Conférence interactive de Florian Leux sur le score Lighthouse et les performances web, dans une thématique pirate. Le public décide du contenu.',
@@ -354,7 +341,7 @@ export default {
     multiplayer:
       "Un jeu multijoueur : chaque joueur rejoint l'une des deux guildes rivales, peut lancer des sorts sur ses alliés comme sur ses ennemis, et doit s'unir à sa guilde pour ouvrir les portes des boss.",
     credits: "Je l'ai imaginé, conçu, illustré et développé avec Nuxt.",
-    alt: 'La Haute Tour - écran titre',
+    alt: 'Écran titre : le logo doré « La Haute Tour » au milieu des nuages et un bouton « Connexion »',
     metaTitle: 'La Haute Tour – jeu de culture générale',
     metaDescription:
       'La Haute Tour, jeu web de culture générale imaginé, conçu, illustré et développé par Florian Leux avec Nuxt : 6 étages, des coffres, des sorts et des boss.',
@@ -366,7 +353,7 @@ export default {
     opponents: 'Chaque adversaire a sa propre stratégie de tir et ses pouvoirs.',
     credits:
       "Je l'ai imaginé, conçu et développé avec Vue.js, un projet commencé en 2020 pour apprendre le framework.",
-    alt: "Ahoy! - écran d'accueil",
+    alt: "Écran d'accueil « Ahoy ! » : un avis de recherche de pirate à 100 000 £ devant un port, et le formulaire de nouvelle partie",
     metaTitle: 'Ahoy! – bataille navale pirate',
     metaDescription:
       'Ahoy!, bataille navale au thème pirate imaginée, conçue et développée par Florian Leux avec Vue.js : 5 capitaines ennemis, chacun avec sa stratégie et ses pouvoirs.',
@@ -378,7 +365,7 @@ export default {
     team: "Je l'ai co-créé avec [Guillaume Amat](guillaume), un collègue, et développé avec Three.js. Il est pensé pour être joué à la manette, en conférence.",
     credits:
       "J'en ai fait la direction artistique, la 3D pour apprendre Blender, les illustrations, et j'ai participé au développement.",
-    alt: 'Refurbished! - 35 secondes de jeu, de la réparation à la livraison',
+    alt: "35 secondes de jeu : un cochon et un crocodile réparent les pièces d'un téléphone dans l'atelier, l'assemblent et le livrent",
     metaTitle: 'Refurbished! – jeu coopératif en 3D',
     metaDescription:
       'Refurbished!, jeu coopératif en 3D et hommage à Overcooked dans l’univers de Back Market, co-créé par Florian Leux et Guillaume Amat avec Three.js.',

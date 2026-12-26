@@ -49,5 +49,5 @@ const { artwork, nextRoute } = useArtworkDetail(CHARACTERS, (artwork) => ({
   }),
 }))
 
-const artworkAlt = computed(() => (artwork.value ? altText(CHARACTERS, artwork.value) : ''))
+const artworkAlt = computed(() => (artwork.value ? altText(artwork.value) : ''))
 </script>

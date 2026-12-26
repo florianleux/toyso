@@ -10,17 +10,38 @@ import type { PrerenderResult } from '../utils/prerender'
 const PUBLIC_FILES = Object.keys(import.meta.glob(['/public/animations/*', '/public/ahoy/*']))
 
 const ANIMATIONS = [
-  { file: 'sorcerer', title: 'Sorcerer' },
-  { file: 'feur', title: 'Feur' },
-  { file: 'glurp', title: 'Glurp' },
-  { file: 'hand', title: 'Hand' },
-  { file: 'hey', title: 'Hey' },
-  { file: 'mascotte-croquis', title: 'Mascotte La Table des Savoirs' },
-  { file: 'mascotte-apparition', title: 'Mascotte La Table des Savoirs, apparition' },
-].map(({ file, title }) => ({
+  {
+    file: 'sorcerer',
+    alt: 'Dans une forêt, un sorcier frappe le sol de son bâton et disparaît, son chapeau retombe par terre',
+  },
+  {
+    file: 'feur',
+    alt: 'Un poing s&#39;ouvre sur le mot « feur » écrit dans la paume',
+  },
+  {
+    file: 'glurp',
+    alt: 'Un bonhomme tient un burger, le lance en l&#39;air et l&#39;avale d&#39;un coup',
+  },
+  {
+    file: 'hand',
+    alt: 'Une main dessinée au trait bleu s&#39;ouvre doigt par doigt, puis se referme',
+  },
+  {
+    file: 'hey',
+    alt: 'Un bonhomme souriant lève la main pour saluer, puis la remet sur sa hanche',
+  },
+  {
+    file: 'mascotte-croquis',
+    alt: 'Un livre ouvert à lunettes, un buzzer sur la tête, prend son élan et saute de joie',
+  },
+  {
+    file: 'mascotte-apparition',
+    alt: 'Un livre ouvert à lunettes arrive en courant, fait un clin d&#39;œil et le signe de la victoire, un cœur s&#39;envole',
+  },
+].map(({ file, alt }) => ({
   tag: 'video',
   src: `/animations/${file}.mp4`,
-  alt: `${title} - Animation 2D frame par frame par Florian Leux (Toyso) - Réalisée sur Procreate`,
+  alt,
   controls: true,
 }))
 
@@ -28,7 +49,7 @@ const ANIMATIONS = [
 const ANIMATED_DESK = {
   tag: 'video',
   src: '/ahoy/ahoy-bureau-anime.mp4',
-  alt: 'ahoy - le bureau d&#39;aventurier animé - Illustration par Florian Leux (Toyso)',
+  alt: 'Le bureau de pirate change de décor autour des parchemins : os et lueur verte, flammes, plumes et œuf, puis sabre',
   controls: true,
 }
 
