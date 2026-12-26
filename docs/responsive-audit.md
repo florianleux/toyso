@@ -1,6 +1,6 @@
 # Audit responsive — toyso-site
 
-Date : 30/10/2026 · Base : `main` @ 38fb85e · Aucune correction appliquée.
+Date : 30/10/2026 · Base : `main` @ bfc7848 · Aucune correction appliquée.
 
 ## Méthode
 

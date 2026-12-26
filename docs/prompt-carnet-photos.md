@@ -1,7 +1,7 @@
 # Prompt : importer un carnet photographié au téléphone
 
 À coller dans une nouvelle session, après avoir rempli la première ligne. Mis à jour après le carnet 10
-(64 photos, 123 pages, commit `6593bc3`).
+(64 photos, 123 pages, commit `e78a0f4`).
 
 ---
 
