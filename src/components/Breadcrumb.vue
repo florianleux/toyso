@@ -1,20 +1,21 @@
 <template>
-  <div class="text-body font-dm  lowercase sm:mb-[1vw] mb-[5vw]">
+  <nav :aria-label="t('breadcrumb.nav')" class="text-body font-dm  lowercase sm:mb-[1vw] mb-[5vw]">
     <template v-for="(crumb, index) in breadcrumbs" :key="crumb.name">
       <router-link class="underline hover:text-(--color-highlight)" v-if="index < breadcrumbs.length - 1"
         :to="crumb.path">
         {{ crumb.label }}
       </router-link>
-      <span v-else>{{ crumb.label }}</span>
+      <span v-else aria-current="page">{{ crumb.label }}</span>
       <!-- Espace final sécable : permet au fil d'Ariane de passer à la ligne sur petit écran -->
-      <span class="text-(--color-highlight)" v-if="index < breadcrumbs.length - 1">&nbsp;• </span>
+      <span aria-hidden="true" class="text-(--color-highlight)" v-if="index < breadcrumbs.length - 1">&nbsp;• </span>
     </template>
-  </div>
+  </nav>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { t } from '@/i18n'
 
 interface Props {
   customLabel?: string

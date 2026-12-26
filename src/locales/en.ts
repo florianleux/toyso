@@ -11,6 +11,7 @@ const en: typeof fr = {
     light: 'Switch to light mode',
   },
   breadcrumb: {
+    nav: 'Breadcrumb',
     contact: 'Contact',
     art: 'Art',
     illustrations: 'Illustrations',

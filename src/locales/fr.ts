@@ -11,6 +11,7 @@ export default {
     light: 'Activer le mode clair',
   },
   breadcrumb: {
+    nav: "Fil d'Ariane",
     contact: 'Contact',
     art: 'Art',
     illustrations: 'Illustrations',
