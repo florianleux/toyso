@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createRenderer, nextTick } from 'vue'
 import { createMemoryHistory, RouterView } from 'vue-router'
-import { createHead } from '@vueuse/head'
+import { createHead } from '@unhead/vue/server'
 
 // Les tests n'ont pas de DOM : Vue affiche la page avec ces éléments. Une vidéo se charge comme
 // dans un navigateur : ses métadonnées avec preload="metadata", le reste une fois lancée

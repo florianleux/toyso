@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { createSSRApp, h } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { createMemoryHistory } from 'vue-router'
-import { createHead, renderHeadToString } from '@vueuse/head'
+import { createHead, renderSSRHead } from '@unhead/vue/server'
 import html from '../../index.html?raw'
 import pageLang from '../../netlify/edge-functions/lang'
 import RichText from '../components/RichText.vue'
@@ -50,7 +50,7 @@ describe('fonction edge', () => {
   async function frenchHead() {
     const head = createHead()
     head.push(buildPageHead({ title: 'Art', description: 'Art' }, '/art'))
-    return (await renderHeadToString(head)).headTags
+    return (await renderSSRHead(head)).headTags
   }
 
   async function request(

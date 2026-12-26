@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { createSSRApp, h } from 'vue'
 import { renderToString } from 'vue/server-renderer'
-import { createHead } from '@vueuse/head'
+import { createHead } from '@unhead/vue/server'
 import { createMemoryHistory, RouterView } from 'vue-router'
 import { controlNames } from './accessibleNames'
 import ImageGallery from '../ImageGallery.vue'

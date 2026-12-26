@@ -1,6 +1,6 @@
 import { computed, toValue, type MaybeRefOrGetter } from 'vue'
 import { useRoute } from 'vue-router'
-import { useHead } from '@vueuse/head'
+import { useHead } from '@unhead/vue'
 import { canonicalUrl, DEFAULT_SHARE_IMAGE, SITE_URL, TITLE_SUFFIX } from '@/constants/site'
 import { lang as pageLang, type Lang } from '@/i18n'
 
@@ -15,7 +15,9 @@ export interface PageMeta {
 }
 
 type MetaTag = { name: string; content: string } | { property: string; content: string }
-type LinkTag = { rel: string; href: string; hreflang?: string }
+type LinkTag =
+  | { rel: 'canonical'; href: string }
+  | { rel: 'alternate'; hreflang: string; href: string }
 
 interface PageHead {
   title: string

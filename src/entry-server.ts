@@ -6,7 +6,7 @@
 import { createSSRApp } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { createMemoryHistory } from 'vue-router'
-import { createHead, renderHeadToString } from '@vueuse/head'
+import { createHead, renderSSRHead } from '@unhead/vue/server'
 import App from './App.vue'
 import { createAppRouter } from './router'
 import { SITE_PATHS, STATIC_BODY_PATHS } from './router/paths'
@@ -34,7 +34,8 @@ const NOT_FOUND: PrerenderTarget = { path: '/404', kind: 'notFound' }
 async function renderPage(path: string): Promise<RenderedPage> {
   const app = createSSRApp(App)
   const router = createAppRouter(createMemoryHistory())
-  const head = createHead()
+  // Le charset et le viewport sont déjà dans index.html
+  const head = createHead({ disableDefaults: true })
   app.use(router)
   app.use(head)
 
@@ -44,7 +45,7 @@ async function renderPage(path: string): Promise<RenderedPage> {
   const body = await renderToString(app, context)
 
   return {
-    headTags: (await renderHeadToString(head)).headTags,
+    headTags: (await renderSSRHead(head)).headTags,
     body,
     modules: [...(context.modules ?? [])],
     srcs: mediaSrcs(body),
