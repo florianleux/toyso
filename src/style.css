@@ -75,6 +75,12 @@
     visibility: hidden;
   }
 
+  /* Galerie mélangée du body écrit au build : ses liens sont là pour Googlebot, mais son ordre
+     changerait sous les yeux du visiteur au montage */
+  body > #app:not([data-v-app]) .is-shuffled {
+    display: none;
+  }
+
   /* Calque du mode sombre (index.html) : il inverse les couleurs sous lui. --x et --y, posés par
      useDarkMode : centre du cercle, en % pour rester dans l'écran si la fenêtre change de taille */
   .dark-mode-overlay {

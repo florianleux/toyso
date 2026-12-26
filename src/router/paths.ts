@@ -29,6 +29,5 @@ export const SITE_PATHS = [
 ]
 
 // Pages dont le body est aussi écrit dans le HTML, lisible sans JS par Googlebot (ADR 0001).
-// ponytail: /art seulement, une galerie mélangée au hasard changerait d'ordre au montage ;
-// y ajouter une page quand son rendu est le même au build et dans le navigateur
-export const STATIC_BODY_PATHS = ['/art']
+// Pas /contact : Vue remplace ce body au montage, un texte déjà tapé dans le formulaire serait perdu
+export const STATIC_BODY_PATHS = SITE_PATHS.filter((path) => path !== '/contact')

@@ -41,10 +41,11 @@
         />
       </p>
       <!-- Pré-rendu seulement (jamais dans le navigateur) : liste les pages pour que le sitemap
-           date la route par elles -->
-      <template v-if="IS_SSR">
-        <img v-for="src in pages" :key="src" :src alt="" />
-      </template>
+           date la route par elles. hidden et lazy : ce HTML est servi aux visiteurs, qui ne
+           doivent ni les voir ni les télécharger -->
+      <div v-if="IS_SSR" hidden>
+        <img v-for="src in pages" :key="src" loading="lazy" :src alt="" />
+      </div>
     </div>
 
     <h1 v-else class="text-center text-subtitle font-dm mt-[5vw]">{{

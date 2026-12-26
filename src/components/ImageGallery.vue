@@ -1,5 +1,5 @@
 <template>
-  <div class="artwork-gallery" :class="{ 'is-hovering': isHovering }">
+  <div class="artwork-gallery" :class="{ 'is-hovering': isHovering, 'is-shuffled': order === 'shuffled' }">
     <div
       v-for="(row, rowIndex) in rows"
       :key="rowIndex"
@@ -28,8 +28,8 @@
           :src="artwork.src"
           :alt="artwork.alt"
           :ratio="artwork.ratio"
-          :lazy="!aboveFold || rowIndex > 0"
-          :priority="aboveFold && rowIndex === 0 && index === 0"
+          :lazy="!eagerRow || rowIndex > 0"
+          :priority="eagerRow && rowIndex === 0 && index === 0"
           :sizes="SIZES[span]"
           class="w-full h-auto object-cover"
         />
@@ -47,12 +47,16 @@ import type { ResolvedArtwork } from '@/types/artwork'
 import { HOVER_DELAY_MS } from '@/constants/animations'
 import { galleryRows, type GalleryOrder } from '@/utils/galleryRows'
 
-const { artworks, order = 'alternate' } = defineProps<{
+const { artworks, order = 'alternate', aboveFold } = defineProps<{
   artworks: ResolvedArtwork[]
   order?: GalleryOrder
   // Première ligne visible à l'arrivée : ses images se chargent sans attendre
   aboveFold?: boolean
 }>()
+
+// Au build, la première ligne d'une galerie mélangée n'est pas celle que verra le visiteur : ses
+// images ne doivent pas se télécharger depuis le HTML
+const eagerRow = aboveFold && !(import.meta.env.SSR && order === 'shuffled')
 
 // Une fois par montage, pas dans un computed : un nouveau mélange déplacerait les images
 // sous les yeux du visiteur
