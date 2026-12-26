@@ -31,3 +31,8 @@ coverage
 
 # Variantes réduites des images, générées par scripts/resize-images.ts
 /public/_sizes/
+
+# Le projet s'installe avec npm : package-lock.json est le seul lockfile
+yarn.lock
+.pnp.*
+.yarn/

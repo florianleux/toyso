@@ -137,7 +137,6 @@ Couleurs du fond : saturation 1,35 et gamma 1,08 en général, saturation 1,08 p
 
 ## Pièges déjà vus
 
-- `esbuild` ne trouve pas `three` par son nom, à cause du `.pnp.cjs` à la racine : `scene.js` l'importe par un chemin relatif.
 - « Chrome s'est arrêté » : normal si c'est toi qui as lancé le rendu. Dans mon Terminal, lis la fin du message.
 - Dans le navigateur de l'app, recharger `essai.html` peut garder l'ancienne page : ferme l'onglet et rouvre-le.
 
