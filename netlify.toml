@@ -1,0 +1,4 @@
+# Netlify est la seule CI du projet. Si le lint, un test ou le build échoue, rien n'est publié.
+# La commande remplace celle du tableau de bord, où restent les autres réglages.
+[build]
+  command = "npm run lint && npm test && npm run build"

@@ -18,6 +18,8 @@ export default defineConfigWithVueTs(
     '**/dist/**',
     '**/dist-ssr/**',
     '**/coverage/**',
+    // Netlify et ses extensions peuvent y écrire du code pendant le build
+    '.netlify/**',
     // Copies de travail d'autres branches : lint:fix les réécrirait
     '.claude/**',
     '.worktrees/**',
