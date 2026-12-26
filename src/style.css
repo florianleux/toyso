@@ -108,6 +108,12 @@
     z-index: 2;
   }
 
+  /* Focus au clavier. L'écart garde le contour visible autour des liens à fond rouge */
+  :focus-visible {
+    outline: 3px solid var(--color-highlight);
+    outline-offset: 2px;
+  }
+
   /* « Réduire les animations ». Pas 0 ni none : l'icône du mode sombre attend la fin de sa
      transition. Une seule fois : à cette vitesse, la roue de chargement de zinejs clignoterait */
   @media (prefers-reduced-motion: reduce) {
@@ -130,6 +136,8 @@
     font-size: min(10vw, 1.9rem + 1.89vw);
     line-height: 1;
     text-wrap: balance;
+    /* Un mot plus large que l'écran se coupe, la page ne défile pas de côté */
+    overflow-wrap: break-word;
   }
 
   .text-subtitle {

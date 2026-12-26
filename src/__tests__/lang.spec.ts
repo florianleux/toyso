@@ -156,6 +156,7 @@ describe('RichText', () => {
     const rendered = await renderToString(app.use(createAppRouter(createMemoryHistory())))
     expect(rendered).toContain('href="/contact"')
     expect(rendered).toContain('href="https://example.com" target="_blank"')
+    expect(rendered).toContain('aria-label="deux (nouvel onglet)"')
     expect(rendered).toContain('href="/art"')
     expect(rendered.replace(/<[^>]*>/g, '')).toBe('Voir un, deux ou trois.')
   })

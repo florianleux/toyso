@@ -110,6 +110,11 @@ onBeforeUnmount(() => {
     transform 500ms ease-out 150ms;
 }
 
+/* Petit écran : l'espace entre deux images est plus étroit que le contour de focus */
+.artwork-link:focus-within {
+  z-index: 3;
+}
+
 .artwork-link:hover {
   filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.5));
 }
@@ -128,7 +133,7 @@ onBeforeUnmount(() => {
   z-index: 2;
 }
 
-/* Œuvre indisponible (data-banner) : image grisée, message au survol */
+/* Œuvre indisponible (data-banner) : image grisée, message par-dessus */
 /* :deep : les img viennent du composant Image */
 .artwork-link[data-banner] :deep(img) {
   filter: grayscale(0.5) opacity(0.85);
@@ -147,21 +152,8 @@ onBeforeUnmount(() => {
   font-family: var(--font-dm);
   font-size: clamp(14px, 1.4vw, 20px);
   white-space: nowrap;
-  opacity: 0;
-  transition: opacity 300ms;
   pointer-events: none;
   z-index: 3;
-}
-
-.artwork-link[data-banner]:hover::before {
-  opacity: 1;
-}
-
-/* Écran tactile : pas de survol, le message reste affiché */
-@media (hover: none) {
-  .artwork-link[data-banner]::before {
-    opacity: 1;
-  }
 }
 
 .dark-mode .artwork-link::after {

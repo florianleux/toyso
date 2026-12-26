@@ -6,6 +6,7 @@
       :href="to"
       target="_blank"
       rel="noopener noreferrer"
+      :aria-label="t('link.newTab', { label: text })"
       class="text-marker cursor-pointer"
       >{{ text }}</a
     >
@@ -16,6 +17,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { RouteLocationRaw } from 'vue-router'
+import { t } from '@/i18n'
 
 const props = defineProps<{
   // Texte traduit, avec ses liens écrits [libellé](cible)

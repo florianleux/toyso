@@ -10,6 +10,9 @@ const en: typeof fr = {
     dark: 'Switch to dark mode',
     light: 'Switch to light mode',
   },
+  link: {
+    newTab: '{label} (new tab)',
+  },
   breadcrumb: {
     nav: 'Breadcrumb',
     contact: 'Contact',

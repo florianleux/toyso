@@ -10,6 +10,10 @@ export default {
     dark: 'Activer le mode sombre',
     light: 'Activer le mode clair',
   },
+  link: {
+    // Nom des liens externes, lu par un lecteur d'écran
+    newTab: '{label} (nouvel onglet)',
+  },
   breadcrumb: {
     nav: "Fil d'Ariane",
     contact: 'Contact',

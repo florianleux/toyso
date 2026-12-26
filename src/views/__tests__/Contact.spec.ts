@@ -1,10 +1,8 @@
-import { readFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { compile } from 'tailwindcss'
 import { createRenderer, nextTick } from 'vue'
 import { createMemoryHistory } from 'vue-router'
 import { createHead } from '@vueuse/head'
+import { colorOf, lowestContrast, siteCss } from '@/__tests__/siteCss'
 
 type Listener = (event: unknown) => unknown
 
@@ -148,49 +146,8 @@ async function openContact(
   }
 }
 
-// CSS du site, avec celui que Tailwind génère pour les classes de ces éléments
-async function cssOf(elements: FakeElement[]) {
-  const { resolve } = createRequire(import.meta.url)
-  const read = (path: string) => readFileSync(path, 'utf8')
-  const { build } = await compile(read(resolve('../../style.css')), {
-    loadStylesheet: async (id) => {
-      const path = resolve(`${id}/index.css`)
-      return { path, base: '', content: read(path) }
-    },
-  })
-  return build(elements.flatMap(({ attributes }) => String(attributes.class ?? '').split(' ')))
-}
-
-// Couleur d'une variable de style.css, en [rouge, vert, bleu]
-const colorOf = (css: string, variable: string) =>
-  new RegExp(`${variable}: #(..)(..)(..);`)
-    .exec(css)!
-    .slice(1)
-    .map((hex) => parseInt(hex, 16))
-
-// Formule de contraste des WCAG
-const luminance = (color: number[]) => {
-  const [r, g, b] = color.map((value) =>
-    value / 255 <= 0.04045 ? value / 255 / 12.92 : ((value / 255 + 0.055) / 1.055) ** 2.4
-  )
-  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!
-}
-const contrast = (a: number[], b: number[]) => {
-  const [dark, light] = [luminance(a), luminance(b)].sort((x, y) => x - y)
-  return (light! + 0.05) / (dark! + 0.05)
-}
-
-// Plus petit contraste d'un texte sur le fond du site et les lignes de sa grille, en clair et en
-// sombre : le mode sombre inverse les couleurs de l'écran
-const lowestContrast = (css: string, color: number[], opacity = 1) =>
-  Math.min(
-    ...['--color-background', '--color-grid-line', '--color-grid-line-alt'].flatMap((variable) => {
-      const background = colorOf(css, variable)
-      const text = color.map((value, i) => value * opacity + background[i]! * (1 - opacity))
-      const invert = (rgb: number[]) => rgb.map((value) => 255 - value)
-      return [contrast(text, background), contrast(invert(text), invert(background))]
-    })
-  )
+const cssOf = (elements: FakeElement[]) =>
+  siteCss(elements.flatMap(({ attributes }) => String(attributes.class ?? '').split(' ')))
 
 afterEach(() => {
   storage.clear()
@@ -259,9 +216,21 @@ describe('formulaire de contact', () => {
       const opacity = Number(rules.at(-1)![1]) / 100
       const name = String(field.attributes.name)
       expect(
-        lowestContrast(css, colorOf(css, '--color-text'), opacity),
+        lowestContrast(css, colorOf(css, '--color-text'), { opacity }),
         name
       ).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+
+  it('avec le contraste élevé de Windows, chaque champ garde un contour de focus', async () => {
+    await openContact()
+    const fields = page.body.all().filter(({ attributes }) => 'required' in attributes)
+    expect(fields).toHaveLength(4)
+    for (const field of fields) {
+      // Le contraste élevé remplace la couleur transparente par une couleur du système
+      expect(await cssOf([field]), String(field.attributes.name)).toMatch(
+        /:focus \{[^}]*@media \(forced-colors: active\) \{\s*outline: 2px solid transparent/
+      )
     }
   })
 

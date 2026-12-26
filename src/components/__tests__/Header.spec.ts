@@ -27,8 +27,8 @@ describe('Header', () => {
         'Logo toyso',
         'Art',
         'Dev',
-        'LinkedIn',
-        'GitHub',
+        'LinkedIn (nouvel onglet)',
+        'GitHub (nouvel onglet)',
         'Contactez-moi',
         'English version',
         'Activer le mode sombre',
@@ -40,8 +40,8 @@ describe('Header', () => {
         'Toyso logo',
         'Art',
         'Dev',
-        'LinkedIn',
-        'GitHub',
+        'LinkedIn (new tab)',
+        'GitHub (new tab)',
         'Contact me',
         'Version française',
         'Switch to dark mode',
@@ -57,8 +57,8 @@ describe('Header', () => {
 
     const hiddenBelow640 = html.match(/<a [^>]*class="hidden sm:block"[^>]*>/g) ?? []
     expect(hiddenBelow640.map((link) => link.match(/aria-label="(.*?)"/)?.[1])).toEqual([
-      'LinkedIn',
-      'GitHub',
+      'LinkedIn (nouvel onglet)',
+      'GitHub (nouvel onglet)',
     ])
   })
 

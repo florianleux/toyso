@@ -6,6 +6,7 @@ import { createHead } from '@vueuse/head'
 import { controlNames } from '../components/__tests__/accessibleNames'
 import { prerender } from '../entry-server'
 import { SITE_PATHS } from '../router/paths'
+import indexHtml from '../../index.html?raw'
 
 // La langue est lue une seule fois, à l'import d'i18n.ts : modules rechargés pour chaque langue
 async function loadSite(lang: 'fr' | 'en') {
@@ -64,6 +65,30 @@ describe('structure de page', () => {
     const main = /<main [^>]*>/.exec(html)![0]
     expect(main).toContain(` id="${target}"`)
     expect(main).toContain(' tabindex="-1"')
+  })
+
+  it.each([
+    { lang: 'fr', suffix: ' (nouvel onglet)' },
+    { lang: 'en', suffix: ' (new tab)' },
+  ] as const)(
+    '$lang : les liens externes annoncent le nouvel onglet, pas les autres',
+    async ({ lang, suffix }) => {
+      const renderPage = await loadSite(lang)
+      for (const path of SITE_PATHS) {
+        const links = (await renderPage(path)).match(/<a [\s\S]*?<\/a>/g)!
+        for (const link of links) {
+          const [name] = controlNames(link)
+          expect(name!.endsWith(suffix), `${path} : ${name}`).toBe(link.includes('target="_blank"'))
+        }
+      }
+    }
+  )
+
+  it('chaque page écrite au build a un seul id="app", celui d\'index.html', async () => {
+    const { pages } = await prerender(indexHtml, () => new Date())
+    for (const { file, html } of pages) {
+      expect(html.split('id="app"').length - 1, file).toBe(1)
+    }
   })
 
   it('le body de /art écrit au build contient aussi <main> et <nav>', async () => {

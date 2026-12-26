@@ -1,5 +1,5 @@
 <template>
-  <div id="app" class="h-full">
+  <div class="h-full">
     <div class="px-[5vw] py-[28px]">
       <!-- prevent : #contenu remplacerait le #page= du carnet dans l'URL -->
       <a href="#contenu" @click.prevent="main?.focus()"

@@ -40,6 +40,6 @@ export interface ResolvedArtwork extends Artwork {
   src: string
   alt: string
   to?: string
-  // Œuvre indisponible : image grisée, ce message s'affiche au survol (ex. « Bientôt disponible »)
+  // Œuvre indisponible : image grisée, ce message s'affiche dessus (ex. « Bientôt disponible »)
   banner?: string
 }

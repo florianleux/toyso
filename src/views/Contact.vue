@@ -66,7 +66,7 @@
             autocomplete="name"
             v-model="formData.name"
             required
-            class="w-full px-4 py-3 bg-transparent border border-current rounded-lg focus:outline-none focus:ring-2 focus:ring-current font-dm placeholder:text-current/70"
+            class="w-full px-4 py-3 bg-transparent border border-current rounded-lg focus:outline-hidden focus:ring-2 focus:ring-current font-dm placeholder:text-current/70"
             :placeholder="t('contact.namePlaceholder')"
           />
         </div>
@@ -83,7 +83,7 @@
             autocomplete="email"
             v-model="formData.email"
             required
-            class="w-full px-4 py-3 bg-transparent border border-current rounded-lg focus:outline-none focus:ring-2 focus:ring-current font-dm placeholder:text-current/70"
+            class="w-full px-4 py-3 bg-transparent border border-current rounded-lg focus:outline-hidden focus:ring-2 focus:ring-current font-dm placeholder:text-current/70"
             :placeholder="t('contact.emailPlaceholder')"
           />
         </div>
@@ -98,7 +98,7 @@
             name="subject"
             v-model="formData.subject"
             required
-            class="w-full px-4 py-3 bg-transparent border border-current rounded-lg focus:outline-none focus:ring-2 focus:ring-current font-dm"
+            class="w-full px-4 py-3 bg-transparent border border-current rounded-lg focus:outline-hidden focus:ring-2 focus:ring-current font-dm"
           >
             <option value="">{{ t('contact.subjectPlaceholder') }}</option>
             <option value="dev">{{ t('contact.subjectDev') }}</option>
@@ -119,7 +119,7 @@
             v-model="formData.message"
             required
             rows="6"
-            class="w-full px-4 py-3 bg-transparent border border-current rounded-lg focus:outline-none focus:ring-2 focus:ring-current font-dm resize-none placeholder:text-current/70"
+            class="w-full px-4 py-3 bg-transparent border border-current rounded-lg focus:outline-hidden focus:ring-2 focus:ring-current font-dm resize-none placeholder:text-current/70"
             :placeholder="t('contact.messagePlaceholder')"
           ></textarea>
         </div>
