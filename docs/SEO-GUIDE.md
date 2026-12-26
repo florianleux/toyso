@@ -1,7 +1,7 @@
 # 🚀 Guide SEO - florianleux.fr
 
-**Status** : ✅ Prêt pour déploiement
-**Date** : Octobre 2025
+**Statut** : ✅ En ligne
+**Date** : Décembre 2026
 
 ---
 
@@ -10,15 +10,16 @@
 ### SEO Technique
 - ✅ Meta tags dynamiques sur toutes les pages (@unhead/vue)
 - ✅ Structured Data (JSON-LD) - Person & Portfolio Schema
-- ✅ Sitemap XML automatique (94 URLs), lastmod daté par git
+- ✅ Sitemap XML automatique, lastmod daté par git
+- ✅ Texte des pages écrit dans le HTML au build, sauf `/contact`
 - ✅ Robots.txt
 - ✅ Français par défaut, anglais avec `?lang=en`, liés par hreflang (voir [l'ADR 0004](adr/0004-version-anglaise.md))
 - ✅ Meta tags Open Graph + Twitter Cards
 - ✅ Canonical URLs sur toutes les pages
 
 ### Contenu
-- ✅ Section "À propos" SEO-optimisée sur page d'accueil
-- ✅ Identité unifiée : "Florian Leux (Toyso)" partout
+- ✅ Page d'accueil : les deux noms, avec un lien vers `/dev`, `/art` et `/contact`
+- ✅ "Florian Leux" dans le titre de chaque page, "Florian Leux (Toyso)" dans la description des pages `/art` et `/contact`
 - ✅ Mots-clés ciblés : Bordeaux, développeur, illustrateur
 
 ### Mots-clés Cibles
@@ -30,43 +31,31 @@
 
 ## 📋 À FAIRE MAINTENANT
 
-### 1. Vérifier les URLs Sociales (2 min)
+### 1. Vérifier l'URL Instagram (2 min)
 
-Ouvre `src/composables/useStructuredData.ts` et vérifie/corrige :
+Dans `src/composables/useStructuredData.ts`, la liste `sameAs` donne à Google tes profils GitHub, LinkedIn et Instagram. L'URL Instagram porte encore un `TODO` : ouvre-la, corrige-la si besoin, puis retire le `TODO`.
 
-```typescript
-sameAs: [
-  'https://github.com/florianleux',              // ← Ton vrai username GitHub
-  'https://www.linkedin.com/in/florian-leux',    // ← Ton URL LinkedIn exacte
-  'https://www.instagram.com/toyso',             // ← Ton URL Instagram exacte
-]
-```
+### 2. Build et Deploy
 
-### 2. Build et Deploy (5 min)
+Netlify construit le site à chaque push sur `main`, avec la commande de `netlify.toml` : lint, tests, puis build. Si l'un des trois échoue, rien n'est publié. Il n'y a pas de dossier à uploader.
+
+Pour lancer les mêmes contrôles avant de pousser :
 
 ```bash
-# Build
-npm run build
-
-# Le dossier dist/ est prêt à être uploadé
+npm run lint && npm test && npm run build
 ```
 
 Vérifie après déploiement :
 - `https://florianleux.fr/sitemap.xml` accessible
 - `https://florianleux.fr/robots.txt` accessible
 
-### 3. Google Search Console (15 min)
+### 3. Google Search Console (2 min)
 
-**Après déploiement :**
+La balise `google-site-verification` est déjà dans `index.html`. Ne la retire pas : Google s'en sert pour vérifier que le site est à toi.
 
 1. Va sur https://search.google.com/search-console
-2. Ajoute la propriété `florianleux.fr`
-3. Méthode de vérification : "Balise HTML"
-4. Copie la balise : `<meta name="google-site-verification" content="...">`
-5. Ajoute-la dans `index.html` dans le `<head>`
-6. Re-build et re-deploy
-7. Retourne sur Search Console → Clic "Vérifier"
-8. **Important** : Va dans "Sitemaps" → Ajoute `sitemap.xml`
+2. Ouvre la propriété `florianleux.fr`
+3. Dans "Sitemaps", vérifie que `sitemap.xml` est soumis, sinon ajoute-le
 
 ### 4. Créer les Backlinks (10 min)
 
@@ -163,9 +152,11 @@ npm run preview          # Preview du build
 
 # Vérifications
 npm run type-check       # Vérifier TypeScript
+npm run lint             # Vérifier le code, sans le modifier
+npm test                 # Lancer les tests
 
-# Vérifier sitemap après build
-grep -o '<url>' dist/sitemap.xml | wc -l  # Compte les URLs (doit afficher 94)
+# Compter les URLs du sitemap après un build
+grep -o '<url>' dist/sitemap.xml | wc -l
 ```
 
 ---
@@ -197,16 +188,33 @@ grep -o '<url>' dist/sitemap.xml | wc -l  # Compte les URLs (doit afficher 94)
 
 ## ❓ FAQ
 
-### Pourquoi le head est pré-rendu au build ?
-Google exécute le JS et indexerait la SPA sans aide. Mais LinkedIn, Slack, X et Facebook lisent le HTML brut sans exécuter le JS : sans pré-rendu, chaque partage affichait une carte générique sans image.
+### Pourquoi les pages sont pré-rendues au build ?
+LinkedIn, Slack, X et Facebook lisent le HTML brut sans exécuter le JS : sans pré-rendu, chaque partage affichait une carte générique sans image. Google exécute le JS, mais Search Console comptait 9 pages indexées sur 96 le 25/12/2026, quand seule `/art` avait son texte dans le HTML.
 
-`npm run build-only` écrit donc une page `dist/<route>.html` par route du sitemap, avec titre, description, canonical et og déjà dans le `<head>` (voir `scripts/prerender.ts` et [l'ADR 0001](adr/0001-prerender-head-only.md)). Le body reste vide : le site reste une SPA classique.
+`npm run build-only` écrit donc une page `dist/<route>.html` par route du sitemap (voir `scripts/prerender.ts` et [l'ADR 0001](adr/0001-prerender-head-only.md)) :
 
-Pour les robots IA et les aperçus de liens, l'extension Prerender de Netlify sert en plus la page rendue avec son body ([l'ADR 0002](adr/0002-netlify-prerender-body.md)). Pour vérifier : `curl -s -A "GPTBot/1.0" https://florianleux.fr/<route> | grep "<h1"`.
+- Le `<head>` contient le titre, la description, la canonical et les balises og
+- Le body contient le texte et les liens de la page. Vue le remplace au montage, sans hydratation
+- `/contact` garde un body vide : un texte tapé dans le formulaire avant le montage serait perdu
+- Les galeries mélangées au hasard sont écrites aussi, mais cachées jusqu'au montage
+
+Pour les robots IA et les aperçus de liens, l'extension Prerender de Netlify sert la page une fois le JS exécuté ([l'ADR 0002](adr/0002-netlify-prerender-body.md)). Ils reçoivent ainsi le texte de `/contact` et les pages en anglais.
 
 - Une nouvelle page doit être ajoutée dans `src/router/paths.ts` (sitemap + pré-rendu)
 - Le build échoue si une page sort sans titre, canonical ou og:image
-- Pour vérifier : `curl -s https://florianleux.fr/<route> | grep og:image`
+
+Pour vérifier le site en ligne :
+
+```bash
+# Image de partage
+curl -s https://florianleux.fr/art | grep og:image
+
+# Texte écrit au build
+curl -s https://florianleux.fr/art | grep -o "<h1.*</h1>"
+
+# Extension Prerender : /contact n'a de <h1> que si elle répond
+curl -s -A "GPTBot/1.0" https://florianleux.fr/contact | grep -o "<h1.*</h1>"
+```
 
 ### D'où vient le lastmod du sitemap ?
 Du dernier commit sur les fichiers de la page : sa vue (`src/views/…`) et les médias de `public/` qu'elle affiche. Le code partagé (components, composables, `images.ts`) ne date aucune page. `scripts/prerender.ts` écrit `dist/sitemap.xml` (voir [l'ADR 0003](adr/0003-sitemap-lastmod-git.md)).
@@ -243,16 +251,14 @@ La redirection concentre l'autorité SEO sur un seul domaine.
 
 ## 🎯 Checklist Déploiement
 
-Avant de deployer :
 - [x] Build fonctionne
-- [x] Sitemap généré (94 URLs)
+- [x] Sitemap généré
 - [x] Robots.txt présent
-- [ ] URLs sociales vérifiées
-- [ ] Test responsive mobile
-- [ ] Upload dist/ vers hébergement
-- [ ] Vérifier sitemap.xml accessible
-- [ ] Vérifier robots.txt accessible
-- [ ] Google Search Console configuré
+- [x] sitemap.xml accessible en ligne
+- [x] robots.txt accessible en ligne
+- [x] Test responsive mobile (voir [l'audit](responsive-audit.md))
+- [x] Google Search Console configuré
+- [ ] URL Instagram vérifiée
 - [ ] Sitemap soumis
 
 Après déploiement :
@@ -279,18 +285,5 @@ Après déploiement :
 
 ---
 
-## 🎊 Prêt !
-
-Tu as un site **SEO-ready professionnel** :
-- 29 pages crawlables
-- Meta tags optimisés
-- Structured data complet
-- Sitemap automatique
-- Identité forte et unifiée
-
-**Deploy et lance-toi ! 🚀**
-
----
-
-*Dernière mise à jour : Octobre 2025*
+*Dernière mise à jour : Décembre 2026*
 
