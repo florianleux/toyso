@@ -1,3 +1,4 @@
+// @vitest-environment client-sans-dom
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createRenderer, nextTick } from 'vue'
 import { createMemoryHistory } from 'vue-router'

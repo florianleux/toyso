@@ -31,6 +31,13 @@ export default defineConfig(({ isSsrBuild }) => ({
     },
   },
   // Par défaut, Vitest compile les composants pour le rendu serveur, sans leurs événements.
-  // Les tests de src/views/ envoient un formulaire : compilés pour le navigateur
-  test: { testTransformMode: { web: ['**/src/views/__tests__/*'] } },
+  // Les tests de src/views/ envoient un formulaire : leur ligne @vitest-environment les compile
+  // pour le navigateur. Elle n'accepte qu'un nom, cherché dans vitest-environment-<nom>
+  test: {
+    alias: {
+      'vitest-environment-client-sans-dom': fileURLToPath(
+        new URL('./src/views/__tests__/clientEnvironment.ts', import.meta.url)
+      ),
+    },
+  },
 }))
