@@ -11,7 +11,7 @@
     @load="handleLoad"
     :alt
     :src
-    :class
+    :class="$props.class"
   />
   <img
     :src="`/placeholders/placeholder-${ratio}.webp`"
@@ -19,7 +19,7 @@
     data-no-lastmod
     v-show="isLoading"
     :alt
-    :class
+    :class="$props.class"
   />
 </template>
 

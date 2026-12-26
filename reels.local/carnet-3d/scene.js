@@ -2,7 +2,7 @@
 import * as T from './node_modules/three/build/three.module.js'
 // FICHIERS : images intégrées, pour l'essai sans serveur ; un seul fond y sert pour tous les instants
 const url=p=>window.FICHIERS?(FICHIERS[p]??FICHIERS['fond/001.jpg']):'/'+p
-const W=.7433,H=1,N=40,TH=.0011,SEG=40,ROW=10
+const W=.7433,N=40,TH=.0011,SEG=40,ROW=10
 const R=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setSize(1080,1920);R.setClearColor(0,0)
 const OUT=document.createElement('canvas');OUT.width=1080;OUT.height=1920;document.body.append(OUT);const G=OUT.getContext('2d')
 R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap

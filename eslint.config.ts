@@ -14,9 +14,24 @@ export default defineConfigWithVueTs(
     files: ['**/*.{ts,mts,tsx,vue}'],
   },
 
-  globalIgnores(['**/dist/**', '**/dist-ssr/**', '**/coverage/**']),
+  globalIgnores([
+    '**/dist/**',
+    '**/dist-ssr/**',
+    '**/coverage/**',
+    // Copies de travail d'autres branches : lint:fix les réécrirait
+    '.claude/**',
+    '.worktrees/**',
+  ]),
 
   pluginVue.configs['flat/essential'],
   vueTsConfigs.recommended,
   skipFormatting,
+
+  {
+    name: 'app/rules',
+    rules: {
+      // Importés par leur fichier et écrits en PascalCase : aucun conflit avec les balises HTML
+      'vue/multi-word-component-names': 'off',
+    },
+  },
 )

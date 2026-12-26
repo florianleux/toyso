@@ -15,7 +15,7 @@
     playsinline
     :aria-label="alt"
     :src="reducedMotion ? `${src}#t=1` : src"
-    :class
+    :class="$props.class"
   />
   <img
     :src="`/placeholders/placeholder-${ratio}.webp`"
@@ -23,7 +23,7 @@
     data-no-lastmod
     v-show="isLoading"
     :alt
-    :class
+    :class="$props.class"
     loading="lazy"
   />
 </template>

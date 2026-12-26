@@ -1,5 +1,8 @@
 <template>
-  <div class="artwork-gallery" :class="{ 'is-hovering': isHovering, 'is-shuffled': order === 'shuffled' }">
+  <div
+    class="artwork-gallery"
+    :class="{ 'is-hovering': isHovering, 'is-shuffled': order === 'shuffled' }"
+  >
     <div
       v-for="(row, rowIndex) in rows"
       :key="rowIndex"
@@ -47,7 +50,11 @@ import type { ResolvedArtwork } from '@/types/artwork'
 import { HOVER_DELAY_MS } from '@/constants/animations'
 import { galleryRows, type GalleryOrder } from '@/utils/galleryRows'
 
-const { artworks, order = 'alternate', aboveFold } = defineProps<{
+const {
+  artworks,
+  order = 'alternate',
+  aboveFold,
+} = defineProps<{
   artworks: ResolvedArtwork[]
   order?: GalleryOrder
   // Première ligne visible à l'arrivée : ses images se chargent sans attendre
