@@ -8,7 +8,7 @@
 ## ✅ Ce qui a été implémenté
 
 ### SEO Technique
-- ✅ Meta tags dynamiques sur toutes les pages (@vueuse/head)
+- ✅ Meta tags dynamiques sur toutes les pages (@unhead/vue)
 - ✅ Structured Data (JSON-LD) - Person & Portfolio Schema
 - ✅ Sitemap XML automatique (94 URLs), lastmod daté par git
 - ✅ Robots.txt

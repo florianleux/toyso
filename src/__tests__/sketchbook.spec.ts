@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createSSRApp } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { createMemoryHistory, RouterView } from 'vue-router'
-import { createHead } from '@vueuse/head'
+import { createHead } from '@unhead/vue/server'
 import type { ZineOptions } from '@zinejs/core'
 
 // Le livre ne se monte que dans le navigateur. Sans DOM : on garde les onMounted de la page pour

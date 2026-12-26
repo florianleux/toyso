@@ -1,4 +1,4 @@
-import { useHead } from '@vueuse/head'
+import { useHead } from '@unhead/vue'
 import { DEFAULT_SHARE_IMAGE, SITE_URL } from '@/constants/site'
 import { t } from '@/i18n'
 
@@ -13,7 +13,7 @@ export function usePersonSchema() {
         // Sans id, unhead garderait le script français écrit au build à côté du script anglais
         id: 'person-schema',
         type: 'application/ld+json',
-        children: JSON.stringify({
+        innerHTML: JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'Person',
           name: 'Florian Leux',
@@ -59,7 +59,7 @@ export function usePortfolioSchema() {
       {
         id: 'portfolio-schema',
         type: 'application/ld+json',
-        children: JSON.stringify({
+        innerHTML: JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'ItemList',
           name: t('schema.portfolioName'),

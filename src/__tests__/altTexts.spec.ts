@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createSSRApp } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { createMemoryHistory, RouterView } from 'vue-router'
-import { createHead } from '@vueuse/head'
+import { createHead } from '@unhead/vue/server'
 import type { ArtworkCollection } from '../types/artwork'
 
 const LANGS = ['fr', 'en'] as const

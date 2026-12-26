@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { createSSRApp, h } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { createMemoryHistory } from 'vue-router'
-import { createHead, renderHeadToString } from '@vueuse/head'
+import { createHead, renderSSRHead } from '@unhead/vue/server'
 import html from '../../index.html?raw'
 import pageLang from '../../netlify/edge-functions/lang'
 import RichText from '../components/RichText.vue'
@@ -47,10 +47,10 @@ describe("script de langue d'index.html", () => {
 
 describe('fonction edge', () => {
   // Le head tel que le build l'écrit : la fonction y cherche la canonical
-  async function frenchHead() {
+  function frenchHead() {
     const head = createHead()
     head.push(buildPageHead({ title: 'Art', description: 'Art' }, '/art'))
-    return (await renderHeadToString(head)).headTags
+    return renderSSRHead(head).headTags
   }
 
   async function request(
@@ -65,7 +65,7 @@ describe('fonction edge', () => {
       {
         geo: { country: { code: country }, subdivision: { code: region } },
         cookies: { get: () => saved || undefined, set },
-        next: async () => new Response(await frenchHead(), { status: 404 }),
+        next: async () => new Response(frenchHead(), { status: 404 }),
       }
     )
     return { cookie: set.mock.calls[0]?.[0], response }
@@ -109,9 +109,9 @@ describe('fonction edge', () => {
     expect(response!.status).toBe(404)
     const canonical = '<link rel="canonical" href="https://florianleux.fr/art'
     expect(await response!.text()).toBe(
-      (await frenchHead()).replace(`${canonical}"`, `${canonical}?lang=en"`)
+      frenchHead().replace(`${canonical}"`, `${canonical}?lang=en"`)
     )
-    expect(await frenchHead()).toContain(`${canonical}"`)
+    expect(frenchHead()).toContain(`${canonical}"`)
   })
 })
 

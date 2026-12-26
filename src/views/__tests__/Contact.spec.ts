@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createRenderer, nextTick } from 'vue'
 import { createMemoryHistory } from 'vue-router'
-import { createHead } from '@vueuse/head'
+import { createHead } from '@unhead/vue/server'
 import { colorOf, lowestContrast, siteCss } from '@/__tests__/siteCss'
 
 type Listener = (event: unknown) => unknown
