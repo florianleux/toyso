@@ -124,6 +124,7 @@ const PAGES = [
   { path: '/dev/refurbished', count: 1 },
   { path: '/dev/keynotes/lets-build-a-lighthouse', count: 2 },
   { path: '/dev/ahoy', count: 1 },
+  { path: '/dev/iso-potager', count: 4 },
 ]
 
 describe('avec « réduire les animations »', () => {

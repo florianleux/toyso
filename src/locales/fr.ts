@@ -282,7 +282,7 @@ export default {
     stack:
       "Ma stack de prédilection : Vue.js et Nuxt, mais en 10 ans de carrière, j'ai travaillé avec beaucoup de technos différentes.",
     games:
-      "J'ai imaginé, conçu et développé deux jeux vidéo pour navigateurs, [Ahoy!](ahoy) et Facettes. J'en développe en ce moment un troisième, [La Haute Tour](la-haute-tour), un jeu de culture générale sous forme de RPG. Avec un collègue, j'ai aussi co-créé [Refurbished!](refurbished), un jeu coopératif en 3D.",
+      "J'ai imaginé, conçu et développé trois jeux vidéo pour navigateurs, [Ahoy!](ahoy), Facettes et [Iso-Potager](iso-potager). J'en développe en ce moment un quatrième, [La Haute Tour](la-haute-tour), un jeu de culture générale sous forme de RPG. Avec un collègue, j'ai aussi co-créé [Refurbished!](refurbished), un jeu coopératif en 3D.",
     app: "Avec mes enfants, j'ai conçu et développé Scrountch, une application Android familiale avec Flutter et Dart.",
     talks: "J'aime aussi concevoir et illustrer des [conférences techniques](keynotes) originales.",
     cta: "Vous avez un projet en tête ?\nN'hésitez pas à [me contacter](contact) pour en discuter.",
@@ -369,6 +369,16 @@ export default {
     metaTitle: 'Refurbished! – jeu coopératif en 3D',
     metaDescription:
       'Refurbished!, jeu coopératif en 3D et hommage à Overcooked dans l’univers de Back Market, co-créé par Florian Leux et Guillaume Amat avec Three.js.',
+  },
+  isoPotager: {
+    kicker: 'les pieds dans',
+    intro:
+      'Un [potager en 3D](game) à construire case par case, puis à regarder vivre au fil des saisons.',
+    credits: "Je l'ai imaginé, conçu et développé avec Three.js.",
+    alt: 'Le jeu bâtit un potager : le muret et la maison sortent de terre, puis les carrés, le chemin et les légumes',
+    metaTitle: 'Iso-Potager – jeu de construction en 3D',
+    metaDescription:
+      'Iso-Potager, un potager en 3D à construire case par case dans le navigateur, imaginé, conçu et développé par Florian Leux avec Three.js.',
   },
   schema: {
     jobDev: 'Développeur Frontend Senior',

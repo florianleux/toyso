@@ -129,7 +129,13 @@ it.each(LANGS)('%s : seules les couvertures de carnet portent la signature', asy
 // Images hors du catalogue : écrans titres, vidéos de démo, L'épopée temporelle
 it.each(LANGS)('%s : les médias d’une même page ont des textes différents', async (lang) => {
   const pages = ['/art/epopee-temporelle', '/dev/keynotes/lets-build-a-lighthouse']
-  for (const path of [...pages, '/dev/la-haute-tour', '/dev/ahoy', '/dev/refurbished']) {
+  for (const path of [
+    ...pages,
+    '/dev/la-haute-tour',
+    '/dev/ahoy',
+    '/dev/refurbished',
+    '/dev/iso-potager',
+  ]) {
     const alts = (await pageMedia(lang, [path])).map(({ alt }) => alt)
     expect(alts.length, path).toBeGreaterThan(1)
     expect(new Set(alts).size, path).toBe(alts.length)

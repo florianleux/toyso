@@ -25,6 +25,7 @@ export const SITE_PATHS = [
   '/dev/la-haute-tour',
   '/dev/ahoy',
   '/dev/refurbished',
+  '/dev/iso-potager',
   ...[ILLUSTRATIONS, STUDIES, CHARACTERS, SKETCHBOOKS].flatMap(detailPaths),
 ]
 

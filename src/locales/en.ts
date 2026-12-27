@@ -270,7 +270,7 @@ const en: typeof fr = {
     stack:
       "My favorite stack is Vue.js and Nuxt, but in 10 years I've worked with a lot of different technologies.",
     games:
-      "I came up with, designed and developed two browser games, [Ahoy!](ahoy) and Facettes. I'm now working on a third one, [La Haute Tour](la-haute-tour), a trivia game in the form of an RPG. With a colleague, I also co-created [Refurbished!](refurbished), a 3D co-op game.",
+      "I came up with, designed and developed three browser games, [Ahoy!](ahoy), Facettes and [Iso-Potager](iso-potager). I'm now working on a fourth one, [La Haute Tour](la-haute-tour), a trivia game in the form of an RPG. With a colleague, I also co-created [Refurbished!](refurbished), a 3D co-op game.",
     app: 'With my kids, I designed and developed Scrountch, a family Android app, in Flutter and Dart.',
     talks: 'I also like writing and illustrating unusual [tech talks](keynotes).',
     cta: 'Got a project in mind?\n[Get in touch](contact) to talk about it.',
@@ -356,6 +356,15 @@ const en: typeof fr = {
     metaTitle: 'Refurbished!, 3D co-op game',
     metaDescription:
       'Refurbished!, a 3D co-op game and a tribute to Overcooked set in the world of Back Market, co-created by Florian Leux and Guillaume Amat with Three.js.',
+  },
+  isoPotager: {
+    kicker: 'getting muddy in',
+    intro: 'A [3D vegetable garden](game) to build cell by cell, then watch through the seasons.',
+    credits: 'I came up with it, designed it and developed it with Three.js.',
+    alt: 'The game builds a garden: the wall and the house rise from the ground, then the beds, the path and the vegetables',
+    metaTitle: 'Iso-Potager, 3D garden building game',
+    metaDescription:
+      'Iso-Potager, a 3D vegetable garden to build cell by cell in the browser, designed and developed by Florian Leux with Three.js.',
   },
   schema: {
     jobDev: 'Senior Frontend Developer',

@@ -29,6 +29,7 @@ const DevHome = () => import('../views/dev/Home.vue')
 const Keynotes = () => import('../views/dev/Keynotes.vue')
 const OnceUponATimeInFrontend = () => import('../views/dev/OnceUponATimeInFrontend.vue')
 const LetsBuildbALighthouse = () => import('../views/dev/LetsBuildbALighthouse.vue')
+const IsoPotager = () => import('../views/dev/IsoPotager.vue')
 const LaHauteTour = () => import('../views/dev/LaHauteTour.vue')
 const Ahoy = () => import('../views/dev/Ahoy.vue')
 const Refurbished = () => import('../views/dev/Refurbished.vue')
@@ -181,6 +182,12 @@ export function createAppRouter(history: RouterHistory) {
         name: 'refurbished',
         component: Refurbished,
         meta: { breadcrumb: 'Refurbished!', parent: 'dev' },
+      },
+      {
+        path: '/dev/iso-potager',
+        name: 'iso-potager',
+        component: IsoPotager,
+        meta: { breadcrumb: 'Iso-Potager', parent: 'dev' },
       },
       {
         path: '/:pathMatch(.*)*',

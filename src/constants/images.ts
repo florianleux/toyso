@@ -1700,6 +1700,105 @@ export const REFURBISHED_SCREENSHOTS: ArtworkCollection = {
   ],
 }
 
+export const ISO_POTAGER_SCREENSHOTS: ArtworkCollection = {
+  folderName: 'iso-potager',
+  artworks: [
+    {
+      fileName: 'potager-titre',
+      title: tr("iso-potager - l'écran titre", 'iso-potager - the title screen'),
+      description: tr(
+        'Écran titre « Créez le potager de vos rêves ! », avec un potager au printemps et deux choix : construire ou hasard',
+        'Title screen "Créez le potager de vos rêves !", with a garden in spring and two choices: build one or get a random one'
+      ),
+      ratio: 'landscape',
+    },
+    {
+      fileName: 'potager-pose',
+      title: tr("iso-potager - la pose d'un carré", 'iso-potager - placing a bed'),
+      description: tr(
+        'Éditeur : un carré de courgettes en transparence suit la souris, à côté de la mare et des carrés déjà plantés',
+        'Editor: a see-through zucchini bed follows the mouse, next to the pond and the beds already planted'
+      ),
+      ratio: 'landscape',
+    },
+    {
+      fileName: 'potager-carres',
+      title: tr('iso-potager - les carrés vus de près', 'iso-potager - the beds up close'),
+      description: tr(
+        'En automne, des carrés vus de près : tomates dans leur treillis de bois, citrouilles et aubergines devant la porte rouge',
+        'Beds up close in autumn: tomatoes in wooden trellises, pumpkins and eggplants in front of the red door'
+      ),
+      ratio: 'landscape',
+    },
+    {
+      fileName: 'potager-ete',
+      title: tr('iso-potager - le potager en été', 'iso-potager - the garden in summer'),
+      description: tr(
+        "Le potager n° 7 en été : l'herbe est dorée, 126 cases plantées entourent la maison et la mare",
+        'Garden no. 7 in summer: golden grass, and 126 planted cells around the house and the pond'
+      ),
+      ratio: 'landscape',
+    },
+    {
+      fileName: 'potager-editeur',
+      title: tr("iso-potager - l'éditeur en action", 'iso-potager - the editor in action'),
+      description: tr(
+        'Sur un terrain vide, la souris pose la maison, le portail et la mare, puis trace six carrés de légumes',
+        'On an empty plot, the mouse places the house, the gate and the pond, then draws six vegetable beds'
+      ),
+      ratio: 'landscape',
+      video: true,
+    },
+    {
+      fileName: 'potager-saisons',
+      title: tr('iso-potager - les quatre saisons', 'iso-potager - the four seasons'),
+      description: tr(
+        "Le même potager passe du printemps à l'été, à l'automne puis à l'hiver : une onde part de la maison et change le décor",
+        'The same garden goes from spring to summer, autumn and winter: a wave spreads from the house and changes the scenery'
+      ),
+      ratio: 'landscape',
+      video: true,
+    },
+    {
+      fileName: 'potager-nuit',
+      title: tr('iso-potager - la nuit tombe', 'iso-potager - night falls'),
+      description: tr(
+        "La nuit tombe sur le potager en été pendant que la vue tourne : les fenêtres et les lanternes s'allument",
+        'Night falls on the garden in summer as the view turns: the windows and the lanterns light up'
+      ),
+      ratio: 'landscape',
+      video: true,
+    },
+    {
+      fileName: 'potager-automne',
+      title: tr('iso-potager - le potager en automne', 'iso-potager - the garden in autumn'),
+      description: tr(
+        'Le potager n° 7 en automne : feuillages orange et rouges, herbe rousse autour du muret',
+        'Garden no. 7 in autumn: orange and red foliage, russet grass around the wall'
+      ),
+      ratio: 'landscape',
+    },
+    {
+      fileName: 'potager-hiver',
+      title: tr('iso-potager - le potager en hiver', 'iso-potager - the garden in winter'),
+      description: tr(
+        'Le potager n° 7 en hiver : neige sur le toit et le muret, arbres nus, mare gelée',
+        'Garden no. 7 in winter: snow on the roof and the wall, bare trees, frozen pond'
+      ),
+      ratio: 'landscape',
+    },
+    {
+      fileName: 'potager-hiver-nuit',
+      title: tr('iso-potager - une nuit en hiver', 'iso-potager - a winter night'),
+      description: tr(
+        "Nuit d'hiver sur le potager : la neige est bleue, une fenêtre de la maison est éclairée",
+        'Winter night over the garden: the snow is blue and a window of the house is lit'
+      ),
+      ratio: 'landscape',
+    },
+  ],
+}
+
 export const LA_TABLE_DES_SAVOIRS_THEMES: ArtworkCollection = {
   folderName: 'la-table-des-savoirs',
   artworks: [
