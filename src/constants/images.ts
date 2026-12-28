@@ -217,6 +217,15 @@ export const ILLUSTRATIONS: ArtworkCollection = {
       ratio: 'landscape',
     },
     {
+      fileName: 'grandes-vacances',
+      title: tr('Grandes vacances', 'Summer holidays'),
+      description: tr(
+        'Un squelette en bob tient une pelle sous un parasol, un autre bronze sur un transat avec un réflecteur, parmi des crânes et des fantômes rouges',
+        'A skeleton in a sun hat holds a toy shovel under a parasol, another tans on a deckchair with a reflector, among skulls and red ghosts'
+      ),
+      ratio: 'landscape',
+    },
+    {
       fileName: 'ebibi',
       title: 'Ebibi',
       description: tr(
