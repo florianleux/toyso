@@ -2054,6 +2054,7 @@ export const SKETCHBOOKS: ArtworkCollection = {
     { fileName: '11', title: '', ratio: 'portrait', pages: 0 },
     { fileName: '12', title: "King's row", ratio: 'portrait', pages: 121 },
     { fileName: '13', title: 'Sh*t show', ratio: 'portrait', pages: 119 },
+    { fileName: '14', title: 'Ariane', ratio: 'portrait', pages: 101 },
   ],
 }
 

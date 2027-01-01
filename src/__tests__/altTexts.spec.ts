@@ -123,7 +123,7 @@ it.each(LANGS)('%s : seules les couvertures de carnet portent la signature', asy
   const media = await pageMedia(lang)
   const signed = media.filter(({ alt }) => /Florian Leux/i.test(alt ?? ''))
   expect(signed.filter(({ src }) => !src.startsWith('/sketchbooks/'))).toEqual([])
-  expect(signed).toHaveLength(13)
+  expect(signed).toHaveLength(14)
 })
 
 // Images hors du catalogue : écrans titres, vidéos de démo, L'épopée temporelle
