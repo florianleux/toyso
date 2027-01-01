@@ -9,7 +9,9 @@ Fais le reel 3D du carnet <ID>. Nom du fichier : <NOM>. Le carnet tourne fermé,
 
 ## Où est le code
 
-Dans `reels.local/carnet-3d/`. Git ignore ce dossier (`*.local`), sauf `scene.js`, `rendu.mjs` et les deux fichiers `package`, ajoutés avec `git add -f`. Le fond et les vidéos n'existent que sur mon Mac. Sur une autre machine, lance `npm install` dans ce dossier et refais `fond/` (étape 2).
+Dans `reels.local/carnet-3d/`. Ce dossier n'existe que sur mon Mac : git l'ignore (`*.local`).
+
+**Règle : ne mets jamais le code d'un reel 3D dans le dépôt**, pour aucun carnet. Pas de `git add -f` sur `reels.local/carnet-3d*`, et ne me le propose pas.
 
 | Fichier         | Contenu                                                                                 |
 | --------------- | --------------------------------------------------------------------------------------- |
@@ -143,4 +145,4 @@ Couleurs du fond : saturation 1,35 et gamma 1,08 en général, saturation 1,08 p
 ## Fin
 
 - Donne-moi la durée, le poids et les défauts restants.
-- Ne commite et ne pousse rien sans mon accord.
+- Ne commite et ne pousse rien sans mon accord. Le code du reel 3D reste sur mon Mac, même avec mon accord pour le reste.
