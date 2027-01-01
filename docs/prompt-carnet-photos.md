@@ -22,18 +22,21 @@ Importe un carnet photographié au téléphone sur le site, en local. Carnet : <
 2. **Sens des photos.** La page illustrée est toujours celle de droite. Le sens change plusieurs fois dans une série : note-le photo par photo. Certains dessins sont couchés sur leur page, c'est normal.
 3. **Configuration.** Écris `scripts/sketchbooks/<ID>.json` :
 
-   | Clé               | Contenu                                                                                                  |
-   | ----------------- | -------------------------------------------------------------------------------------------------------- |
-   | `photos`          | nombre de photos du dossier, obligatoire. Une photo ajoutée ou retirée décale tous les numéros           |
-   | `recto`, `verso`  | numéros des photos de couverture                                                                         |
-   | `skip`            | doublons                                                                                                 |
-   | `turn`            | quart de tour horaire par photo : `{ "180": "6-14,16", "270": "1-5" }`                                   |
-   | `coverTurn`       | la même chose pour `couverture/` : `{ "recto": 270 }`                                                    |
-   | `left`, `right`   | bord extérieur relevé à la main : `{ "43": [242, 316] }`, abscisse en haut et en bas de la photo tournée |
-   | `bottom`          | px de photo à retirer en plus en bas, quand une feuille du dessous y dépasse : `{ "41": 10 }`            |
-   | `spine`           | reliure relevée à la main, en haut et en bas de la photo tournée : `{ "27": [2036, 2073] }`              |
-   | `edges`           | bords haut et bas d'une page (numéro de page), en points `[x, y]`, quand un aplat noir touche le bord    |
-   | `kraftSaturation` | seuil papier / carton, 0.28 par défaut. À 0.4 pour le carnet 13, photographié sous une lumière chaude    |
+   | Clé               | Contenu                                                                                                                                                                                    |
+   | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+   | `photos`          | nombre de photos du dossier, obligatoire. Une photo ajoutée ou retirée décale tous les numéros                                                                                             |
+   | `recto`, `verso`  | numéros des photos de couverture                                                                                                                                                           |
+   | `skip`            | doublons                                                                                                                                                                                   |
+   | `turn`            | quart de tour horaire par photo : `{ "180": "6-14,16", "270": "1-5" }`                                                                                                                     |
+   | `coverTurn`       | la même chose pour `couverture/` : `{ "recto": 270 }`                                                                                                                                      |
+   | `left`, `right`   | bord extérieur relevé à la main : `{ "43": [242, 316] }`, abscisse en haut et en bas de la photo tournée                                                                                   |
+   | `bottom`          | px de photo à retirer en plus en bas, quand une feuille du dessous y dépasse : `{ "41": 10 }`                                                                                              |
+   | `spine`           | reliure relevée à la main, en haut et en bas de la photo tournée : `{ "27": [2036, 2073] }`                                                                                                |
+   | `edges`           | bords haut et bas d'une page (numéro de page), en points `[x, y]`, quand un aplat noir touche le bord                                                                                      |
+   | `crop`            | px à couper en bas de la photo tournée, quand le bord clair de la table y dépasse : `{ "13": 190 }`                                                                                        |
+   | `lightFrom`       | pages peintes jusqu'aux bords, sans papier nu : numéro d'une page presque blanche, du même côté de la reliure et sous les mêmes lampes, dont l'éclairage sert de référence : `{ "8": 24 }` |
+   | `glare`           | reflet des lampes sur l'encre, à retirer en plus sur une partie des photos quand l'éclairage a changé : `{ "44-61": 0.14 }`. Mesuré sur une page photographiée sous les deux éclairages    |
+   | `kraftSaturation` | seuil papier / carton, 0.28 par défaut. À 0.4 pour le carnet 13, photographié sous une lumière chaude                                                                                      |
 
 4. **Essai** sur 3 photos (début, milieu, fin), hors de `public/` :
    `node scripts/sketchbook-photos.ts <ID> <DOSSIER> --only 2,32,62 --output <dossier temporaire>`

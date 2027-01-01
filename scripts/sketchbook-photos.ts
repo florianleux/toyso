@@ -79,6 +79,14 @@ interface Config {
   edges?: Record<string, { top: Point[]; bottom: Point[] }>
   // Px de photo à retirer en plus en bas, quand une feuille du dessous y dépasse
   bottom?: Record<string, number>
+  // Px à couper en bas de la photo tournée, quand un objet clair y dépasse du fond noir (bord de table)
+  crop?: Record<string, number>
+  // Pages peintes jusqu'aux bords, sans papier nu pour mesurer l'éclairage : il est pris sur une page
+  // presque blanche, du même côté de la reliure et sous les mêmes lampes. { page peinte: page blanche }
+  lightFrom?: Record<string, number>
+  // Reflet des lampes sur l'encre, en part de la clarté du papier, retiré en plus. Par photos, quand
+  // l'éclairage a changé en cours de série : { "44-61": 0.14 }
+  glare?: Record<string, number>
 }
 
 const { values, positionals } = parseArgs({
@@ -710,18 +718,57 @@ function whitenFold(
   }
 }
 
+// Éclairage d'une page relevé sur une autre photo. Deux photos n'ont pas la même exposition : la page
+// d'en face, visible sur les deux, donne le rapport
+async function borrowedField(from: number, facing: Float32Array) {
+  const spread = (page: number) => spreads[(page - 1) >> 1].n
+  const isLeft = (page: number) => page % 2 === 1
+  const source = await open(spread(from))
+  const fieldOf = (side: 'left' | 'right') => {
+    const edge = source[side]
+    const page = isLeft(from) === (side === 'left') ? from : isLeft(from) ? from + 1 : from - 1
+    const trim = config.bottom?.[spread(from)] ?? 0
+    const { toPhoto } = flatten(source.photo, source.spine, edge, side, trim, config.edges?.[page])
+    return paperField(resample(source.photo, toPhoto), edge.kraft, side).field
+  }
+  const field = fieldOf(isLeft(from) ? 'left' : 'right')
+  const other = fieldOf(isLeft(from) ? 'right' : 'left')
+  const gain = [0, 1, 2].map((c) => {
+    const at = (list: Float32Array) =>
+      median(Array.from({ length: (W * H) / 64 }, (_, k) => list[k * 192 + c]))
+    return at(facing) / at(other)
+  })
+  return Float32Array.from({ length: field.length }, (_, k) => {
+    return field[k] * gain[k % 3]
+  })
+}
+
 async function writePage(
   photo: Photo,
   spine: Curve,
   edge: OuterEdge,
   side: 'left' | 'right',
   n: number,
-  trim: number
+  trim: number,
+  facing: OuterEdge,
+  glare: number
 ) {
   const { kraft, pageSaturation } = edge
   const { toPhoto, size, corners } = flatten(photo, spine, edge, side, trim, config.edges?.[n])
   const page = resample(photo, toPhoto)
-  const { field, paper } = paperField(page, kraft, side)
+  const own = paperField(page, kraft, side)
+  const from = config.lightFrom?.[n]
+  let { field } = own
+  if (from) {
+    if (from % 2 !== n % 2)
+      throw new Error(
+        `lightFrom : les pages ${n} et ${from} ne sont pas du même côté de la reliure`
+      )
+    const other = side === 'left' ? 'right' : 'left'
+    const { toPhoto: facingToPhoto } = flatten(photo, spine, facing, other, trim)
+    const { field: facingField } = paperField(resample(photo, facingToPhoto), facing.kraft, other)
+    field = await borrowedField(from, facingField)
+  }
   const pixels = Buffer.alloc(W * H * 4)
   const [black, white, saturation] = kraft ? BOOSTS.aucun : boost
   // Voile de l'objectif : l'encre la plus noire n'est pas à 0, et la division la teinterait en bleu
@@ -736,7 +783,8 @@ async function writePage(
     for (let x = 0; x < W; x++) {
       const i = y * W + x
       for (let c = 0; c < 3; c++) {
-        const flat = (page[i * 3 + c] - veil[c]) / Math.max(10, field[i * 3 + c] - veil[c])
+        const lit = (page[i * 3 + c] - veil[c]) / Math.max(10, field[i * 3 + c] - veil[c])
+        const flat = kraft ? lit : (lit - glare) / (1 - glare)
         const value = kraft ? flat * KRAFT[c] : ((flat * 250 - black) * 255) / (white - black)
         pixels[i * 4 + c] = clamp(Math.round(value), 0, 255)
       }
@@ -748,7 +796,7 @@ async function writePage(
     .toFile(join(output, `${n}.webp`))
   const natural = Math.round((size[0] / size[1]) * H)
   console.log(
-    `${n}.webp  saturation ${pageSaturation.toFixed(2)}  ${kraft ? 'carton' : `papier visible ${Math.round(paper * 100)} %`}  largeur naturelle ${natural}  coins ${corners.map((p) => p.map(Math.round).join(',')).join(' ')}`
+    `${n}.webp  saturation ${pageSaturation.toFixed(2)}  ${kraft ? 'carton' : `papier visible ${Math.round(own.paper * 100)} %`}  largeur naturelle ${natural}  coins ${corners.map((p) => p.map(Math.round).join(',')).join(' ')}`
   )
 }
 
@@ -772,7 +820,7 @@ async function writeCover(shot: Photo, side: 'left' | 'right', n: number) {
 const turnOf = (n: number) =>
   Number(Object.entries(config.turn ?? {}).find(([, list]) => inList(list, n))?.[0] ?? 0)
 
-async function load(file: string, turn: number): Promise<Photo> {
+async function load(file: string, turn: number, crop = 0): Promise<Photo> {
   const { data, info } = await sharp(file)
     .autoOrient()
     .rotate(turn)
@@ -780,7 +828,13 @@ async function load(file: string, turn: number): Promise<Photo> {
     .toColourspace('srgb')
     .raw()
     .toBuffer({ resolveWithObject: true })
-  return { name: basename(file), data, width: info.width, height: info.height }
+  const height = info.height - crop
+  return {
+    name: basename(file),
+    data: data.subarray(0, height * info.width * 3),
+    width: info.width,
+    height,
+  }
 }
 
 await mkdir(output, { recursive: true })
@@ -802,17 +856,19 @@ const cover = (name: 'recto' | 'verso') => {
   const n = config[name]
   if (n !== undefined) {
     if (!photos[n - 1]) throw new Error(`${name}: ${n} dans ${id}.json, mais pas de photo ${n}`)
-    return wanted(n) ? { file: photos[n - 1].file, turn: turnOf(n) } : null
+    return wanted(n) ? { file: photos[n - 1].file, turn: turnOf(n), crop: config.crop?.[n] } : null
   }
   const file = join(folder, 'couverture', `${name}.jpg`)
-  return existsSync(file) && !values.only ? { file, turn: config.coverTurn?.[name] ?? 0 } : null
+  return existsSync(file) && !values.only
+    ? { file, turn: config.coverTurn?.[name] ?? 0, crop: 0 }
+    : null
 }
 const hasVerso = Boolean(config.verso) || existsSync(join(folder, 'couverture/verso.jpg'))
 const count = spreads.length * 2 + (hasVerso ? 1 : 0)
 
 const recto = cover('recto')
 const verso = cover('verso')
-if (recto) await writeCover(await load(recto.file, recto.turn), 'right', 0)
+if (recto) await writeCover(await load(recto.file, recto.turn, recto.crop), 'right', 0)
 else if (!values.only && !existsSync(join(output, '0.webp'))) {
   const grid = await sharp(join(publicDir, `${id}.webp`))
     .trim()
@@ -823,15 +879,14 @@ else if (!values.only && !existsSync(join(output, '0.webp'))) {
     .toFile(join(output, '0.webp'))
   console.log(`0.webp  tirée de l'image de la grille ${id}.webp`)
 }
-if (verso) await writeCover(await load(verso.file, verso.turn), 'left', count)
-for (const [k, { file, n }] of spreads.entries()) {
-  if (!wanted(n)) continue
-  const photo = await load(file, turnOf(n))
+if (verso) await writeCover(await load(verso.file, verso.turn, verso.crop), 'left', count)
+
+// Photo ouverte, avec ses bords et sa reliure
+async function open(n: number) {
+  const photo = await load(photos[n - 1].file, turnOf(n), config.crop?.[n])
   const middle = findMiddle(photo)
-  const first = k === 0
-  const last = k === spreads.length - 1
-  const left = outerEdge(photo, 'left', middle, first)
-  const right = outerEdge(photo, 'right', middle, last)
+  const left = outerEdge(photo, 'left', middle, n === spreads[0].n)
+  const right = outerEdge(photo, 'right', middle, n === spreads.at(-1)?.n)
   for (const [edge, fix] of [
     [left, config.left?.[n]],
     [right, config.right?.[n]],
@@ -842,11 +897,18 @@ for (const [k, { file, n }] of spreads.entries()) {
   const spine = fold
     ? (y: number) => fold[0] + ((fold[1] - fold[0]) * y) / photo.height
     : findSpine(photo, left.outer, right.outer, kraft)
+  return { photo, left, right, spine }
+}
+
+for (const [k, { file, n }] of spreads.entries()) {
+  if (!wanted(n)) continue
+  const { photo, left, right, spine } = await open(n)
   console.log(
     `photo ${n}  ${basename(file)}  reliure ${Math.round(spine(0))} à ${Math.round(spine(photo.height))}`
   )
   const trim = config.bottom?.[n] ?? 0
-  await writePage(photo, spine, left, 'left', 2 * k + 1, trim)
-  await writePage(photo, spine, right, 'right', 2 * k + 2, trim)
+  const glare = Object.entries(config.glare ?? {}).find(([list]) => inList(list, n))?.[1] ?? 0
+  await writePage(photo, spine, left, 'left', 2 * k + 1, trim, right, glare)
+  await writePage(photo, spine, right, 'right', 2 * k + 2, trim, left, glare)
 }
 console.log(`\n${count} pages : mettre pages: ${count} au carnet ${id}`)
