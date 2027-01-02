@@ -37,7 +37,7 @@ Dans `src/composables/useStructuredData.ts`, la liste `sameAs` donne à Google t
 
 ### 2. Build et Deploy
 
-Netlify construit le site à chaque push sur `main`, avec la commande de `netlify.toml` : lint, tests, puis build. Si l'un des trois échoue, rien n'est publié. Il n'y a pas de dossier à uploader.
+Netlify construit le site quand la branche `production` avance : chaque jour vers 12h07, `.github/workflows/deploy.yml` l'amène au niveau de `main` s'il y a du nouveau. Pour publier tout de suite : `git push origin main:production`. Le build lance la commande de `netlify.toml` : lint, tests, puis build. Si l'un des trois échoue, rien n'est publié. Il n'y a pas de dossier à uploader.
 
 Pour lancer les mêmes contrôles avant de pousser :
 
