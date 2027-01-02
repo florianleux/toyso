@@ -83,3 +83,12 @@ Un réglage dans le JSON passe avant une modification du script. Si le script do
 - Feuillette `/art/sketchbooks/<ID>` en dev, en largeur bureau et mobile : couverture, début, milieu, fin. Ajouter `#page=61` à l'adresse ouvre directement la page 60.
 - Donne-moi le nombre de pages, les défauts restants et les photos à refaire.
 - Ne commite et ne pousse rien sans mon accord. `npm run build` échoue tant que les images ne sont pas commitées : lance-le après le commit, avant de pousser.
+
+## Ensuite : les reels
+
+Dès que le carnet est poussé, enchaîne sur ses reels dans la même session, sans attendre que je les demande.
+
+1. Reels classiques : suis `prompt-carnet-reels.md`. Commence par me montrer la sélection de dessins.
+2. Reel 3D : suis `prompt-carnet-reel-3d.md`. Propose-moi les fonds en même temps que la sélection.
+
+Mes validations prévues dans ces deux documents restent obligatoires. L'import est terminé quand les vidéos sont dans mon Drive.
