@@ -18,6 +18,7 @@ import { mkdir, readdir, readFile } from 'node:fs/promises'
 import { basename, join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import sharp from 'sharp'
+import { savePages } from './carnets.ts'
 import { fitLine, median, PAGE_HEIGHT as H, PAGE_WIDTH as W } from './sketchbook-white-scan.ts'
 
 const BOOSTS = {
@@ -911,4 +912,7 @@ for (const [k, { file, n }] of spreads.entries()) {
   await writePage(photo, spine, left, 'left', 2 * k + 1, trim, right, glare)
   await writePage(photo, spine, right, 'right', 2 * k + 2, trim, left, glare)
 }
-console.log(`\n${count} pages : mettre pages: ${count} au carnet ${id}`)
+// Un essai ou une partie du carnet ne le publie pas
+if (values.only || values.output)
+  console.log(`\n${count} pages : pages: ${count} au carnet ${id} dans src/constants/carnets.json`)
+else savePages(id, count)

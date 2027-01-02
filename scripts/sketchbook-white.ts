@@ -18,6 +18,7 @@ import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import sharp from 'sharp'
+import { savePages } from './carnets.ts'
 import {
   edgeHeight,
   findEdges,
@@ -289,7 +290,13 @@ async function writePages() {
       : ''
     console.log(`${page}.webp  scan ${key}${note}`)
   })
-  console.log(`\n${scans.length - 1} pages : mettre pages: ${scans.length - 1} au carnet ${id}`)
+  const count = scans.length - 1
+  // Une partie du carnet ne le publie pas
+  if (only)
+    console.log(
+      `\n${count} pages : pages: ${count} au carnet ${id} dans src/constants/carnets.json`
+    )
+  else savePages(id, count)
 }
 
 async function writeContactSheets() {

@@ -30,12 +30,10 @@ Le script lit le site construit dans `dist/` et ne modifie pas le site. Il avanc
 
 1. **Planche.** Fais une planche numérotée de toutes les pages de droite (les paires) et regarde-la. Repère les dessins en couleur, les encrages terminés, les croquis et les versos.
 2. **Sélection.** Propose deux reels de 10 dessins, sans doublon entre les deux, dans un montage : une ligne par reel, dans l'ordre, avec les numéros de page. J'enlève, j'ajoute et je remplace. Refais le montage complet après chaque série de corrections et attends mon accord.
-3. **Configuration.** Ajoute le carnet à `BOOKS` :
+3. **Configuration.** Le titre et l'année viennent de `src/constants/carnets.json` : complète la fiche s'ils manquent. Ajoute les dessins à `BOOKS` :
 
    ```js
    13: {
-     name: 'sh*t show',
-     year: '2019',
      reels: [
        [32, 48, 104, 8, 92, 50, 26, 114, 12],
        [34, 112, 94, 82, 84, 80, 38, 76, 40, 10],
@@ -63,7 +61,7 @@ Les vidéos n'ont pas de son. Ne programme rien dans Metricool avant que la musi
 - Commence chaque reel par deux dessins qui marquent, puis alterne couleur et encrage ou gris.
 - Les encrages terminés comptent, même si un trait de crayon orange se voit encore.
 - Écarte les croquis et les recherches. Un verso où l'encre a traversé peut ressembler à un dessin pâle : ouvre la page en grand avant de la proposer.
-- Si deux pages forment un seul dessin, dis-le-moi. Pour 91-92 du carnet 13, `realPage` met la page 91 à la place du verso du dessin précédent. Ce cas est écrit pour ce carnet et suppose que 92 suit 8 dans la liste.
+- Si deux pages forment un seul dessin, dis-le-moi. Note-les dans `spreads` de la fiche (`[[91, 92]]` pour le carnet 13) : la page de gauche remplace alors le verso du dessin précédent.
 
 ## Réglages validés
 
@@ -106,7 +104,6 @@ Si la mise en page change, montre-moi une seule capture avant de relancer un ren
 
 ## Pièges déjà vus
 
-- Carnet 1 : le zèbre et son verso sont inversés sur le site (14 = verso, 15 = dessin). `realPage` les échange pour la vidéo. Si le site est corrigé, retire cet échange.
 - Drive : ton connecteur a refusé un fichier de 8,8 Mo et accepté 7,4 Mo. Au-dessus, garde l'original dans `reels.local/` et dépose une copie réencodée en deux passes à 3050 kb/s (environ 6,8 Mo pour 17,6 s), ou demande-moi de glisser l'original dans le dossier.
 - L'interface d'Instagram peut couvrir « toyso » et le bas du sceau. Pas encore vérifié : rappelle-moi de regarder l'aperçu avant de publier.
 

@@ -2,7 +2,8 @@
 
 Les carnets se feuillettent sur `/art/sketchbooks/<id>` (zinejs). Chaque page est une image
 `public/sketchbooks/<id>/<n>.webp` : `0.webp` est la couverture du livre, puis `1.webp`, `2.webp`…
-les pages intérieures. Le nombre de pages est dans `src/constants/images.ts` (`SKETCHBOOKS`).
+les pages intérieures. La fiche du carnet (titre, année, nombre de pages, doubles pages) est dans
+`src/constants/carnets.json`, lu par le site et par les scripts de pages, de reels et de carrousels.
 
 **Scans sur fond blanc** (couvercle du scanner fermé, comme le carnet 9) : ce mode d'emploi ne
 s'applique pas, y compris pour refaire une page. Suivre `.claude/skills/scans-carnet/SKILL.md`.
@@ -16,7 +17,7 @@ s'applique pas, y compris pour refaire une page. Suivre `.claude/skills/scans-ca
    node scripts/sketchbook-pages.ts 2 --spread --cover scans/couverture.jpg scans/*.jpg
    ```
 
-3. Dans `src/constants/images.ts`, mettre `pages:` au nombre affiché à la fin du script.
+3. Le script écrit `pages` dans `src/constants/carnets.json`. Ajouter `title` et `year` s'ils manquent.
 4. `npm run dev`, ouvrir `/art/sketchbooks/2` et feuilleter.
 
 Un carnet à `pages: 0` est grisé dans la grille (« Bientôt disponible ») et n'a pas de page
@@ -85,7 +86,8 @@ Les 15 carnets ont déjà leur image de grille, `public/sketchbooks/<id>.webp`. 
 - hauteur du carnet : 950 px pour un carnet large, 570 px (3/5) pour un carnet fin ;
 - WebP qualité 80.
 
-Puis ajouter le carnet à `SKETCHBOOKS` dans `src/constants/images.ts`.
+Puis ajouter le carnet à `src/constants/carnets.json`, sur une ligne, avec `"pages": 0`. Les scripts de pages
+refusent un carnet sans fiche.
 
 ## Après
 

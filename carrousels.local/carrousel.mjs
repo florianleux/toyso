@@ -5,6 +5,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import sharp from 'sharp'
+import { leftPage, readCarnets } from '../scripts/carnets.ts'
 
 const HERE = import.meta.dirname
 // Format 5:4. Quadrillage de 20 × 16 carreaux, une ligne verticale au centre, sous la reliure
@@ -18,17 +19,21 @@ const COVER_X = CELL
 const RED = '#d00408'
 const DARK = '#1e293b'
 
-// Dessins à montrer, dans l'ordre : numéros des pages de droite. À gauche, le verso du précédent
+// Titre et année : src/constants/carnets.json. Dessins à montrer, dans l'ordre : numéros des pages de droite. À gauche, le verso du précédent
 const BOOKS = {
-  1: { name: 'patchole', year: '2017', drawings: [4, 12, 16, 36, 44, 72, 86, 14] },
-  10: { name: 'monstres', year: '2018', drawings: [2, 40, 32, 18, 68, 86, 118, 88] },
-  12: { name: "king's row", year: '2019', drawings: [2, 6, 28, 42, 48, 52, 74, 84] },
-  13: { name: 'sh*t show', year: '2019', drawings: [32, 48, 104, 8, 92, 34, 112, 50] },
-  9: { name: 'burger', year: '2016', drawings: [2, 6, 48, 8, 12, 58, 16, 50] },
+  1: [4, 12, 16, 36, 44, 72, 86, 14],
+  10: [2, 40, 32, 18, 68, 86, 118, 88],
+  12: [2, 6, 28, 42, 48, 52, 74, 84],
+  13: [32, 48, 104, 8, 92, 34, 112, 50],
+  9: [2, 6, 48, 8, 12, 58, 16, 50],
 }
 const id = process.argv[2]
 if (!BOOKS[id]) throw new Error(`Carnet ${id} absent de BOOKS (carrousel.mjs)`)
-const { name, year, drawings } = BOOKS[id]
+const drawings = BOOKS[id]
+const carnet = readCarnets().find((c) => c.id === id)
+if (!carnet?.title || !carnet.year) throw new Error(`Carnet ${id} : titre ou année absent de src/constants/carnets.json`)
+const name = carnet.title.toLowerCase()
+const year = String(carnet.year)
 // « king's row » et « sh*t show » sont trop larges pour l'axe habituel : décalés d'un demi-carreau, sinon ils touchent le carnet
 const TEXT_X = CELL * (['12', '13'].includes(id) ? 14.5 : 14)
 const out = path.join(HERE, name.replace(/[^a-z0-9]+/g, '-'))
@@ -54,9 +59,7 @@ function text(string, font, size, line, color, spacing = 0) {
   return `<g fill="${color}" transform="translate(${left} ${line * CELL}) scale(${scale} ${-scale})">${paths.join('')}</g>`
 }
 
-// Carnet 1 : le zèbre et son verso sont inversés sur le site (14 = verso, 15 = dessin)
-const real = (n) => (id === '1' && (n === 14 || n === 15) ? 29 - n : n)
-const page = (n) => path.join(HERE, `../public/sketchbooks/${id}/${real(n)}.webp`)
+const page = (n) => path.join(HERE, `../public/sketchbooks/${id}/${n}.webp`)
 
 // Pose les pages [numéro, x] sur le quadrillage, avec les deux ombres des reels. Les scans du
 // carnet 1 n'ont pas tous la même largeur : ramenés à PAGE_W
@@ -111,8 +114,7 @@ const fold = svg(`<defs>
   <rect x="${middle}" y="${TOP}" width="130" height="${PAGE_H}" fill="url(#d)"/>`)
 for (const [i, drawing] of drawings.entries()) {
   const file = `${String(i + 2).padStart(2, '0')}.jpg`
-  // Carnet 13 : 91 et 92 forment une double page
-  const left = id === '13' && drawing === 92 ? 91 : i ? drawings[i - 1] + 1 : 1
+  const left = leftPage(carnet, drawing, drawings[i - 1])
   await compose([[left, middle - PAGE_W], [drawing, middle]], [{ input: fold }], file)
   files.push(file)
 }

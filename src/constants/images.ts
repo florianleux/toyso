@@ -1,5 +1,6 @@
 import { lang } from '../i18n'
 import type { ArtworkCollection } from '../types/artwork'
+import CARNETS from './carnets.json'
 
 // Titre ou description d'une œuvre dans les deux langues. Un titre écrit seul est le même en français
 // et en anglais
@@ -2036,27 +2037,17 @@ export const LA_TABLE_DES_SAVOIRS_RECHERCHES: ArtworkCollection = {
 
 // Carnets de croquis : la couverture de la grille en /sketchbooks/<id>.webp (cadre commun, carnets fins
 // à 3/5 de la hauteur des larges), le livre dans /sketchbooks/<id>/ (0.webp = couverture).
-// Sans titre, le carnet s'appelle « n°<id> ». `pages: 0` : couverture seule, pas de page détail
+// Les carnets sont décrits dans carnets.json, lu aussi par les scripts (scripts/carnets.ts). Sans
+// titre, le carnet s'appelle « n°<id> ». `pages: 0` : couverture seule, pas de page détail
 export const SKETCHBOOKS: ArtworkCollection = {
   folderName: 'sketchbooks',
   detail: { basePath: '/art/sketchbooks', routeName: 'sketchbook' },
-  artworks: [
-    { fileName: '1', title: 'Patchole', ratio: 'portrait', pages: 91 },
-    { fileName: '2', title: '', ratio: 'portrait', pages: 0 },
-    { fileName: '3', title: '', ratio: 'portrait', pages: 0 },
-    { fileName: '4', title: '', ratio: 'portrait', pages: 0 },
-    { fileName: '5', title: '', ratio: 'portrait', pages: 0 },
-    { fileName: '6', title: '', ratio: 'portrait', pages: 0 },
-    { fileName: '7', title: '', ratio: 'portrait', pages: 0 },
-    { fileName: '8', title: 'Kawaii', ratio: 'portrait', pages: 119 },
-    { fileName: '9', title: 'Burger', ratio: 'portrait', pages: 117 },
-    { fileName: '10', title: tr('Monstres', 'Monsters'), ratio: 'portrait', pages: 123 },
-    { fileName: '11', title: '', ratio: 'portrait', pages: 0 },
-    { fileName: '12', title: "King's row", ratio: 'portrait', pages: 121 },
-    { fileName: '13', title: 'Sh*t show', ratio: 'portrait', pages: 119 },
-    { fileName: '14', title: 'Ariane', ratio: 'portrait', pages: 101 },
-    { fileName: '15', title: 'Lucmau', ratio: 'portrait', pages: 123 },
-  ],
+  artworks: CARNETS.map(({ id, title = '', titleEn = title, pages }) => ({
+    fileName: id,
+    title: tr(title, titleEn),
+    ratio: 'portrait',
+    pages,
+  })),
 }
 
 export const EMILIEN: ArtworkCollection = {

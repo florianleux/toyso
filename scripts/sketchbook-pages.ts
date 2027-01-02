@@ -13,6 +13,7 @@ import { mkdir, readdir } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import sharp from 'sharp'
+import { savePages } from './carnets.ts'
 import { clearCorners, spineColumn } from './sketchbook-scan.ts'
 
 // Hauteur de toutes les pages du site, celle des pages du carnet 1
@@ -89,4 +90,4 @@ for (const file of sorted) {
   await writePage(scan, spine, scan.width - spine, ++n)
 }
 
-console.log(`\n${n} pages : mettre pages: ${n} au carnet ${id} dans src/constants/images.ts`)
+savePages(id, n)

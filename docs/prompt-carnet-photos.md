@@ -43,7 +43,7 @@ Importe un carnet photographié au téléphone sur le site, en local. Carnet : <
    Montre-moi un avant / après et attends mon accord. Pour des pages colorées, montre aussi `--boost doux` et `moyen`.
 5. **Tout le carnet**, en 8 parts parallèles avec `--only 1-8`, `9-16`, etc. (environ une minute). Avec `--only`, les photos de `couverture/` ne sont pas traitées : dans ce cas, lance une fois le script sans `--only` (environ 5 minutes).
 6. **Contrôle.** `node scripts/sketchbook-white.ts planches <ID>` écrit dans `carnet-<ID>.local/` les planches des pages et de leurs bords. Regarde-les toutes. Supprime ce dossier à la fin.
-7. **Mise en ligne locale.** Mets `pages:` au nombre affiché par le script, dans `SKETCHBOOKS` (`src/constants/images.ts`).
+7. **Mise en ligne locale.** Un passage complet écrit `pages` dans `src/constants/carnets.json`. Avec `--only` ou `--output`, le script affiche seulement le nombre : écris-le dans la fiche quand toutes les parts sont finies. Ajoute aussi `title`, `titleEn` s'il diffère, `year`, et `spreads` si un dessin occupe deux pages face à face (`[[91, 92]]`).
 
 ## Messages du script
 

@@ -5,6 +5,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { spawn } from 'node:child_process'
+import { leftPage, readCarnets } from '../scripts/carnets.ts'
 
 const HERE = import.meta.dirname
 const DIST = path.join(HERE, '../dist')
@@ -17,66 +18,50 @@ const END = 0.8 // couverture à la fin
 const TURN = 0.8
 const HOLD = 0.6
 
-// Carnets à filmer : titre et année affichés, puis les reels. Un reel = les dessins à montrer, dans
+// Carnets à filmer. Titre et année : src/constants/carnets.json. Un reel = les dessins à montrer, dans
 // l'ordre : numéros des pages de droite (les paires). La feuille entière est déplacée, son verso la
 // suit
 const BOOKS = {
   1: {
-    name: 'patchole',
-    year: '2017',
     reels: [
       [4, 18, 14, 50, 10, 72, 86, 38, 8, 6],
       [42, 36, 12, 80, 16, 70, 64, 44, 2, 46],
     ],
   },
   9: {
-    name: 'burger',
-    year: '2016',
     reels: [
       [2, 6, 48, 68, 114, 84, 20, 4, 58, 54],
       [50, 8, 12, 110, 80, 16, 88, 62, 78, 64],
     ],
   },
   10: {
-    name: 'monstres',
-    year: '2018',
     reels: [
       [26, 18, 68, 90, 40, 30, 2, 4, 44, 104],
       [42, 118, 88, 58, 62, 74, 86, 56, 16, 12],
     ],
   },
   12: {
-    name: "king's row",
-    year: '2019',
     reels: [
       [84, 86, 42, 34, 100, 88, 28, 108, 94, 36],
       [68, 72, 48, 90, 40, 106, 76, 32, 52, 74],
     ],
   },
   13: {
-    name: 'sh*t show',
-    year: '2019',
     reels: [
       [32, 48, 104, 8, 92, 50, 26, 114, 12],
       [34, 112, 94, 82, 84, 80, 38, 76, 40, 10],
     ],
   },
   14: {
-    name: 'ariane',
-    year: '2019',
     reels: [[66, 88, 30, 52, 82, 92, 64, 94, 86, 62]],
   },
   8: {
-    name: 'kawaii',
-    year: '2016',
     reels: [
       [24, 8, 62, 28, 96, 10, 38, 48, 90, 4],
       [92, 84, 88, 80, 2, 34, 44, 86, 32, 64],
     ],
   },
   15: {
-    name: 'lucmau',
-    year: '2018',
     reels: [
       [16, 42, 38, 30, 54, 40, 2, 8, 22, 48],
       [26, 46, 34, 32, 120, 14, 72, 6, 44, 10],
@@ -88,6 +73,10 @@ const only = process.argv[2]
 if (only && !BOOKS[only]) throw new Error(`Carnet ${only} absent de BOOKS (reel.mjs)`)
 const ids = only ? [only] : Object.keys(BOOKS)
 
+const carnets = readCarnets()
+const carnetOf = (id) => carnets.find((carnet) => carnet.id === id)
+const nameOf = (id) => carnetOf(id).title.toLowerCase()
+
 // Feuilles d'un carnet, désignées par leur page de droite
 function sheetsOf(id) {
   const pages = fs.readdirSync(`${DIST}/sketchbooks/${id}`).length
@@ -95,6 +84,8 @@ function sheetsOf(id) {
 }
 // Tout vérifier avant de filmer : une erreur au dernier carnet ferait perdre l'attente
 for (const id of ids) {
+  if (!carnetOf(id)?.title || !carnetOf(id).year)
+    throw new Error(`Carnet ${id} : titre ou année absent de src/constants/carnets.json`)
   if (!fs.existsSync(`${DIST}/art/sketchbooks/${id}.html`))
     throw new Error(`Pas de carnet ${id} feuilletable dans dist/. Lancer npm run build ?`)
   const sheets = sheetsOf(id)
@@ -106,11 +97,10 @@ for (const id of ids) {
 // Page du carnet à servir à la place de la page n du livre : les dessins du reel, puis les autres
 function realPage(n, id, drawings) {
   const shown = [...drawings, ...sheetsOf(id).filter((p) => !drawings.includes(p))]
-  const page = n < 2 || n >= 2 + shown.length * 2 ? n : shown[(n - (n % 2)) / 2 - 1] + (n % 2)
-  // Carnet 13 : 91 et 92 forment une double page, 91 remplace le verso du dessin placé avant 92 (8)
-  if (id === '13' && page === 9 && drawings[drawings.indexOf(8) + 1] === 92) return 91
-  // Carnet 1 : le zèbre et son verso sont inversés sur le site (14 = verso, 15 = dessin)
-  return id === '1' && (page === 14 || page === 15) ? 29 - page : page
+  if (n === 0 || n >= 2 + shown.length * 2) return n
+  // Page de droite : un dessin. Page de gauche : entre le dessin précédent et le suivant
+  if (n % 2 === 0) return shown[n / 2 - 1]
+  return leftPage(carnetOf(id), shown[(n - 1) / 2], shown[(n - 3) / 2])
 }
 
 const WIDTH = 540
@@ -259,7 +249,8 @@ async function openChrome(id, drawings) {
 }
 
 async function film({ send, run }, id, drawings, part, output) {
-  const { name, year } = BOOKS[id]
+  const name = nameOf(id)
+  const year = String(carnetOf(id).year)
   const turns = drawings.length
   await send('Emulation.setDeviceMetricsOverride', {
     width: WIDTH,
@@ -335,7 +326,8 @@ async function film({ send, run }, id, drawings, part, output) {
 }
 
 for (const id of ids) {
-  const { name, reels } = BOOKS[id]
+  const name = nameOf(id)
+  const { reels } = BOOKS[id]
   for (const [i, drawings] of reels.entries()) {
     // Un Chrome neuf par reel : les mêmes adresses de pages y servent d'autres dessins
     const chrome = await openChrome(id, drawings)

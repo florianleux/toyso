@@ -28,7 +28,7 @@ Fais le carrousel Instagram d'un carnet. Carnet : <ID>. Nom affiché : <NOM>. An
 
 1. **Table de choix.** Fais une planche numérotée de tous les dessins du carnet et montre-la-moi. `carrousels.local/table-sh-t-show.mjs` sert d'exemple : le numéro affiché y est celui de la page. Sur les tables des carnets 1, 10 et 12, il fallait multiplier le numéro par deux.
 2. **Choix.** Je choisis 8 dessins, dans l'ordre. Si tu en proposes, prends les plus impactants, sans chercher un mélange équilibré de couleur et d'encre. Ne remets pas un dessin que j'ai déjà écarté des reels du même carnet.
-3. **Configuration.** Ajoute une ligne à `BOOKS` : `<ID>: { name: '<nom>', year: '<année>', drawings: [...] }`. `drawings` contient les numéros des pages de droite. La page de gauche est le verso du dessin précédent, le script la choisit seul.
+3. **Configuration.** Ajoute une ligne à `BOOKS` : `<ID>: [...]`, les numéros des pages de droite. Le nom et l'année viennent de `src/constants/carnets.json` : complète la fiche s'ils manquent. La page de gauche est le verso du dessin précédent, le script la choisit seul.
 4. **Rendu.** Depuis la racine du projet : `node carrousels.local/carrousel.mjs <ID>`. Les fichiers sortent dans `carrousels.local/<nom>/`, de `01.jpg` à `09.jpg`, puis `10.mp4`. Un nouveau rendu écrase les fichiers du même nom : copie le dossier avant si je veux garder l'ancienne version.
 5. **Contrôle.** Vérifie les points de la section suivante, puis envoie-moi une planche des images et l'animation.
 6. **Publication**, après mon accord : `docs/prompt-metricool-musique.md`.
@@ -42,8 +42,7 @@ Fais le carrousel Instagram d'un carnet. Carnet : <ID>. Nom affiché : <NOM>. An
 
 ## Pièges déjà vus
 
-- Carnet 1, pages 14 et 15 : le dessin et son verso sont inversés sur le site. Le script les remet dans l'ordre (`real`).
-- Carnet 13, pages 91 et 92 : elles forment une seule illustration et restent face à face. Le script a une exception pour elles.
+- Carnet 13, pages 91 et 92 : elles forment une seule illustration et restent face à face. C'est noté dans `spreads` de la fiche.
 - Carnet 1 : les pages n'ont pas toutes la même largeur. Le script les ramène toutes à 892 × 1200.
 - Ombre : `sharp` applique `linear` avant `extractChannel`, même écrits dans l'autre ordre. L'ombre se calcule donc en deux temps, sinon elle sort noire.
 - Animation : ffmpeg sautait une image sur deux, puis perdait la dernière. Les options `-framerate 2`, `fps=30`, `tpad` et `-t` du script corrigent les deux : ne les enlève pas.

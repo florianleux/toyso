@@ -1,0 +1,17 @@
+[
+  { "id": "1", "title": "Patchole", "year": 2017, "pages": 91 },
+  { "id": "2", "pages": 0 },
+  { "id": "3", "pages": 0 },
+  { "id": "4", "pages": 0 },
+  { "id": "5", "pages": 0 },
+  { "id": "6", "pages": 0 },
+  { "id": "7", "pages": 0 },
+  { "id": "8", "title": "Kawaii", "year": 2016, "pages": 119 },
+  { "id": "9", "title": "Burger", "year": 2016, "pages": 117 },
+  { "id": "10", "title": "Monstres", "titleEn": "Monsters", "year": 2018, "pages": 123 },
+  { "id": "11", "pages": 0 },
+  { "id": "12", "title": "King's row", "year": 2019, "pages": 121 },
+  { "id": "13", "title": "Sh*t show", "year": 2019, "pages": 119, "spreads": [[91, 92]] },
+  { "id": "14", "title": "Ariane", "year": 2019, "pages": 101 },
+  { "id": "15", "title": "Lucmau", "year": 2018, "pages": 123 }
+]
